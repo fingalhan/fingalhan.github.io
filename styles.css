@@ -10,6 +10,10 @@
   --sage: #c9d9c3;
   --lavender: #cfc4e8;
   --peach: #f4d8cd;
+  --linabell-teal: #00a7b7;
+  --linabell-pink: #d77f96;
+  --linabell-lavender: #8d79b2;
+  --linabell-ink: #5e526b;
   --shadow: 0 24px 70px rgba(43, 38, 31, 0.13);
   --header-height: 72px;
 }
@@ -261,6 +265,29 @@ h2 {
   gap: 30px;
 }
 
+.centered-section {
+  text-align: center;
+}
+
+.centered-section .section-heading {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.centered-section .section-heading h2 {
+  color: var(--linabell-ink);
+}
+
+.centered-section .section-heading::after {
+  width: 60px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--linabell-teal);
+  content: "";
+}
+
 .section-body p {
   margin: 0;
   color: var(--muted);
@@ -294,85 +321,43 @@ h2 {
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-.soft-section {
-  position: relative;
-}
-
-.soft-section::before {
-  position: absolute;
-  inset: 28px 7vw auto auto;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background:
-    linear-gradient(135deg, rgba(207, 196, 232, 0.64), transparent),
-    linear-gradient(315deg, rgba(201, 217, 195, 0.74), transparent);
-  content: "";
-  filter: blur(1px);
-}
-
 .word-cloud {
-  position: relative;
-  z-index: 1;
   display: flex;
-  min-height: 220px;
+  width: min(100%, 430px);
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 14px 16px;
-  margin: 0;
-  padding: 34px;
-  border: 1px dashed rgba(159, 95, 82, 0.36);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.58);
+  gap: 3px 14px;
+  margin: 0 auto;
+  padding: 2px 0 0;
   list-style: none;
 }
 
 .word {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  padding: 10px 17px;
-  background: rgba(244, 216, 205, 0.72);
-  box-shadow: 0 9px 24px rgba(43, 38, 31, 0.08);
-  color: var(--accent-strong);
+  color: var(--linabell-teal);
   font-family: "Noto Serif SC", serif;
   font-weight: 700;
-  line-height: 1.2;
-  transform: rotate(-1.5deg);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+  line-height: 1.35;
 }
 
 .word:nth-child(3n + 2) {
-  background: rgba(201, 217, 195, 0.7);
-  color: #435b45;
-  transform: rotate(1.5deg);
+  color: var(--linabell-pink);
 }
 
 .word:nth-child(3n) {
-  background: rgba(207, 196, 232, 0.66);
-  color: #54466f;
-  transform: rotate(-0.5deg);
-}
-
-.word:hover {
-  box-shadow: 0 13px 30px rgba(43, 38, 31, 0.13);
-  transform: translateY(-3px) rotate(0deg) scale(1.03);
+  color: var(--linabell-lavender);
 }
 
 .word-xl {
-  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
 }
 
 .word-lg {
-  font-size: clamp(1.22rem, 2vw, 1.62rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
 }
 
 .word-md {
-  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
 }
 
 .empty-state {
@@ -428,9 +413,17 @@ h2 {
 }
 
 .student-group h3 {
-  color: var(--accent-strong);
+  color: var(--linabell-teal);
   font-family: "Noto Serif SC", serif;
   font-size: 1.18rem;
+}
+
+.student-group:nth-child(3n + 2) h3 {
+  color: var(--linabell-pink);
+}
+
+.student-group:nth-child(3n) h3 {
+  color: var(--linabell-lavender);
 }
 
 .student-group p {
@@ -582,14 +575,9 @@ h2 {
   }
 
   .word-cloud {
-    min-height: 0;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 24px 18px;
-  }
-
-  .word {
-    padding: 9px 13px;
+    justify-content: center;
+    gap: 3px 12px;
+    padding-top: 0;
   }
 
   .section {
