@@ -340,13 +340,38 @@ h2 {
   opacity: 0.74;
 }
 
-.overlay-state {
-  position: absolute;
-  inset: auto 24px 24px;
-  min-height: 92px;
-  border-color: rgba(255, 255, 255, 0.64);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
+.student-content {
+  display: grid;
+  gap: 30px;
+}
+
+.student-groups {
+  display: grid;
+}
+
+.student-group {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.student-group:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.student-group h3,
+.student-group p {
+  margin: 0;
+}
+
+.student-group h3 {
+  color: var(--accent-strong);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.18rem;
+}
+
+.student-group p {
+  margin-top: 8px;
+  color: var(--muted);
 }
 
 .site-footer {
