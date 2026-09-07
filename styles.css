@@ -285,6 +285,10 @@ h2 {
   color: var(--muted);
 }
 
+#contact {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
 .soft-section {
   position: relative;
 }
@@ -441,6 +445,10 @@ h2 {
   .info-list div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  #contact {
+    scroll-margin-top: 150px;
   }
 }
 
