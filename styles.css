@@ -453,6 +453,40 @@ h2 {
   font-weight: 800;
 }
 
+.publication-item[hidden],
+.publication-year[hidden],
+.more-publications[hidden] {
+  display: none;
+}
+
+.more-publications {
+  justify-self: center;
+  min-width: 142px;
+  border: 1px solid rgba(0, 167, 183, 0.34);
+  border-radius: 999px;
+  padding: 12px 24px;
+  background: var(--surface);
+  color: var(--linabell-teal);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.more-publications:hover {
+  background: var(--linabell-teal);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+
+.more-publications:focus-visible {
+  outline: 3px solid rgba(215, 127, 150, 0.34);
+  outline-offset: 4px;
+}
+
 .empty-state {
   display: flex;
   min-height: 148px;

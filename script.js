@@ -86,3 +86,41 @@ if (wordCloud && canUsePointerMotion && window.WordCloudMotion) {
     });
   });
 }
+
+const publicationList = document.querySelector("#publication-list");
+const morePublicationsButton = document.querySelector(".more-publications");
+
+if (publicationList && morePublicationsButton && window.PublicationReveal) {
+  const publicationItems = Array.from(
+    publicationList.querySelectorAll(".publication-item"),
+  );
+  const publicationYears = Array.from(
+    publicationList.querySelectorAll(".publication-year"),
+  );
+  let revealClicks = 0;
+
+  const updateVisiblePublications = () => {
+    const visibleCount =
+      window.PublicationReveal.getVisiblePublicationCount(
+        publicationItems.length,
+        revealClicks,
+      );
+
+    publicationItems.forEach((item, index) => {
+      item.hidden = index >= visibleCount;
+    });
+
+    publicationYears.forEach((year) => {
+      year.hidden = !year.querySelector(".publication-item:not([hidden])");
+    });
+
+    morePublicationsButton.hidden = visibleCount >= publicationItems.length;
+  };
+
+  morePublicationsButton.addEventListener("click", () => {
+    revealClicks += 1;
+    updateVisiblePublications();
+  });
+
+  updateVisiblePublications();
+}
