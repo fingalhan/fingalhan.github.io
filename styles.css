@@ -334,10 +334,18 @@ h2 {
 }
 
 .word {
+  --word-scale: 1;
+  --word-x: 0px;
+  --word-y: 0px;
+
   color: var(--linabell-teal);
   font-family: "Noto Serif SC", serif;
   font-weight: 700;
   line-height: 1.35;
+  transform: translate3d(var(--word-x), var(--word-y), 0)
+    scale(var(--word-scale));
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .word:nth-child(3n + 2) {
@@ -358,6 +366,91 @@ h2 {
 
 .word-md {
   font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.publication-list {
+  display: grid;
+  gap: 48px;
+  text-align: left;
+}
+
+.publication-year {
+  display: grid;
+  gap: 18px;
+}
+
+.publication-year > h3 {
+  margin: 0;
+  color: var(--linabell-lavender);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.publication-item {
+  display: grid;
+  min-height: 154px;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(141, 121, 178, 0.14);
+  border-radius: 18px;
+  background: #eef8f8;
+}
+
+.publication-item > img {
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.publication-copy {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px 28px;
+}
+
+.publication-copy h4,
+.publication-copy p {
+  margin: 0;
+}
+
+.publication-copy h4 {
+  color: var(--linabell-ink);
+  font-size: clamp(1.02rem, 1.5vw, 1.28rem);
+  line-height: 1.45;
+}
+
+.publication-authors {
+  margin-top: 8px !important;
+  color: #536875;
+  font-size: 0.94rem;
+}
+
+.publication-meta {
+  margin-top: 5px !important;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.publication-meta a {
+  color: var(--linabell-teal);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.publication-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.publication-mark {
+  margin-left: 7px;
+  color: var(--linabell-pink);
+  font-weight: 800;
 }
 
 .empty-state {
@@ -580,6 +673,23 @@ h2 {
     padding-top: 0;
   }
 
+  .publication-list {
+    gap: 40px;
+  }
+
+  .publication-item {
+    grid-template-columns: 1fr;
+  }
+
+  .publication-item > img {
+    height: 170px;
+    min-height: 0;
+  }
+
+  .publication-copy {
+    padding: 20px;
+  }
+
   .section {
     padding-top: 68px;
     padding-bottom: 68px;
@@ -598,5 +708,9 @@ h2 {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .word {
+    transform: none !important;
   }
 }
