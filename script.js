@@ -42,7 +42,11 @@ function updateNav() {
   positions.forEach((position, i) => {
     if (position <= top && position > positions[active]) active = i;
   });
-  if (bottom) active = links.length - 1;
+  // The book can fit in full before the footer comes into view.
+  const last = sections.length - 1;
+  const bookInView = positions[last] <= window.innerHeight / 4 &&
+    positions[last] + sections[last].offsetHeight <= window.innerHeight;
+  if (bottom || bookInView) active = last;
   if (target >= 0 && (positions[active] === positions[target] ||
       (bottom && positions[target] >= 0 && positions[target] < window.innerHeight))) {
     active = target;

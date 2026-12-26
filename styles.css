@@ -55,7 +55,6 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .blossoms { background-position: 0 100%; }
 .wings { background-position: 100% 0; }
-.books { background-position: 100% 100%; }
 
 /* Navigation */
 .site-header {
@@ -619,18 +618,101 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
 }
 :is(#research, #teaching) .subtitle { color: #9073b2; }
 #bio p { text-wrap: pretty; color: var(--body); line-height: 1.95; font-size: 15.5px; }
-.education { display: grid; gap: 13px; margin-top: 21px; }
+.bio-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  container-type: inline-size;
+}
+.education { display: grid; flex: none; gap: 13px; }
 .education li { display: flex; align-items: center; gap: 12px; color: var(--body); font-size: 15px; }
 .education time { font-weight: 650; color: var(--rose); margin-right: 6px; }
 .education svg { color: #e57b9e; font-size: 18px; }
 .education strong { font-weight: 500; }
-#bio .books {
+.bio-book {
+  display: grid;
+  place-items: center;
+  gap: 9px;
+  margin-left: auto;
+  border-radius: 16px;
+}
+.bio-book-hint {
+  position: relative;
+  padding: 5px 12px;
+  border: 1px solid #f4b7ce;
+  border-radius: 18px;
+  background: #fff0f5;
+  box-shadow: 0 3px 8px #b7507920;
+  color: #a33561;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+.bio-book-hint::after {
+  content: "";
   position: absolute;
-  width: 21%;
-  max-width: 122px;
-  bottom: 7px;
-  right: 13px;
+  top: 100%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  border-bottom-right-radius: 2px;
+}
+.bio-book:is(:hover, :focus-visible) .bio-book-hint { background: #ffdeec; }
+.motion-on .bio-book-hint { animation: book-whisper 6.8s ease-in-out -4.4s infinite; }
+@keyframes book-whisper {
+  0%, 82%, 100% { transform: translateY(0); }
+  91% { transform: translateY(-3px); }
+}
+.bio-book svg {
+  display: block;
+  width: 104px;
+  overflow: visible;
   rotate: -6deg;
+  filter: drop-shadow(0 5px 4px #97517d32);
+  transition: transform .3s, filter .3s;
+}
+.bio-book:is(:hover, :focus-visible) svg { filter: drop-shadow(0 6px 6px #ba4c8855); }
+.motion-on .bio-book:is(:hover, :focus-visible) svg { transform: translateY(-3px) rotate(5deg); }
+.motion-on .bio-book:active svg { transform: scale(.95); }
+.bio-leaf-turn, .publication-leaf {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.motion-on .bio-leaf-turn { animation: book-idle 6.8s ease-in-out -4.4s infinite; }
+.motion-on .bio-book:is(:hover, :focus, :active) .bio-leaf-turn { animation: book-turn .85s ease-in-out; }
+/* Pass the animation through each SVG use instance to the page inside the book symbol. */
+.publication-leaf { animation: var(--publication-flip, none); }
+.motion-on .secondary-link { --publication-flip: book-idle 10s ease-in-out -6s infinite; }
+.motion-on .papers-heading { --publication-flip: book-idle 10s ease-in-out -3s infinite; }
+.motion-on .secondary-link:is(:hover, :focus, :active),
+.motion-on .papers-heading .section-heading:hover,
+.motion-on #publications:target .badge {
+  --publication-flip: book-turn .78s ease-in-out;
+}
+@keyframes book-idle {
+  0%, 82% { transform: perspective(320px) rotateY(0) skewY(0); opacity: 1; }
+  90% { transform: perspective(320px) rotateY(-84deg) skewY(-15deg); }
+  98% { transform: perspective(320px) rotateY(-178deg) skewY(0); opacity: 1; }
+  100% { transform: perspective(320px) rotateY(-180deg) skewY(0); opacity: 0; }
+}
+@keyframes book-turn {
+  0% { transform: perspective(320px) rotateY(0) skewY(0); }
+  45% { transform: perspective(320px) rotateY(-82deg) skewY(-19deg); }
+  90% { transform: perspective(320px) rotateY(-178deg) skewY(0); opacity: 1; }
+  100% { transform: perspective(320px) rotateY(-180deg) skewY(0); opacity: 0; }
+}
+@container (max-width: 380px) {
+  .bio-book { width: 100%; grid-auto-flow: column; justify-content: center; gap: 14px; }
+  .bio-book svg { width: 68px; }
+  .bio-book-hint::after { top: 50%; left: 100%; rotate: -45deg; }
 }
 .word-cloud { display: flex; align-items: center; gap: 13px 11px; flex-wrap: wrap; }
 .word {
@@ -773,11 +855,7 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
 }
 .cohort h4 { font-size: 16px; letter-spacing: .03em; }
 .cohort p { font-size: 14px; color: var(--body); line-height: 1.55; text-wrap: balance; }
-#teaching, .empty-state { display: flex; align-items: center; gap: 12px; }
-#teaching { justify-content: space-between; padding-block: 14px; }
-#teaching .section-heading { margin: 0; }
-.empty-state p { color: #736779; font-size: 14px; }
-.empty-state .books { width: 60px; }
+
 @media (max-width: 1110px) {
   .student-groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
@@ -831,9 +909,9 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .word { padding: 6px 10px; font-size: 13px; gap: 4px; }
   .word-cloud { gap: 11px 7px; }
   .section-heading { gap: 9px; }
-  #bio .books, #research .wings { display: none; }
+  #research .wings { display: none; }
   #bio p { font-size: 15px; }
-  .education { margin-top: 14px; gap: 7px; }
+  .education { gap: 7px; }
   .year-filter button { padding-inline: 12px; }
 }
 @media (max-width: 860px) {
@@ -858,7 +936,6 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .role { font-size: 16px; }
   .overview { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: 26px 30px; }
-  #bio .books { display: block; }
   .word { padding: 7px 14px; font-size: 15px; gap: 6px; }
   .word-cloud { gap: 12px; }
   .papers-heading { flex-direction: column; align-items: start; }
@@ -916,7 +993,6 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .education li { font-size: 14px; gap: 7px; }
   .education time { margin-right: 2px; }
   #bio p { font-size: 14px; }
-  #bio .books { width: 19%; right: 3%; bottom: 6%; }
   .word { font-size: 14px; padding: 7px 11px; }
   .word-cloud { gap: 10px; }
   #publications { margin-block: 34px; }
@@ -933,7 +1009,6 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .publication-meta, .publication-authors { font-size: 13px; }
   .cohort h3 { font-size: 16px; }
   .cohort p, .site-footer { font-size: 13px; }
-  .empty-state .books { display: none; }
 }
 @media (max-width: 540px) {
   .cohort ul { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -942,7 +1017,6 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .cohort p { text-wrap: pretty; }
 }
 @media (max-width: 425px) {
-  #bio .books { display: none; }
   .word-cloud { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .word { justify-content: center; padding-inline: 0; font-size: 13px; }
 }

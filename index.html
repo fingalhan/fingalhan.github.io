@@ -8,7 +8,9 @@
     <title>王晗 | 北京林业大学</title>
     <link rel="icon" href="assets/favicon.png" />
     <link rel="preload" href="assets/meadow.webp" as="image" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=book-bubble" />
+    <link rel="stylesheet" href="courses.css" />
+    <link rel="stylesheet" href="butterflies.css" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -17,6 +19,7 @@
       </symbol>
       <symbol id="book" viewBox="0 0 24 24">
         <path d="M12 6Q8 3 2 4.5v15Q8 18 12 21q4-3 10-1.5v-15Q16 3 12 6v15"/>
+        <path class="publication-leaf" d="M12 6Q16 3 22 4.5v15Q16 18 12 21Z" fill="#fff5f8" stroke-width="1.5"/>
       </symbol>
       <symbol id="compass" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9.6"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/>
@@ -54,7 +57,7 @@
           <a href="#research">研究方向</a>
           <a href="#publications">代表论文</a>
           <a href="#students">学生团队</a>
-          <a href="#teaching">教学</a>
+          <a href="#teaching">教学课程</a>
         </nav>
         <div class="header-tools">
           <button class="motion-toggle icon-button" type="button" aria-label="页面动效" aria-pressed="true" title="关闭页面动效" hidden>
@@ -70,9 +73,17 @@
       </div>
     </header>
 
+    <div class="butterfly-garden" aria-hidden="true">
+      <i class="flier"></i>
+      <i class="flier"></i>
+      <i class="flier"></i>
+      <i class="flier"></i>
+    </div>
+
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
         <div class="petals" aria-hidden="true"></div>
+        <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="eyebrow" lang="en"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Welcome to my homepage</p>
@@ -134,11 +145,40 @@
               <span class="subtitle" lang="en">About Me</span>
             </div>
             <p>王晗，北京林业大学教授、博士生导师。主要从事计算机视觉、机器学习与多模态等方向的研究。</p>
-            <ul class="education" aria-label="教育经历">
-              <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2014</time> 北京理工大学 <strong>博士</strong></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2008</time> 国防科技大学 <strong>学士</strong></li>
-            </ul>
-            <span class="sticker books" aria-hidden="true"></span>
+            <div class="bio-bottom">
+              <ul class="education" aria-label="教育经历">
+                <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2014</time> 北京理工大学 <strong>博士</strong></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2008</time> 国防科技大学 <strong>学士</strong></li>
+              </ul>
+              <a class="bio-book" href="#teaching" aria-label="想学知识就点我一下，翻开教学课程">
+                <span class="bio-book-hint">想学知识就点我一下</span>
+                <svg viewBox="0 0 160 108" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bio-binding" x2="1" y2=".4">
+                      <stop stop-color="#ffabc4"/><stop offset=".5" stop-color="#d76ca3"/><stop offset="1" stop-color="#b08ce7"/>
+                    </linearGradient>
+                    <linearGradient id="bio-paper">
+                      <stop stop-color="#e5cff1"/><stop offset=".18" stop-color="#fff4f6"/>
+                      <stop offset=".7" stop-color="#fffef7"/><stop offset="1" stop-color="#ffefef"/>
+                    </linearGradient>
+                    <g id="bio-leaf">
+                      <path d="M80 31Q105 12 145 18L149 76Q109 70 80 88Z" fill="url(#bio-paper)" stroke="#ecc4dc" stroke-width="1.5"/>
+                      <path d="M94 46Q112 37 133 39M94 55Q113 46 134 48M94 64Q105 59 119 57" fill="none" stroke="#e4b7d1" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                  </defs>
+                  <path fill="url(#bio-binding)" stroke="#ca78aa" stroke-width="2" d="M80 37Q52 17 10 25Q6 25 6 30L2 85Q2 90 7 89Q47 83 72 96Q80 102 88 96Q113 83 153 89Q158 90 158 85L154 30Q154 25 150 25Q108 17 80 37Z"/>
+                  <path fill="#f3d7e8" d="M80 34Q51 16 11 22L7 85Q44 78 80 94Q116 78 153 85L149 22Q109 16 80 34Z"/>
+                  <path fill="none" stroke="#fffcf2" stroke-width="2" d="M9 81Q46 75 80 91Q114 75 151 81"/>
+                  <path fill="#f5779c" d="M31 71H44L41 102L35 96L28 101Z"/>
+                  <use href="#bio-leaf" transform="translate(160 0) scale(-1 1)"/>
+                  <use href="#bio-leaf"/>
+                  <path fill="#f594b3" d="M46 31C35 23 35 39 46 42C57 39 57 23 46 31Z"/>
+                  <g class="bio-leaf-turn"><use href="#bio-leaf"/></g>
+                  <path fill="#efb45e" d="M115 1Q116 11 125 12Q116 13 115 23Q114 13 105 12Q114 11 115 1Z"/>
+                  <path fill="#bc8ddd" d="M33 2Q34 8 40 9Q34 10 33 16Q32 10 26 9Q32 8 33 2Z"/>
+                </svg>
+              </a>
+            </div>
           </section>
 
           <section id="research" class="panel" aria-labelledby="research-title">
@@ -167,6 +207,7 @@
 
         <section id="publications" aria-labelledby="papers-title">
           <div class="papers-heading">
+            <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
             <div class="section-heading">
               <span class="badge"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></span>
               <h2 id="papers-title">代表论文</h2>
@@ -356,6 +397,7 @@
               <span class="badge"><svg class="icon" aria-hidden="true"><use href="#people"/></svg></span>
               <h2 id="team-title">学生与团队</h2>
               <span class="subtitle" lang="en">Students</span>
+              <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
             </div>
             <div class="student-groups">
               <section class="panel cohort">
@@ -471,15 +513,78 @@
               </section>
             </div>
           </section>
-          <section id="teaching" class="panel" aria-labelledby="teaching-title">
+          <section id="teaching" aria-labelledby="teaching-title">
             <div class="section-heading">
               <span class="badge"><svg class="icon" aria-hidden="true"><use href="#hat"/></svg></span>
-              <h2 id="teaching-title">教学</h2>
+              <h2 id="teaching-title">教学课程</h2>
               <span class="subtitle" lang="en">Teaching</span>
+              <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
             </div>
-            <div class="empty-state">
-              <span class="sticker books" aria-hidden="true"></span>
-              <p>内容待补充</p>
+            <div class="course-book">
+              <div class="course-chapter" data-demo="media">
+                <div class="course-page course-figure" inert>
+                  <span class="course-level">本科课程</span>
+                  <div class="course-art">
+                    <img src="assets/courses/media.webp" width="880" height="440" loading="lazy" alt="" />
+                    <canvas width="880" height="440" role="img" aria-label="相机插画的像素化效果"></canvas>
+                  </div>
+                  <h3 class="course-name">数字媒体技术基础</h3>
+                </div>
+                <div class="course-sheet">
+                  <button type="button" class="course-page course-cover" aria-controls="media-lesson">
+                    <span class="course-level">本科课程</span>
+                    <img id="media-art" class="course-art" src="assets/courses/media.webp" width="880" height="440" loading="lazy" alt="" />
+                    <span class="course-name">数字媒体技术基础</span>
+                    <span class="course-turn">翻开课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+                    <span class="folio" aria-hidden="true">01</span>
+                  </button>
+                  <div class="course-page course-lesson" id="media-lesson" inert>
+                    <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+                    <h4 tabindex="-1">像素与分辨率</h4>
+                    <p>放大像素块，看看镜头里的高光和花瓣的轮廓会怎么变。</p>
+                    <div class="course-control">
+                      <label for="media-range">像素块大小</label>
+                      <output id="media-value" for="media-range">8 px</output>
+                      <input id="media-range" type="range" min="1" max="24" value="8" />
+                    </div>
+                    <button class="course-back" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#book"/></svg>返回目录
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="course-chapter" data-demo="processing">
+                <div class="course-page course-figure" inert>
+                  <span class="course-level">研究生课程</span>
+                  <div class="course-art">
+                    <img src="assets/courses/processing.webp" width="880" height="440" loading="lazy" alt="" />
+                    <canvas width="880" height="440" role="img" aria-label="蝴蝶原图与边缘提取结果的对比"></canvas>
+                  </div>
+                  <h3 class="course-name">数字图像处理算法与应用</h3>
+                </div>
+                <div class="course-sheet">
+                  <button type="button" class="course-page course-cover" aria-controls="processing-lesson">
+                    <span class="course-level">研究生课程</span>
+                    <img id="processing-art" class="course-art" src="assets/courses/processing.webp" width="880" height="440" loading="lazy" alt="" />
+                    <span class="course-name">数字图像处理算法与应用</span>
+                    <span class="course-turn">翻开课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+                    <span class="folio" aria-hidden="true">02</span>
+                  </button>
+                  <div class="course-page course-lesson" id="processing-lesson" inert>
+                    <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+                    <h4 tabindex="-1">图像边缘提取</h4>
+                    <p>用 Sobel 算子找出亮度变化明显的位置。拖动滑块，对照原图观察蝴蝶的翅脉。</p>
+                    <div class="course-control">
+                      <label for="processing-range">线稿占比</label>
+                      <output id="processing-value" for="processing-range">55%</output>
+                      <input id="processing-range" type="range" min="0" max="100" value="55" />
+                    </div>
+                    <button class="course-back" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#book"/></svg>返回目录
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
         </div>
@@ -528,7 +633,9 @@
 
     <script src="word-cloud-motion.js"></script>
     <script src="publication-reveal.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=courses"></script>
+    <script src="course-demos.js"></script>
+    <script src="courses.js"></script>
     <script src="linabell-effects.js"></script>
     <script src="linabell-model.js"></script>
     <script src="linabell.js"></script>

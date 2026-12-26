@@ -1,0 +1,163 @@
+/* Two margin flights on each side, plus low passes through the gaps between sections. */
+.butterfly-garden, .flight-track {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+@media screen {
+  .motion-on body:not(:has(#model-viewer[open])) :is(.butterfly-garden, .flight-track) {
+    display: block;
+  }
+}
+.butterfly-garden {
+  position: fixed;
+  inset: var(--header) 0 0;
+  container-type: size;
+  overflow: hidden;
+  z-index: 2;
+}
+.flier {
+  --size: 35px;
+  --beat: .62s;
+  --hue: 0deg;
+  --phase: -2.6s;
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 100 / 82;
+  background: radial-gradient(ellipse 4% 21% at 50% 56%, #8b5989 60%, #63396d 84%, transparent 100%);
+  filter: hue-rotate(var(--hue)) drop-shadow(0 2px 2px #ad65853d);
+  perspective: 88px;
+}
+.flier::before, .flier::after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: url("assets/butterfly-wing.svg") center / contain no-repeat;
+  transform-origin: right center;
+  animation: wingbeat var(--beat) ease-in-out var(--phase) infinite;
+}
+.flier::after { scale: -1 1; }
+@keyframes wingbeat {
+  0%, 100% { transform: rotateY(10deg) rotateZ(1deg); }
+  32% { transform: rotateY(67deg) rotateZ(6deg); }
+  68% { transform: rotateY(-13deg) rotateZ(-3deg); }
+}
+
+/* Different periods keep the climb and the sideways arcs from repeating in lockstep. */
+.butterfly-garden .flier {
+  --lane: clamp(32px, max(var(--gutter), 50cqw - 570px), 230px);
+  --outside: max(var(--size) * .61, var(--lane) * .28);
+  --travel: calc(var(--lane) + 4px - var(--outside));
+  --rise: 18cqh;
+  --period: 15s;
+  --bend: 5.4s;
+  left: var(--outside);
+  top: 25%;
+  opacity: .87;
+  animation: butterfly-climb var(--period) ease-in-out var(--phase) infinite,
+             butterfly-weave var(--bend) ease-in-out var(--phase) infinite;
+}
+.butterfly-garden .flier:nth-child(even) {
+  left: auto;
+  right: calc(var(--outside) - var(--size));
+  scale: -1 1;
+}
+.butterfly-garden .flier:nth-child(2) {
+  --hue: 79deg;
+  --size: 30px;
+  --period: 17s;
+  --beat: .54s;
+  --bend: 6.3s;
+  --phase: -7.4s;
+}
+.butterfly-garden .flier:nth-child(3) {
+  top: 74%;
+  --hue: 95deg;
+  --size: 25px;
+  --period: 13.8s;
+  --beat: .49s;
+  --bend: 4.4s;
+  --phase: -4.1s;
+}
+.butterfly-garden .flier:nth-child(4) {
+  top: 74%;
+  --hue: -32deg;
+  --size: 38px;
+  --period: 18.2s;
+  --beat: .73s;
+  --bend: 6.7s;
+  --phase: -12.5s;
+}
+@keyframes butterfly-climb {
+  0%, 100% { translate: -50% calc(-50% - var(--rise)); }
+  48% { translate: -50% calc(-50% + var(--rise)); }
+  77% { translate: -50% calc(-50% - var(--rise) * .2); }
+}
+@keyframes butterfly-weave {
+  0%, 100% { transform: translate(0, 0) rotate(-9deg); }
+  24% { transform: translate(calc(var(--travel) * .5), -8px) rotate(34deg); }
+  46% { transform: translate(var(--travel), 0) rotate(12deg); }
+  70% { transform: translate(calc(var(--travel) * .57), 9px) rotate(-37deg); }
+}
+
+.papers-heading, :is(#students, #teaching) > .section-heading { position: relative; }
+.flight-track {
+  position: absolute;
+  container-type: inline-size;
+  inset: 50% 4% auto max(35%, 256px);
+}
+.flight-track .flier {
+  --size: 32px;
+  --period: 17s;
+  --phase: -4s;
+  --hue: 67deg;
+  animation: butterfly-cross var(--period) ease-in-out var(--phase) infinite,
+             butterfly-bob 3.1s ease-in-out var(--phase) infinite;
+}
+.hero .flight-track { inset: 34px 22% auto 13%; }
+.hero .flight-track .flier {
+  --size: 37px;
+  --beat: .52s;
+  --period: 21s;
+  --phase: -14s;
+  --hue: -16deg;
+}
+.papers-heading .flight-track { inset: calc(100% + 41px) 6% auto max(12%, 100px); }
+.papers-heading .flier { --hue: 6deg; --phase: -9s; --period: 23s; }
+#teaching .flier { --hue: -38deg; --phase: -7s; --period: 16s; --beat: .72s; }
+
+/* Ease into a brief hover at the far end of each pass. */
+@keyframes butterfly-cross {
+  0%, 100% { translate: 0 -50%; rotate: 0deg; }
+  20% { rotate: 41deg; }
+  45%, 52% { translate: calc(100cqw - 100%) -50%; rotate: -12deg; }
+  76% { rotate: -46deg; }
+  97% { translate: 0 -50%; rotate: -8deg; }
+}
+@keyframes butterfly-bob {
+  0%, 100% { transform: translateY(6px) rotate(-6deg); }
+  48% { transform: translateY(-8px) rotate(8deg); }
+}
+
+@media (max-width: 860px) {
+  .butterfly-garden .flier:nth-child(n+3) { display: none; }
+  .butterfly-garden .flier:nth-child(-n+2) {
+    --lane: var(--gutter);
+    --size: clamp(20px, 4.6vw, 28px);
+    --rise: 39cqh;
+    top: 50%;
+    opacity: .76;
+  }
+  .flight-track { left: max(40%, 227px); right: 2%; }
+  .flight-track .flier, .hero .flight-track .flier { --size: 26px; }
+  .hero .flight-track { inset: 24px 9% auto 12%; }
+}
+@media (max-width: 700px) {
+  .papers-heading .flight-track { top: calc(100% + 30px); }
+  .flight-track .flier { animation-duration: 10s, 3.1s; }
+  .flight-track { left: 218px; }
+  .papers-heading .flier { --size: 22px; }
+}
+@media (max-width: 370px) {
+  .flight-track { left: 164px; }
+}
