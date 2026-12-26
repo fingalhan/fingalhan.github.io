@@ -3,293 +3,534 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="王晗教授、博士生导师个人主页。"
-    />
-    <title>王晗 | Professor</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#fff7fa" />
+    <meta name="description" content="北京林业大学王晗教授、博士生导师个人主页。个人简介、研究方向、代表论文、学生团队与教学。" />
+    <title>王晗 | 北京林业大学</title>
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="preload" href="assets/meadow.webp" as="image" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header" aria-label="Primary navigation">
-      <a class="brand" href="#home">王晗</a>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#bio">简介</a>
-        <a href="#research">方向</a>
-        <a href="#publications">论文</a>
-        <a href="#students">学生</a>
-        <a href="#teaching">教学</a>
-      </nav>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 4.5v15Q8 18 12 21q4-3 10-1.5v-15Q16 3 12 6v15"/>
+      </symbol>
+      <symbol id="compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.6"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/>
+      </symbol>
+      <symbol id="hat" viewBox="0 0 24 24">
+        <path d="m1 9 11-5 11 5-11 5Zm4 2v6q7 5 14 0v-6m3-1v6"/>
+      </symbol>
+      <symbol id="paw" viewBox="0 0 24 24">
+        <g stroke="none" fill="currentColor">
+          <ellipse cx="8.6" cy="5.3" rx="2.6" ry="3.7" transform="rotate(-12 8.6 5.3)"/>
+          <ellipse cx="15.5" cy="5.3" rx="2.6" ry="3.7" transform="rotate(12 15.5 5.3)"/>
+          <ellipse cx="3.2" cy="11" rx="2.4" ry="3.4" transform="rotate(-25 3.2 11)"/>
+          <ellipse cx="20.8" cy="11" rx="2.4" ry="3.4" transform="rotate(25 20.8 11)"/>
+          <path d="M12 10C8.5 10 7 14 5 16.5S4 23 8.5 22Q12 20.7 15.5 22C20 23 21 19 19 16.5S15.5 10 12 10"/>
+        </g>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M10 3C9 11 8 12 1 13c7 1 8 2 9 10 1-8 2-9 9-10-7-1-8-2-9-10ZM19 1v7m-3.5-3.5h7M20 17v4m-2-2h4"/>
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="people" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.3a4 4 0 0 1 0 7.4m2 3.6q4 1.2 4 5V21"/>
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home">
+          <img src="assets/favicon.png" width="48" height="48" alt="" />
+          王晗的主页
+        </a>
+        <nav class="nav-links" id="sections" aria-label="页面导航">
+          <a href="#home" aria-current="location">首页</a>
+          <a href="#bio">个人简介</a>
+          <a href="#research">研究方向</a>
+          <a href="#publications">代表论文</a>
+          <a href="#students">学生团队</a>
+          <a href="#teaching">教学</a>
+        </nav>
+        <div class="header-tools">
+          <button class="motion-toggle icon-button" type="button" aria-label="页面动效" aria-pressed="true" title="关闭页面动效" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+          </button>
+          <a class="contact-link" href="mailto:wanghan@bjfu.edu.cn">
+            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>联系我
+          </a>
+          <button class="menu-toggle icon-button" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="sections" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Professor · Ph.D. Supervisor</p>
-          <h1 id="hero-title">王晗</h1>
-          <p class="role">教授 · 博士生导师</p>
-          <p class="intro">
-            欢迎访问王晗教授的个人主页。研究方向、论文与团队信息将陆续更新。
-          </p>
-          <div class="hero-actions" aria-label="Quick links">
-            <a class="primary-link" href="#research">查看主页内容</a>
-            <a class="secondary-link" href="#contact">联系方式</a>
-          </div>
-        </div>
-
-        <div class="portrait-area" aria-label="Portrait and decorative images">
-          <figure class="portrait-frame">
-            <img src="wh.jpg" alt="王晗教授头像" />
-          </figure>
-          <img
-            class="mini-image mini-image-one"
-            src="assets/linabell-2.jpg"
-            alt="玲娜贝儿装饰图一"
-          />
-          <img
-            class="mini-image mini-image-two"
-            src="assets/linabell-3.jpg"
-            alt="玲娜贝儿装饰图二"
-          />
-        </div>
-      </section>
-
-      <section id="bio" class="section two-column">
-        <div>
-          <p class="section-kicker">About</p>
-          <h2>个人简介</h2>
-        </div>
-        <div class="section-body">
-          <p>
-            北京林业大学教授。2008 年获得国防科技大学学士学位，并于 2014 年获得北京理工大学博士学位。研究方向包括计算机视觉、机器学习、多模态、人体动作、变化检测、数字水印、增量学习和领域适应等。
-          </p>
-          <dl class="info-list">
-            <div>
-              <dt>Title</dt>
-              <dd>Professor / Ph.D. Supervisor</dd>
-            </div>
-            <div>
-              <dt>Research</dt>
-              <dd>计算机视觉、机器学习、多模态、人体动作、变化检测、数字水印、增量学习和领域适应</dd>
-            </div>
+        <div class="petals" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow" lang="en"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Welcome to my homepage</p>
+            <h1 id="hero-title">王晗<img src="assets/han-wang.svg" width="243" height="81" alt="Han Wang" /></h1>
+            <p class="role">北京林业大学<span></span>教授 <b>·</b> 博士生导师</p>
             <div id="contact">
-              <dt>Contact</dt>
-              <dd><a href="mailto:wanghan@bjfu.edu.cn">wanghan@bjfu.edu.cn</a></dd>
+              <a href="mailto:wanghan@bjfu.edu.cn">
+                <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+                wanghan@bjfu.edu.cn
+              </a>
+              <button class="copy-email icon-button" type="button" aria-label="复制邮箱" title="复制邮箱" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
+                </svg>
+              </button>
+              <span class="copy-feedback" role="status"></span>
             </div>
-          </dl>
-        </div>
-      </section>
-
-      <section id="research" class="section two-column stacked-section centered-section">
-        <div class="section-heading">
-          <h2>研究方向</h2>
-        </div>
-        <ul class="word-cloud" aria-label="研究方向关键词">
-          <li class="word word-xl">计算机视觉</li>
-          <li class="word word-lg">机器学习</li>
-          <li class="word word-lg">多模态</li>
-          <li class="word word-lg">人体动作</li>
-          <li class="word word-md">变化检测</li>
-          <li class="word word-md">数字水印</li>
-          <li class="word word-md">增量学习</li>
-          <li class="word word-md">领域适应</li>
-        </ul>
-      </section>
-
-      <section id="publications" class="section two-column stacked-section centered-section">
-        <div class="section-heading">
-          <h2>代表论文</h2>
-        </div>
-        <div id="publication-list" class="publication-list">
-          <section class="publication-year" aria-labelledby="publications-2026">
-            <h3 id="publications-2026">2026 年</h3>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" />
-              <div class="publication-copy">
-                <h4>Robust image watermarking via an efficient dual-branch transformer from a frequency-domain perspective</h4>
-                <p class="publication-authors">Kong Y, Sun M, Wang H, Zhang Z, Liu S.</p>
-                <p class="publication-meta"><em>Computer Vision and Image Understanding</em>, 2026, 269: 104792. <a href="https://doi.org/10.1016/j.cviu.2026.104792" target="_blank" rel="noreferrer">DOI: 10.1016/j.cviu.2026.104792</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Unsupervised building change detection in remote sensing images via joint structural and non-structural variation generation</h4>
-                <p class="publication-authors">Wang Y, Yu J, Wang H, Wu X.</p>
-                <p class="publication-meta"><em>IEEE Transactions on Geoscience and Remote Sensing</em>, 2026, 64. <a href="https://doi.org/10.1109/TGRS.2026.3695905" target="_blank" rel="noreferrer">DOI: 10.1109/TGRS.2026.3695905</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Periodicity-aware autoencoder for unsupervised repetitive action counting</h4>
-                <p class="publication-authors">Yu J, Zhou Z, Wu X, Wang H.</p>
-                <p class="publication-meta"><em>IEEE Transactions on Multimedia</em>, 2026, 28. <a href="https://doi.org/10.1109/TMM.2026.3715327" target="_blank" rel="noreferrer">DOI: 10.1109/TMM.2026.3715327</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-          </section>
-
-          <section class="publication-year" aria-labelledby="publications-2025">
-            <h3 id="publications-2025">2025 年</h3>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Ship detection in SAR images via source-free domain adaptation from optical image domain</h4>
-                <p class="publication-authors">Zhang M, Sun J, Wang H.</p>
-                <p class="publication-meta"><em>IEEE Geoscience and Remote Sensing Letters</em>, 2025, 22: 1–5. <a href="https://doi.org/10.1109/LGRS.2025.3542495" target="_blank" rel="noreferrer">DOI: 10.1109/LGRS.2025.3542495</a></p>
-              </div>
-            </article>
-          </section>
-
-          <section class="publication-year" aria-labelledby="publications-2024">
-            <h3 id="publications-2024">2024 年</h3>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Hide and track: Towards blind video watermarking network in frequency domain</h4>
-                <p class="publication-authors">Zhang Z, Wang H, Wang G, Wu X.</p>
-                <p class="publication-meta"><em>Neurocomputing</em>, 2024, 579: 127435. <a href="https://doi.org/10.1016/j.neucom.2024.127435" target="_blank" rel="noreferrer">DOI: 10.1016/j.neucom.2024.127435</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>使用频域卷积的端到端图像数字盲水印方法</h4>
-                <p class="publication-authors">张志伟, 王晗, 崔凯元.</p>
-                <p class="publication-meta">计算机辅助设计与图形学学报, 2024, 36(11): 1719–1727. <a href="https://doi.org/10.3724/SP.J.1089.2024.20055" target="_blank" rel="noreferrer">DOI: 10.3724/SP.J.1089.2024.20055</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Aircraft detection in SAR images via point features</h4>
-                <p class="publication-authors">Chen J, Wang H, Lu H.</p>
-                <p class="publication-meta"><em>IEEE Geoscience and Remote Sensing Letters</em>, 2024, 21: 1–5. <a href="https://doi.org/10.1109/LGRS.2024.3354314" target="_blank" rel="noreferrer">DOI: 10.1109/LGRS.2024.3354314</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>生成式知识迁移的 SAR 舰船检测</h4>
-                <p class="publication-authors">娄欣, 王晗, 卢昊, 张文驰.</p>
-                <p class="publication-meta">遥感学报, 2024, 28(2): 470–480. <a href="https://doi.org/10.11834/jrs.20211354" target="_blank" rel="noreferrer">DOI: 10.11834/jrs.20211354</a></p>
-              </div>
-            </article>
-          </section>
-
-          <section class="publication-year" aria-labelledby="publications-2023">
-            <h3 id="publications-2023">2023 年</h3>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>A convolutional neural network-based blind robust image watermarking approach exploiting the frequency domain</h4>
-                <p class="publication-authors">Zhang Z, Wang H, Fu H.</p>
-                <p class="publication-meta"><em>The Visual Computer</em>, 2023, 39(8): 3533–3544. <a href="https://doi.org/10.1007/s00371-023-02967-y" target="_blank" rel="noreferrer">DOI: 10.1007/s00371-023-02967-y</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Multi-modal graph reasoning for structured video text extraction</h4>
-                <p class="publication-authors">Shi W, Wang H, Lou X.</p>
-                <p class="publication-meta"><em>Computers &amp; Electrical Engineering</em>, 2023, 107: 108641. <a href="https://doi.org/10.1016/j.compeleceng.2023.108641" target="_blank" rel="noreferrer">DOI: 10.1016/j.compeleceng.2023.108641</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>A lightweight and efficient one-stage detection framework</h4>
-                <p class="publication-authors">Huang J, Chen J, Wang H.</p>
-                <p class="publication-meta"><em>Computers &amp; Electrical Engineering</em>, 2023, 105: 108520. <a href="https://doi.org/10.1016/j.compeleceng.2022.108520" target="_blank" rel="noreferrer">DOI: 10.1016/j.compeleceng.2022.108520</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Context-preserving region-based contrastive learning framework for ship detection in SAR</h4>
-                <p class="publication-authors">Zhang T, Lou X, Wang H, Cheng Y.</p>
-                <p class="publication-meta"><em>Journal of Signal Processing Systems</em>, 2023, 95(1): 3–12. <a href="https://doi.org/10.1007/s11265-022-01799-8" target="_blank" rel="noreferrer">DOI: 10.1007/s11265-022-01799-8</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Dual-stream multimodal learning for topic-adaptive video highlight detection</h4>
-                <p class="publication-authors">Xiong Z, Wang H.</p>
-                <p class="publication-meta"><em>Proceedings of the 2023 ACM International Conference on Multimedia Retrieval</em>. New York: ACM, 2023: 272–279. <a href="https://doi.org/10.1145/3591106.3592286" target="_blank" rel="noreferrer">DOI: 10.1145/3591106.3592286</a></p>
-              </div>
-            </article>
-            <article class="publication-item">
-              <img src="assets/publication-research.png" alt="计算机视觉与智能分析研究示意图" loading="lazy" />
-              <div class="publication-copy">
-                <h4>Contrastive embedding-based feature generation for generalized zero-shot learning</h4>
-                <p class="publication-authors">Wang H, Zhang T, Zhang X.</p>
-                <p class="publication-meta"><em>International Journal of Machine Learning and Cybernetics</em>, 2023, 14(5): 1669–1681. <a href="https://doi.org/10.1007/s13042-022-01719-z" target="_blank" rel="noreferrer">DOI: 10.1007/s13042-022-01719-z</a><span class="publication-mark" aria-label="重点论文">√</span></p>
-              </div>
-            </article>
-          </section>
-        </div>
-        <button
-          class="more-publications"
-          type="button"
-          aria-controls="publication-list"
-        >
-          更多文章
-        </button>
-      </section>
-
-      <section id="students" class="section two-column stacked-section centered-section">
-        <div class="section-heading">
-          <h2>学生与团队</h2>
-        </div>
-        <div class="student-content">
-          <div class="image-strip" aria-label="LinaBell decorative image">
-            <img src="assets/linabell-1.jpg" alt="玲娜贝儿可爱图片" />
+            <div class="hero-actions">
+              <a class="button primary-link" href="#research">
+                <svg class="icon" aria-hidden="true"><use href="#compass"/></svg>研究方向
+              </a>
+              <a class="button secondary-link" href="#publications">
+                <svg class="icon" aria-hidden="true"><use href="#book"/></svg>代表论文
+              </a>
+            </div>
           </div>
-          <div class="student-groups" aria-label="学生类别">
-            <section class="student-group">
-              <h3>博士研究生</h3>
-              <p>内容待补充</p>
-            </section>
-            <section class="student-group">
-              <h3>硕士研究生</h3>
-              <p>内容待补充</p>
-            </section>
-            <section class="student-group">
-              <h3>博士毕业生</h3>
-              <p>内容待补充</p>
-            </section>
-            <section class="student-group">
-              <h3>硕士毕业生</h3>
-              <p>内容待补充</p>
-            </section>
+
+          <div class="portrait-area">
+            <div class="portrait">
+              <img class="portrait-image" src="wh.jpg" width="1509" height="2048" alt="王晗教授" fetchpriority="high" />
+              <span class="sticker blossoms" aria-hidden="true"></span>
+              <svg class="flight-path" viewBox="0 0 150 100" aria-hidden="true">
+                <path d="M12 14C18 51 45 69 76 62C111 54 89 21 68 41C42 66 91 97 145 84"/>
+              </svg>
+              <span class="butterfly" aria-hidden="true"><span class="sticker wings"></span></span>
+              <span class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <button class="mascot" type="button" aria-label="和玲娜贝儿打招呼" title="点我和玲娜贝儿打招呼">
+                <img src="assets/linabell.webp" width="560" height="560" alt="" />
+                <span class="greeting" aria-hidden="true">你好呀！</span>
+              </button>
+              <button class="open-model" aria-label="放大查看 3D 玲娜贝儿" aria-haspopup="dialog" type="button" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D
+              </button>
+            </div>
           </div>
         </div>
+        <svg class="wave" viewBox="0 0 1440 55" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 16Q180 51 360 28T720 25T1080 25T1440 13V56H0Z"/>
+        </svg>
+        <a class="scroll-down" href="#bio" aria-label="向下阅读个人简介"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </section>
 
-      <section id="teaching" class="section two-column stacked-section centered-section">
-        <div class="section-heading">
-          <h2>教学</h2>
+      <div class="wrap content">
+        <div class="overview">
+          <section id="bio" class="panel" aria-labelledby="bio-title">
+            <div class="section-heading">
+              <span class="badge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1Z"/></svg></span>
+              <h2 id="bio-title">个人简介</h2>
+              <span class="subtitle" lang="en">About Me</span>
+            </div>
+            <p>王晗，北京林业大学教授、博士生导师。主要从事计算机视觉、机器学习与多模态等方向的研究。</p>
+            <ul class="education" aria-label="教育经历">
+              <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2014</time> 北京理工大学 <strong>博士</strong></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2008</time> 国防科技大学 <strong>学士</strong></li>
+            </ul>
+            <span class="sticker books" aria-hidden="true"></span>
+          </section>
+
+          <section id="research" class="panel" aria-labelledby="research-title">
+            <div class="section-heading">
+              <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                <ellipse cx="12" cy="12" rx="11.5" ry="4.6" transform="rotate(45 12 12)"/>
+                <ellipse cx="12" cy="12" rx="11.5" ry="4.6" transform="rotate(-45 12 12)"/>
+              </svg></span>
+              <h2 id="research-title">研究方向</h2>
+              <span class="subtitle" lang="en">Research Interests</span>
+            </div>
+            <ul class="word-cloud" aria-label="研究方向关键词">
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-4 23 12 12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>计算机视觉</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>机器学习</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>多模态</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2"/><path d="m4 11 3-3 5-1 4 5h4m-8-5-3 7 6 2 1 6M3 20l4-1 2-5"/></svg>人体动作</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m2-4h3l2-4 4 8 2-4h3"/></svg>变化检测</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q-7 8-7 13a7 7 0 0 0 14 0q0-5-7-13ZM9 15a3 3 0 0 0 3 3"/></svg>数字水印</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 9 10l4 4 9-9m-7 0h7v7"/></svg>增量学习</li>
+              <li class="word"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>领域适应</li>
+            </ul>
+            <span class="sticker wings" aria-hidden="true"></span>
+          </section>
         </div>
-        <div class="empty-state">
-          <span>内容待补充</span>
+
+        <section id="publications" aria-labelledby="papers-title">
+          <div class="papers-heading">
+            <div class="section-heading">
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></span>
+              <h2 id="papers-title">代表论文</h2>
+              <span class="subtitle" lang="en">Selected Publications</span>
+            </div>
+            <div class="year-filter" role="group" aria-label="按发表年份筛选" hidden></div>
+          </div>
+          <div id="publication-list" class="publication-list">
+            <section class="publication-year" aria-labelledby="publications-2026">
+              <h3 id="publications-2026">2026 年</h3>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/mountains.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Robust image watermarking via an efficient dual-branch transformer from a frequency-domain perspective</h4>
+                  <p class="publication-authors">Kong Y, Sun M, Wang H, Zhang Z, Liu S.</p>
+                  <p class="publication-meta"><em>Computer Vision and Image Understanding</em>, 2026, 269: 104792. <a href="https://doi.org/10.1016/j.cviu.2026.104792" target="_blank" rel="noreferrer">DOI: 10.1016/j.cviu.2026.104792</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/village.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Unsupervised building change detection in remote sensing images via joint structural and non-structural variation generation</h4>
+                  <p class="publication-authors">Wang Y, Yu J, Wang H, Wu X.</p>
+                  <p class="publication-meta"><em>IEEE Transactions on Geoscience and Remote Sensing</em>, 2026, 64. <a href="https://doi.org/10.1109/TGRS.2026.3695905" target="_blank" rel="noreferrer">DOI: 10.1109/TGRS.2026.3695905</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/dance.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Periodicity-aware autoencoder for unsupervised repetitive action counting</h4>
+                  <p class="publication-authors">Yu J, Zhou Z, Wu X, Wang H.</p>
+                  <p class="publication-meta"><em>IEEE Transactions on Multimedia</em>, 2026, 28. <a href="https://doi.org/10.1109/TMM.2026.3715327" target="_blank" rel="noreferrer">DOI: 10.1109/TMM.2026.3715327</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+            </section>
+
+            <section class="publication-year" aria-labelledby="publications-2025">
+              <h3 id="publications-2025">2025 年</h3>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/ship.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Ship detection in SAR images via source-free domain adaptation from optical image domain</h4>
+                  <p class="publication-authors">Zhang M, Sun J, Wang H.</p>
+                  <p class="publication-meta"><em>IEEE Geoscience and Remote Sensing Letters</em>, 2025, 22: 1–5. <a href="https://doi.org/10.1109/LGRS.2025.3542495" target="_blank" rel="noreferrer">DOI: 10.1109/LGRS.2025.3542495</a></p>
+                </div>
+              </article>
+            </section>
+
+            <section class="publication-year" aria-labelledby="publications-2024">
+              <h3 id="publications-2024">2024 年</h3>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/film.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Hide and track: Towards blind video watermarking network in frequency domain</h4>
+                  <p class="publication-authors">Zhang Z, Wang H, Wang G, Wu X.</p>
+                  <p class="publication-meta"><em>Neurocomputing</em>, 2024, 579: 127435. <a href="https://doi.org/10.1016/j.neucom.2024.127435" target="_blank" rel="noreferrer">DOI: 10.1016/j.neucom.2024.127435</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/droplet.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>使用频域卷积的端到端图像数字盲水印方法</h4>
+                  <p class="publication-authors">张志伟, 王晗, 崔凯元.</p>
+                  <p class="publication-meta">计算机辅助设计与图形学学报, 2024, 36(11): 1719–1727. <a href="https://doi.org/10.3724/SP.J.1089.2024.20055" target="_blank" rel="noreferrer">DOI: 10.3724/SP.J.1089.2024.20055</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/airplane.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Aircraft detection in SAR images via point features</h4>
+                  <p class="publication-authors">Chen J, Wang H, Lu H.</p>
+                  <p class="publication-meta"><em>IEEE Geoscience and Remote Sensing Letters</em>, 2024, 21: 1–5. <a href="https://doi.org/10.1109/LGRS.2024.3354314" target="_blank" rel="noreferrer">DOI: 10.1109/LGRS.2024.3354314</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/port.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>生成式知识迁移的 SAR 舰船检测</h4>
+                  <p class="publication-authors">娄欣, 王晗, 卢昊, 张文驰.</p>
+                  <p class="publication-meta">遥感学报, 2024, 28(2): 470–480. <a href="https://doi.org/10.11834/jrs.20211354" target="_blank" rel="noreferrer">DOI: 10.11834/jrs.20211354</a></p>
+                </div>
+              </article>
+            </section>
+
+            <section class="publication-year" aria-labelledby="publications-2023">
+              <h3 id="publications-2023">2023 年</h3>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/ripples.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>A convolutional neural network-based blind robust image watermarking approach exploiting the frequency domain</h4>
+                  <p class="publication-authors">Zhang Z, Wang H, Fu H.</p>
+                  <p class="publication-meta"><em>The Visual Computer</em>, 2023, 39(8): 3533–3544. <a href="https://doi.org/10.1007/s00371-023-02967-y" target="_blank" rel="noreferrer">DOI: 10.1007/s00371-023-02967-y</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/cinema.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Multi-modal graph reasoning for structured video text extraction</h4>
+                  <p class="publication-authors">Shi W, Wang H, Lou X.</p>
+                  <p class="publication-meta"><em>Computers &amp; Electrical Engineering</em>, 2023, 107: 108641. <a href="https://doi.org/10.1016/j.compeleceng.2023.108641" target="_blank" rel="noreferrer">DOI: 10.1016/j.compeleceng.2023.108641</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/camera.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>A lightweight and efficient one-stage detection framework</h4>
+                  <p class="publication-authors">Huang J, Chen J, Wang H.</p>
+                  <p class="publication-meta"><em>Computers &amp; Electrical Engineering</em>, 2023, 105: 108520. <a href="https://doi.org/10.1016/j.compeleceng.2022.108520" target="_blank" rel="noreferrer">DOI: 10.1016/j.compeleceng.2022.108520</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/coast.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Context-preserving region-based contrastive learning framework for ship detection in SAR</h4>
+                  <p class="publication-authors">Zhang T, Lou X, Wang H, Cheng Y.</p>
+                  <p class="publication-meta"><em>Journal of Signal Processing Systems</em>, 2023, 95(1): 3–12. <a href="https://doi.org/10.1007/s11265-022-01799-8" target="_blank" rel="noreferrer">DOI: 10.1007/s11265-022-01799-8</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/highlights.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Dual-stream multimodal learning for topic-adaptive video highlight detection</h4>
+                  <p class="publication-authors">Xiong Z, Wang H.</p>
+                  <p class="publication-meta"><em>Proceedings of the 2023 ACM International Conference on Multimedia Retrieval</em>. New York: ACM, 2023: 272–279. <a href="https://doi.org/10.1145/3591106.3592286" target="_blank" rel="noreferrer">DOI: 10.1145/3591106.3592286</a></p>
+                </div>
+              </article>
+              <article class="publication-item">
+                <picture>
+                  <source type="image/webp" srcset="assets/papers/constellation.webp" />
+                  <img src="assets/publication-research.png" alt="" loading="lazy" width="378" height="250" />
+                </picture>
+                <div class="publication-copy">
+                  <h4>Contrastive embedding-based feature generation for generalized zero-shot learning</h4>
+                  <p class="publication-authors">Wang H, Zhang T, Zhang X.</p>
+                  <p class="publication-meta"><em>International Journal of Machine Learning and Cybernetics</em>, 2023, 14(5): 1669–1681. <a href="https://doi.org/10.1007/s13042-022-01719-z" target="_blank" rel="noreferrer">DOI: 10.1007/s13042-022-01719-z</a><span class="publication-mark" aria-label="重点论文">√</span></p>
+                </div>
+              </article>
+            </section>
+          </div>
+          <button class="more-publications button" type="button" aria-controls="publication-list" hidden>
+            更多论文 <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </section>
+
+        <div class="community">
+          <section id="students" aria-labelledby="team-title">
+            <div class="section-heading">
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#people"/></svg></span>
+              <h2 id="team-title">学生与团队</h2>
+              <span class="subtitle" lang="en">Students</span>
+            </div>
+            <div class="student-groups">
+              <section class="panel cohort">
+                <h3><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>2026级博士研究生</h3>
+                <ul>
+                  <li>
+                    <img src="assets/students/01.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>俞佳磊</h4>
+                      <p>样样通，样样松</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/02.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>赵义东</h4>
+                      <p>农田灾害数字孪生与智能防控</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <section class="panel cohort">
+                <h3><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>2026级硕士研究生</h3>
+                <ul>
+                  <li>
+                    <img src="assets/students/03.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>刘家菲</h4>
+                      <p>植物细粒度感知与理解</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/04.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>卢金涛</h4>
+                      <p>植物病害演化世界模型</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/05.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>汪智斌</h4>
+                      <p>植物病害可控生成与自适应分级</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <section class="panel cohort">
+                <h3><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>2025级硕士研究生</h3>
+                <ul>
+                  <li>
+                    <img src="assets/students/06.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>郭子健</h4>
+                      <p>遥感变化检测</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/07.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>任万松</h4>
+                      <p>端侧智能运动分析</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/08.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>邵志成</h4>
+                      <p>具身动作模仿学习</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/09.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>毛德敏</h4>
+                      <p>目标检测智能体</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <section class="panel cohort">
+                <h3><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>2024级硕士研究生</h3>
+                <ul>
+                  <li>
+                    <img src="assets/students/10.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>孙铭硕</h4>
+                      <p>数字媒体水印</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/11.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>张志强</h4>
+                      <p>植物病害表型分析</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/12.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>崔英洁</h4>
+                      <p>动作分析与质量评估</p>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="assets/students/01.webp" width="64" height="64" loading="lazy" alt="" />
+                    <div>
+                      <h4>俞佳磊</h4>
+                      <p>重复动作计数与动作质量判别（自动转生）</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </section>
+          <section id="teaching" class="panel" aria-labelledby="teaching-title">
+            <div class="section-heading">
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#hat"/></svg></span>
+              <h2 id="teaching-title">教学</h2>
+              <span class="subtitle" lang="en">Teaching</span>
+            </div>
+            <div class="empty-state">
+              <span class="sticker books" aria-hidden="true"></span>
+              <p>内容待补充</p>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <span>© <span id="year"></span> 王晗</span>
-      <a href="#home" aria-label="Back to top">Back to top</a>
+    <footer class="wrap site-footer">
+      <span>© <span id="year"></span> 王晗 · 北京林业大学</span>
+      <a href="#home">回到顶部<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </footer>
 
-    <script src="word-cloud-motion.js?v=20260908"></script>
-    <script src="publication-reveal.js?v=20260908"></script>
-    <script src="script.js?v=20260908b"></script>
+    <dialog id="model-viewer" aria-labelledby="model-title">
+      <div class="model-room">
+        <button class="close-model icon-button" type="button" aria-label="关闭" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+        <h2 id="model-title">玲娜贝儿</h2>
+        <p class="model-hint">左右拖动，看看我的大尾巴</p>
+        <button type="button" class="model-stage" aria-label="和玲娜贝儿打招呼，可用左右方向键旋转"></button>
+        <div class="routine" role="group" aria-label="自动表演">
+          <button type="button" data-prev-pose aria-label="上一个动作">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <span class="pose-name">双爪出击</span>
+          <span class="pose-count">1 / 6</span>
+          <button type="button" data-next-pose aria-label="下一个动作">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button type="button" data-pause-pose aria-label="暂停自动表演" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pose-pause" d="M8.5 5v14m7-14v14"/>
+              <path class="pose-play" d="M7 4.5 19 12 7 19.5z"/>
+            </svg>
+          </button>
+        </div>
+        <button class="enable-motion button" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>开启动效
+        </button>
+        <div class="tricks">
+          <button type="button" data-trick="wave"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>挥挥爪</button>
+          <button type="button" data-trick="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>转个圈</button>
+          <button type="button" data-trick="hop"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>跳一下</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="word-cloud-motion.js"></script>
+    <script src="publication-reveal.js"></script>
+    <script src="script.js"></script>
+    <script src="linabell-effects.js"></script>
+    <script src="linabell-model.js"></script>
+    <script src="linabell.js"></script>
   </body>
 </html>
