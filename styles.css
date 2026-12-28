@@ -1046,3 +1046,22 @@ html.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after {
   transform: none;
   rotate: none;
 }
+
+
+.hero {
+  --run-height: clamp(96px, 9.6vw, 132px);
+  --run-inset: clamp(30px, 2.95vw, 52px);
+}
+.motion-on .hero-inner {
+  padding-bottom: calc(var(--run-height) + var(--run-inset) - 8px);
+}
+.meadow-run {
+  position: absolute;
+  inset: auto 0 var(--run-inset);
+  width: 100%;
+  height: var(--run-height);
+  pointer-events: none;
+  z-index: 1;
+}
+html:not(.motion-on) .meadow-run { visibility: hidden; }
+.hero .scroll-down { z-index: 2; }
