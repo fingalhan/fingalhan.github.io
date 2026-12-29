@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="garden.css?v=season-menu" />
     <link rel="stylesheet" href="research.css" />
     <link rel="stylesheet" href="night.css" />
+    <link rel="stylesheet" href="garden-story.css?v=chimney" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -141,7 +142,7 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="eyebrow" lang="en"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Welcome to my homepage</p>
-            <h1 id="hero-title">王晗<img src="assets/han-wang.svg" width="243" height="81" alt="Han Wang" /></h1>
+            <h1 id="hero-title" aria-label="王晗 Han Wang">王晗<img src="assets/han-wang.svg" width="243" height="81" alt="Han Wang" /></h1>
             <p class="role">北京林业大学<span></span>教授 <b>·</b> 博士生导师</p>
             <div id="contact">
               <a href="mailto:wanghan@bjfu.edu.cn">
@@ -193,6 +194,7 @@
       <div class="wrap content">
         <div class="overview">
           <section id="bio" class="panel" aria-labelledby="bio-title">
+            <canvas class="bio-guests" aria-hidden="true"></canvas>
             <div class="section-heading">
               <span class="badge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1Z"/></svg></span>
               <h2 id="bio-title">个人简介</h2>
@@ -662,6 +664,96 @@
       <div class="campus-scene" aria-hidden="true">
         <img src="assets/garden/campus.webp" width="2172" height="724" loading="lazy" decoding="async" alt="" />
         <i></i><i></i><i></i><i></i><i></i><i></i>
+        <svg class="cottage" viewBox="0 0 300 232" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="smoke-puff">
+              <stop stop-color="currentColor" stop-opacity=".9"/>
+              <stop offset=".6" stop-color="currentColor" stop-opacity=".65"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="wood" x2=".16" y2="1">
+              <stop stop-color="#99605e"/><stop offset=".38" stop-color="#eaa477"/><stop offset=".77" stop-color="#f6c899"/><stop offset="1" stop-color="#bb765c"/>
+            </linearGradient>
+            <linearGradient id="shingles" x2=".15" y2="1">
+              <stop stop-color="#f7a495"/><stop offset=".48" stop-color="#c87379"/><stop offset="1" stop-color="#814c68"/>
+            </linearGradient>
+            <pattern id="tiles" width="28" height="17" patternUnits="userSpaceOnUse">
+              <path d="M0 0Q7 14 14 0Q21 14 28 0M-7 8Q0 22 7 8Q14 22 21 8Q28 22 35 8" fill="none" stroke="#6c3450" stroke-width="1.3" opacity=".46"/>
+              <path d="M1 2Q7 15 13 2M15 2Q21 15 27 2M8 10Q14 23 20 10" fill="none" stroke="#ffd9b5" opacity=".6"/>
+            </pattern>
+            <pattern id="planks" width="124" height="13" patternUnits="userSpaceOnUse">
+              <path d="M0 1H124" fill="none" stroke="#fff2be" stroke-width="2" opacity=".44"/>
+              <path d="M0 12H124M49 4q25 4 61 2M2 8l26 -2" fill="none" stroke="#a15149" opacity=".44"/>
+            </pattern>
+            <radialGradient id="lamp">
+              <stop stop-color="#fffdeb"/><stop offset=".68" stop-color="#ffda6a"/><stop offset="1" stop-color="#fd9241"/>
+            </radialGradient>
+            <radialGradient id="foot">
+              <stop stop-color="#523e56" stop-opacity=".74"/><stop offset="1" stop-color="#735164" stop-opacity="0"/>
+            </radialGradient>
+            <g id="posy">
+              <path d="M0 0Q-18-4-17-16Q-4-16 0 0Q4-19 16-17Q15-3 0 0" fill="#648077"/>
+              <path d="M0-2Q-6-14-1-24" stroke="#5e7f62" stroke-width="2" fill="none"/>
+              <path d="M0-18C-15-17-11-30-4-25C-10-38 7-39 4-26C17-33 18-16 6-19C11-8-6-8 0-18" fill="currentColor"/>
+              <circle cy="-22" cx="2" r="3.8" fill="#ffc667"/>
+            </g>
+            <g id="sprig">
+              <circle r="15" fill="#546c69"/><circle cx="-6" cy="-6" r="12" fill="#8fa87d"/>
+              <circle cx="8" cy="-8" r="10" fill="#acc28b"/>
+              <use href="#posy" transform="translate(-2 9) scale(.6)" color="#ffb7b0"/>
+            </g>
+            <path id="wall" d="M45 201V110L104 50L157 103H250V201Z"/>
+            <path id="roof" d="M103 38Q164 52 221 52Q242 98 273 113Q226 125 165 116Z"/>
+            <path id="cabin-window" d="M65 162V139C65 95 141 95 141 139V162Z"/>
+            <path id="cabin-entry" d="M164 201V146C164 105 222 105 222 146V201Z"/>
+          </defs>
+          <ellipse cx="150" cy="203" rx="147" ry="24" fill="url(#foot)"/>
+          <g class="chimney-smoke" transform="translate(201 31)" fill="url(#smoke-puff)">
+            <circle r="10"/><circle r="9"/><circle r="11"/><circle r="9"/><circle r="10"/>
+          </g>
+          <g class="cabin-paint" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M188 81V38H214V86Z" fill="#c68378" stroke="#8d5461" stroke-width="4"/>
+            <path d="M190 50h21m-19 9h17m-7-1v-7" stroke="#ffd3a6" stroke-width="2"/>
+            <rect x="183" y="31" width="36" height="12" rx="3" fill="#efd8b7" stroke="#895564" stroke-width="3"/>
+            <use href="#wall" fill="url(#wood)" stroke="#875456" stroke-width="5"/>
+            <use href="#wall" fill="url(#planks)"/>
+            <path d="M47 192H249M152 115V199M58 110V190M242 112V186" stroke="#985356" stroke-width="6" opacity=".69"/>
+            <use href="#roof" fill="url(#shingles)" stroke="#85495e" stroke-width="6"/>
+            <use href="#roof" fill="url(#tiles)"/>
+            <path d="M28 116Q76 84 103 39Q132 87 172 117" stroke="#864e5b" stroke-width="20" fill="none"/>
+            <path d="M26 111Q69 81 103 35Q136 83 173 113" stroke="#ffded0" stroke-width="10" fill="none"/>
+            <path d="M25 107Q69 76 103 31Q136 76 174 109" stroke="#d9737a" stroke-width="4" fill="none"/>
+            <circle cx="103" cy="85" r="15" fill="#8b5965" stroke="#ffe4be" stroke-width="4"/>
+            <path d="M103 96Q82 82 94 78Q100 75 103 81Q108 72 114 80Q118 86 103 96" fill="#ffe7a4"/>
+            <path d="M83 201L62 212H228L218 202Z" fill="#e1b79d" stroke="#91616b" stroke-width="3"/>
+            <path d="M151 203H230M147 209H235" stroke="#f8dfbf" stroke-width="5"/>
+            <use href="#cabin-window" fill="#58425e" stroke="#885056" stroke-width="11"/>
+            <use href="#cabin-entry" fill="#49344c" stroke="#815052" stroke-width="10"/>
+            <use href="#sprig" x="252" y="192"/><use href="#sprig" x="268" y="182"/>
+            <use href="#sprig" x="243" y="172"/><use href="#sprig" x="36" y="190"/>
+            <use href="#sprig" x="49" y="178"/><use href="#sprig" x="59" y="195"/>
+            <use href="#sprig" x="136" y="67"/><use href="#sprig" x="155" y="86"/>
+            <use href="#sprig" x="168" y="103"/><use href="#sprig" x="188" y="108"/>
+            <use href="#sprig" x="160" y="121" transform="translate(40 30) scale(.75)"/>
+            <g color="#ffb6cc"><use href="#posy" x="63" y="210"/><use href="#posy" x="247" y="214"/><use href="#posy" x="24" y="205"/></g>
+            <g color="#fff2c7"><use href="#posy" x="45" y="212"/><use href="#posy" x="267" y="208"/><use href="#posy" x="133" y="207"/></g>
+            <path d="M82 169H146L141 184H86Z" fill="#c9756c" stroke="#975762" stroke-width="3"/>
+            <g transform="translate(111 176) scale(.48)">
+              <use href="#sprig" x="-62"/><use href="#sprig" x="-27"/><use href="#sprig" x="7"/><use href="#sprig" x="37"/><use href="#sprig" x="61"/>
+            </g>
+          </g>
+          <use class="window-light" href="#cabin-window" fill="url(#lamp)"/>
+          <use href="#cabin-window" fill="none" stroke="#ffe9c6" stroke-width="4"/>
+          <path d="M103 108V162M66 131H141" fill="none" stroke="#dd946e" stroke-width="3"/>
+          <use href="#cabin-entry" fill="url(#lamp)" class="threshold-light"/>
+          <g class="cabin-door">
+            <use href="#cabin-entry" fill="#668687" stroke="#ffdfb3" stroke-width="3"/>
+            <path d="M169 151H217V195H169ZM185 151V195M201 151V195" fill="none" stroke="#425469" stroke-width="2.4"/>
+            <circle cx="193" cy="137" r="10" fill="url(#lamp)" stroke="#ffdfb3" stroke-width="2"/>
+            <circle cx="211" cy="166" r="4" fill="#ffe8a0" stroke="#a4654f" stroke-width="2"/>
+          </g>
+        </svg>
+        <canvas class="walk-home"></canvas>
       </div>
       <div class="wrap site-footer">
         <span>© <span id="year"></span> 王晗 · 北京林业大学</span>
@@ -721,11 +813,14 @@
     <script src="publications.js"></script>
     <script src="script.js?v=garden"></script>
     <script src="course-demos.js"></script>
-    <script src="courses.js"></script>
+    <script src="courses.js?v=storybook"></script>
     <script src="linabell-effects.js"></script>
     <script src="linabell-model.js"></script>
     <script src="linabell.js"></script>
     <script src="linabell-peek.js?v=garden"></script>
-    <script src="meadow-run.js?v=portrait-window"></script>
+    <script src="meadow-run.js?v=storybook-3"></script>
+    <script src="garden-play.js?v=storybook-3"></script>
+    <script src="garden-scenes.js?v=chimney"></script>
+    <script src="garden-story.js?v=storybook-3"></script>
   </body>
 </html>

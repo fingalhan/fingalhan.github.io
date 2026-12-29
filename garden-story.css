@@ -1,0 +1,82 @@
+/* The scenery never takes a click or changes the size of the content. */
+:is(.bio-guests,.book-guests,.walk-home,.cottage,.ride-home) {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.meadow-track { z-index: 3; }
+.hero .scroll-down { z-index: 4; }
+.bio-guests {
+  height: 94px;
+  width: 142px;
+  bottom: 100%;
+  right: 6%;
+}
+#teaching { position: relative; }
+.book-guests { width: 100%; inset: 0; height: 100%; z-index: 2; }
+.visiting ~ .bell-perch, .unpacking .bell-perch { visibility: hidden; }
+body:has(.ride-home, .bio-guests.visiting) .meadow-track { visibility: hidden; }
+.signature-replay { display: block; border-radius: 12px; }
+.signature-replay:disabled { cursor: default; }
+.signature-replay:enabled:is(:hover,:focus-visible) { filter: drop-shadow(0 0 5px #fa9c9ab3); }
+.motion-on .course-book.await-book:not(:focus-within) { opacity: 0; }
+.course-book.delivering { transform-origin: center; will-change: transform; }
+.motion-on .campus-scene {
+  height: clamp(248px,26vw,450px);
+  mask-image: linear-gradient(transparent, black 23%, black 96%, transparent);
+}
+.cottage {
+  width: auto;
+  height: 88%;
+  left: 34%;
+  bottom: 1%;
+  transform: translateX(-50%);
+  overflow: visible;
+  filter: drop-shadow(1px 6px 4px #6428492b);
+  z-index: 1;
+}
+.cabin-door {
+  transform-origin: 164px 164px;
+  transform: perspective(360px) rotateY(var(--door,0deg));
+}
+.threshold-light { opacity: var(--warmth,0); }
+#smoke-puff { color: #ab8baf; }
+[data-theme="night"] #smoke-puff { color: #fff4e3; }
+.chimney-smoke circle { opacity: 0; }
+.motion-on .fire-lit .chimney-smoke circle {
+  animation-name: chimney-drift;
+  animation-duration: 3.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.motion-on .fire-lit:not(.in-view) .chimney-smoke circle { animation-play-state: paused; }
+.chimney-smoke circle:nth-child(2) { animation-delay: .7s; }
+.chimney-smoke circle:nth-child(3) { animation-delay: 1.4s; }
+.chimney-smoke circle:nth-child(4) { animation-delay: 2.1s; }
+.chimney-smoke circle:nth-child(5) { animation-delay: 2.8s; }
+@keyframes chimney-drift {
+  0%   { transform: translate(0, 2px) scale(.48); opacity: 0; }
+  16%  { transform: translate(2px, -8px) scale(.82); opacity: .83; }
+  38%  { transform: translate(11px, -21px) scale(1.14); opacity: .75; }
+  64%  { transform: translate(14px, -36px) scale(1.42); opacity: .53; }
+  100% { transform: translate(35px, -58px) scale(1.9); opacity: 0; }
+}
+.window-light {
+  opacity: var(--light,.12);
+  filter: drop-shadow(0 0 11px #ffb357);
+}
+[data-theme="night"] .cabin-paint { filter: brightness(.76) saturate(.87) hue-rotate(-12deg); }
+[data-theme="night"] .cabin-door { filter: brightness(.87); }
+[data-theme="night"] .window-light { filter: drop-shadow(0 0 19px #ffb650); }
+.walk-home { inset: 0; width: 100%; height: 100%; z-index: 2; }
+.ride-home { position: fixed; right: 4%; bottom: 0; z-index: 8; }
+html:not(.motion-on) :is(.bio-guests,.book-guests,.walk-home,.ride-home) { display: none; }
+@media (max-width: 700px) {
+  .motion-on .campus-scene { height: clamp(173px,39vw,250px); }
+  .cottage { height: min(85%,49vw); left: 30%; }
+  .bio-guests { width: 110px; height: 73px; right: 3%; }
+}
+@media print {
+  :is(.meadow-track,.bio-guests,.book-guests,.walk-home,.ride-home) { display: none; }
+  .course-book { opacity: 1 !important; transform: none !important; }
+}

@@ -48,10 +48,12 @@
   right.addEventListener("animationcancel", finishOpening);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .55) return;
+      if (!entry.isIntersecting || entry.intersectionRatio < .25) return;
       observer.unobserve(book);
-      showContents();
-    }, { threshold: .55 });
+      if (motion() && window.bringCourseBook && !book.querySelector(".open")) {
+        window.bringCourseBook(showContents);
+      } else showContents();
+    }, { threshold: .25 });
     observer.observe(book);
     for (const link of document.querySelectorAll('a[href="#teaching"]')) {
       link.addEventListener("click", () => {
