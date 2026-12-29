@@ -39,6 +39,7 @@
   --paper: #fcfbff;
 }
 
+.season-picker { position: relative; }
 .season-switch {
   display: inline-flex;
   align-items: center;
@@ -56,17 +57,65 @@
   white-space: nowrap;
 }
 .season-switch svg:last-of-type { width: 13px; height: 13px; }
-.season-switch select {
+.season-switch[aria-expanded="true"] svg:last-of-type { rotate: 180deg; }
+.season-switch:is(:hover, [aria-expanded="true"]) { border-color: var(--garden-action); }
+.season-switch:focus-visible { outline: 3px solid var(--garden-action); outline-offset: 3px; }
+
+.season-menu {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  opacity: 0;
-  font-size: 16px;
+  z-index: 1;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 192px;
+  max-height: calc(100dvh - var(--header) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 7px;
+  border: 1px solid var(--garden-edge);
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  box-shadow: 0 12px 32px #3025401a, 0 3px 10px var(--garden-shadow);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .035em;
 }
-.season-switch:hover { border-color: var(--garden-action); }
-.season-switch:focus-within { outline: 3px solid var(--garden-action); outline-offset: 3px; }
+.season-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 41px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+.season-menu [role="separator"] { margin: 5px 10px; height: 1px; background: var(--garden-edge); opacity: .65; }
+.season-menu small { color: var(--garden-deep); font-size: 12px; font-weight: 500; }
+.season-menu .icon { width: 18px; height: 18px; color: var(--garden-deep); }
+.season-menu [value="spring"] .icon { color: #db7598; }
+.season-menu [value="summer"] .icon { color: #50a29e; }
+.season-menu [value="autumn"] .icon { color: #d88a5b; }
+.season-menu [value="winter"] .icon { color: #8294de; }
+.season-menu button:hover { background: color-mix(in srgb, var(--garden-action) 8%, transparent); }
+.season-menu button:focus-visible { outline: 2px solid var(--garden-action); outline-offset: -2px; }
+.season-menu [aria-checked="true"] {
+  color: var(--garden-deep);
+  background: var(--garden-soft);
+  font-weight: 600;
+}
+.season-menu [aria-checked="true"]::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  margin: 0 3px 3px auto;
+  rotate: 45deg;
+}
+@media (pointer: coarse) { .season-menu button { min-height: 45px; } }
 .nav-links a:is([aria-current],:hover) { color: var(--garden-deep); }
 .nav-links a::after { background: var(--garden-action); }
 .contact-link, .secondary-link, .more-publications {

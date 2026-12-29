@@ -7,12 +7,12 @@
     <meta name="description" content="北京林业大学王晗教授、博士生导师个人主页。个人简介、研究方向、代表论文、学生团队与教学。" />
     <title>王晗 | 北京林业大学</title>
     <link rel="icon" href="assets/favicon.png" />
-    <script src="garden.js?v=moonlight"></script>
+    <script src="garden.js?v=local-clock"></script>
     <link rel="stylesheet" href="styles.css?v=seasons" />
     <link rel="stylesheet" href="courses.css" />
     <link rel="stylesheet" href="butterflies.css" />
     <link rel="stylesheet" href="linabell-peek.css" />
-    <link rel="stylesheet" href="garden.css?v=soft-tones" />
+    <link rel="stylesheet" href="garden.css?v=season-menu" />
     <link rel="stylesheet" href="research.css" />
     <link rel="stylesheet" href="night.css" />
   </head>
@@ -79,18 +79,34 @@
           <a href="#teaching">教学课程</a>
         </nav>
         <div class="header-tools">
-          <label class="season-switch" hidden>
-            <svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>
-            <span id="season-name" aria-hidden="true">春樱</span>
-            <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
-            <select id="season" aria-label="切换花园季节">
-              <option value="auto">跟随月份</option>
-              <option value="spring">春樱</option>
-              <option value="summer">夏荫</option>
-              <option value="autumn">秋叶</option>
-              <option value="winter">冬雪</option>
-            </select>
-          </label>
+          <div class="season-picker" hidden>
+            <button class="season-switch" type="button" id="season" aria-haspopup="menu" aria-controls="season-menu" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>
+              <span id="season-name">春樱</span>
+              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+            </button>
+            <div class="season-menu" id="season-menu" role="menu" aria-label="花园季节" hidden>
+              <button type="button" role="menuitemradio" tabindex="-1" value="auto" aria-checked="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1"/>
+                </svg>
+                跟随月份 <small id="month-season"></small>
+              </button>
+              <div role="separator"></div>
+              <button type="button" role="menuitemradio" tabindex="-1" value="spring" aria-checked="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>春樱
+              </button>
+              <button type="button" role="menuitemradio" tabindex="-1" value="summer" aria-checked="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-summer"/></svg>夏荫
+              </button>
+              <button type="button" role="menuitemradio" tabindex="-1" value="autumn" aria-checked="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-autumn"/></svg>秋叶
+              </button>
+              <button type="button" role="menuitemradio" tabindex="-1" value="winter" aria-checked="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-winter"/></svg>冬雪
+              </button>
+            </div>
+          </div>
           <button class="theme-switch" type="button" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
             <svg class="icon" aria-hidden="true"><use href="#icon-summer"/></svg>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>

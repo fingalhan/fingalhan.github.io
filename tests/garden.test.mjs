@@ -23,80 +23,141 @@ test("automatic seasons follow the calendar and manual settings take priority", 
   assert.equal(seasons.resolveSeason("bogus",12),"winter");
 });
 
-test("day and night use the system appearance until a valid choice is stored", () => {
-  assert.equal(seasons.resolveTheme(null, true), "night");
-  assert.equal(seasons.resolveTheme(undefined, false), "day");
-  assert.equal(seasons.resolveTheme("unknown", false), "day");
-  assert.equal(seasons.resolveTheme("day", true), "day");
-  assert.equal(seasons.resolveTheme("night", false), "night");
+test("local daylight starts at 06:00 and ends at 18:00, including New Year's Eve", () => {
+  for (const [hour, minute, theme, date, nextHour] of [
+    [0, 0, "night", 31, 6], [5, 59, "night", 31, 6],
+    [6, 0, "day", 31, 18], [17, 59, "day", 31, 18],
+    [18, 0, "night", 32, 6], [23, 59, "night", 32, 6],
+  ]) {
+    const period = seasons.clockPeriod(new Date(2026, 11, 31, hour, minute));
+    assert.equal(period.theme, theme);
+    assert.equal(period.until, new Date(2026, 11, date, nextHour).getTime());
+  }
 });
 
 const gardenScript = await readFile(new URL("../garden.js", import.meta.url), "utf8");
-function loadGarden(storage, dark = false) {
-  const events = { addEventListener(type, callback) { this[type] = callback; } };
-  const toggle = { ...events, setAttribute(key, value) { this[key] = value; } };
-  const select = { ...events, options: [{}], parentElement: {} };
-  const system = { ...events, matches: dark };
-  const meta = {};
-  const data = {};
-  let ready = false;
-  const document = {
-    ...events,
-    documentElement: { dataset: data },
-    getElementById(id) { return ready ? (id === "season" ? select : {}) : null; },
-    querySelector(selector) {
-      if (selector === ".theme-switch") return toggle;
-      if (selector.startsWith("meta")) return meta;
-      return { setAttribute() {} };
-    },
-  };
-  runInNewContext(gardenScript, { document, localStorage: storage, matchMedia: () => system });
-  const initialTheme = data.theme;
-  ready = true;
-  document.DOMContentLoaded();
-  return { toggle, select, system, data, meta, initialTheme };
-}
-
-test("theme and season persist independently and are applied before the controls load", () => {
-  const values = new Map();
+function loadGarden(values = new Map(), start = new Date(2026, 4, 31, 12)) {
+  let now = start, timer, focused;
+  class Clock extends Date {
+    constructor(timestamp = now.getTime()) { super(timestamp); }
+  }
   const storage = {
     getItem: key => values.get(key),
     setItem: (key, value) => values.set(key, value),
     removeItem: key => values.delete(key),
   };
-  const { toggle, select, system, data, meta } = loadGarden(storage);
-  system.matches = true;
-  system.change();
-  assert.equal(toggle["aria-checked"], "true");
-  toggle.click();
-  assert.equal(data.theme, "day");
-  system.matches = false;
-  system.change();
-  toggle.click();
-  const nightColor = meta.content;
-  for (const value of ["spring", "summer", "autumn", "winter"]) {
-    select.change({ target: { value } });
-    assert.equal(data.season, value);
-    assert.equal(data.theme, "night");
-    assert.equal(meta.content, nightColor);
-  }
-  const restored = loadGarden(storage);
-  assert.equal(restored.initialTheme, "night");
-  assert.equal(restored.data.season, "winter");
-  restored.toggle.click();
-  assert.equal(restored.toggle["aria-checked"], "false");
-  assert.equal(restored.data.season, "winter");
-  assert.notEqual(restored.meta.content, nightColor);
-  assert.equal(loadGarden(storage, true).initialTheme, "day");
+  const element = () => ({
+    addEventListener(type, callback) { this[type] = callback; },
+    setAttribute(key, value) { this[key] = value; },
+    focus() { focused = this; },
+  });
+  const items = ["auto", "spring", "summer", "autumn", "winter"].map(value => ({ ...element(), value }));
+  const picker = { ...element(), contains: target => items.includes(target) };
+  const toggle = element(), menu = { hidden: true }, meta = {}, data = {};
+  const trigger = { ...element(), parentElement: picker, querySelector: element };
+  const document = {
+    ...element(),
+    documentElement: { dataset: data },
+    getElementById: id => ({ season: trigger, "season-menu": menu }[id] || element()),
+    querySelector: selector => selector === ".theme-switch" ? toggle : meta,
+    querySelectorAll: () => items,
+  };
+  runInNewContext(gardenScript, {
+    document, window: element(), localStorage: storage, Date: Clock,
+    setTimeout(callback, delay) { timer = { callback, delay }; },
+    clearTimeout() { timer = undefined; },
+  });
+  const initialTheme = data.theme;
+  document.DOMContentLoaded();
+  return {
+    trigger, toggle, picker, menu, items, data, meta, initialTheme, document,
+    focus: () => focused, delay: () => timer?.delay,
+    advance(time) { now = time; timer?.callback(); },
+  };
+}
+
+test("a page left open tracks both boundaries and follows the month at midnight", () => {
+  const page = loadGarden(new Map(), new Date(2026, 4, 31, 17, 59, 59, 750));
+  assert.equal(page.initialTheme, "day");
+  assert.equal(page.delay(), 250);
+  page.advance(new Date(2026, 4, 31, 18));
+  assert.equal(page.toggle["aria-checked"], "true");
+  assert.equal(page.data.season, "spring");
+  page.advance(new Date(2026, 5, 1));
+  assert.equal(page.data.season, "summer");
+  assert.equal(page.data.theme, "night");
+  page.document.hidden = true;
+  page.document.visibilitychange();
+  assert.equal(page.delay(), undefined);
+  page.advance(new Date(2026, 5, 1, 6));
+  page.document.hidden = false;
+  page.document.visibilitychange();
+  assert.equal(page.data.theme, "day");
+  assert.equal(page.delay(), 60000);
 });
 
-test("blocking browser storage still allows a theme change for the current visit", () => {
+test("manual themes last only to the next boundary and never overwrite the season", () => {
+  const values = new Map([["garden-theme", "night"]]);
+  const page = loadGarden(values);
+  assert.equal(page.initialTheme, "day");
+  page.toggle.click();
+  const nightColor = page.meta.content;
+  for (const item of page.items.slice(1)) {
+    item.click();
+    assert.equal(page.data.season, item.value);
+    assert.equal(page.data.theme, "night");
+    assert.equal(page.meta.content, nightColor);
+  }
+  const restored = loadGarden(values);
+  assert.equal(restored.initialTheme, "night");
+  assert.equal(restored.data.season, "winter");
+  restored.advance(new Date(2026, 4, 31, 18));
+  assert.match(restored.toggle.title, /跟随本地时间/);
+  restored.advance(new Date(2026, 5, 1, 6));
+  assert.equal(restored.data.theme, "day");
+  assert.equal(restored.data.season, "winter");
+  assert.notEqual(restored.meta.content, nightColor);
+  assert.equal(loadGarden(values, new Date(2026, 5, 1, 9)).initialTheme, "day");
+});
+
+test("the second click immediately restores automatic switching, even when storage is blocked", () => {
   const blocked = () => { throw new Error("Storage disabled"); };
-  const { toggle, data, system } = loadGarden({ getItem: blocked, setItem: blocked });
+  const { toggle, data, advance } = loadGarden({ get: blocked, set: blocked, delete: blocked });
   toggle.click();
-  system.change();
   assert.equal(data.theme, "night");
-  assert.equal(toggle["aria-checked"], "true");
+  toggle.click();
+  assert.equal(data.theme, "day");
+  advance(new Date(2026, 4, 31, 18));
+  assert.equal(data.theme, "night");
+});
+
+test("season menu supports keyboard navigation, selection, outside click and Escape", () => {
+  const { trigger, menu, items, picker, focus, data, document } = loadGarden();
+  const press = key => picker.keydown({ target: focus(), key, preventDefault() {} });
+  trigger.click();
+  assert.equal(trigger["aria-expanded"], "true");
+  assert.equal(focus(), items[0]);
+  press("ArrowUp");
+  assert.equal(focus(), items[4]);
+  press("Home");
+  press("ArrowDown");
+  press("ArrowDown");
+  focus().click();
+  assert.equal(data.season, "summer");
+  assert.deepEqual(items.filter(item => item["aria-checked"] === "true"), [items[2]]);
+  assert.equal(focus(), trigger);
+  assert.equal(menu.hidden, true);
+  trigger.click();
+  assert.equal(focus(), items[2]);
+  press("End");
+  press("Escape");
+  assert.equal(data.season, "summer");
+  assert.equal(focus(), trigger);
+  trigger.click();
+  document.click({ target: {} });
+  assert.equal(menu.hidden, true);
+  items[0].click();
+  assert.equal(data.season, "spring");
 });
 
 test("all seasonal artwork and footer images are local WebP files", async () => {
