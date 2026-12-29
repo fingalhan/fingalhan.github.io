@@ -170,12 +170,31 @@
     };
 
     const lightsOn = 5.55;
+    let game, assets, visit=0;
+    async function loadYard() {
+      const load=async src=>{
+        const image=new Image();
+        image.src=src;
+        try { await image.decode(); return image; }
+        catch { return null; }
+      };
+      const photos=new Set(Array.from(document.querySelectorAll("#students .cohort li img"),img=>img.src));
+      const [mallet,bump,...faces]=await Promise.all([
+        load("assets/students/mallet.svg"),load("assets/students/bump.svg"),...Array.from(photos,load),
+      ]);
+      return {mallet,bump,faces:faces.filter(Boolean)};
+    }
     function arriving(t) {
       const {c,draw,joint,glints}=home;
       const room=cottage.getBoundingClientRect(), landscape=campus.getBoundingClientRect();
       const z=room.width/300;
       const x0=room.left-landscape.left, y0=room.top-landscape.top;
       const door=x0+193*z, floor=y0+202*z;
+      const layout={door,floor,z,width:landscape.width};
+      if (game) {
+        if (t<game.duration) return game.play(t,layout);
+        t-=game.duration;
+      }
       const open=between(t,1.62,2.08)*(1-between(t,4.29,4.99));
       const light=between(t,4.9,lightsOn);
       cottage.style.setProperty("--door",(-105*open)+"deg");
@@ -199,9 +218,12 @@
         const walk=between(t,second ? .17 : 0,at);
         const cross=between(t,enter,enter+.71);
         const peek=second?between(t,2.76,3.05)*(1-between(t,3.36,3.71)):0;
-        const s=(second ? .71 : .78)*z;
-        const x=mix(mix(landscape.width+54*z,door+(second?105:45)*z,walk),door,cross)+9*z*peek;
-        const y=floor+(13-8*walk-7*cross+8*sin(PI*walk))*z;
+        const size=(second ? .71 : .78)*z;
+        const start=game?.departure(layout,second) ?? rest(landscape.width+54*z,floor+13*z,size);
+        const wait=door+(second ? (game ? -11 : 105) : 45)*z;
+        const s=mix(start.scale,size,walk);
+        const x=mix(mix(start.x,wait,walk),door,cross)+9*z*peek;
+        const y=mix(start.y,floor+5*z,walk)+(8*sin(PI*walk)-7*cross)*z;
         const wave=second?peek>.77:t>3.05 && t<3.65;
         c.save();
         c.globalAlpha=1-between(cross,.63,.99)+peek;
@@ -210,8 +232,8 @@
           c.rect(door-27*z,floor-78*z,54*z,76*z);
           c.clip();
         }
-        draw({...rest(x,y,s*(1-.26*cross),wave?1:-1),phase:t*13,
-          run:1-between(walk,.87,1)+sin(PI*cross),wave:wave?t:0,
+        draw({...rest(x,y,s*(1-.26*cross),wave || (game && second && t<.17)?1:-1),phase:t*13,
+          run:between(walk,0,.12)*(1-between(walk,.87,1))+sin(PI*cross),wave:wave?t:0,
           shadow:1-cross,empty:true,reach:second?0:sin(PI*between(t,1.33,2.2))},second);
         c.restore();
       }
@@ -245,16 +267,25 @@
       }
     }
     let atHome=false, nearHome=false;
-    function homecoming() {
+    async function homecoming() {
       if (atHome || !enabled()) return;
       atHome=true;
-      play(home,lightsOn,arriving,null,trips.has(classes)?2.46:.1,true);
+      const id=++visit;
+      const {faces,mallet,bump}=await (assets ??= loadYard());
+      if (id!==visit || !enabled()) return;
+      // Missing photos should never prevent the original walk and light-up.
+      if (window.GardenMoles && mallet && faces.length>=3) {
+        game=window.GardenMoles.match(home,faces,mallet,bump);
+      }
+      play(home,lightsOn+(game?.duration ?? 0),arriving,null,trips.has(classes)?2.46:.1,true);
     }
     new IntersectionObserver(([entry])=>{
       cottage.classList.toggle("in-view",entry.isIntersecting);
-      nearHome=entry.intersectionRatio>=.57;
+      nearHome=entry.intersectionRatio>=.86 ||
+        (entry.intersectionRatio>=.57 && entry.boundingClientRect.bottom<=innerHeight);
       if (nearHome) homecoming();
-    },{threshold:[0,.57]}).observe(campus);
+      else if (!entry.isIntersecting && atHome && !cottage.classList.contains("fire-lit")) resetHome();
+    },{threshold:[0,.57,.86]}).observe(campus);
 
     function balloon() {
       if (!enabled() || scrollY<100) return;
@@ -296,9 +327,11 @@
       },()=>ride.canvas.remove());
     }
     function resetHome() {
+      visit++;
       finish(home);
       home.clear();
       atHome=false;
+      game=null;
       cottage.classList.remove("fire-lit");
       cottage.removeAttribute("style");
     }
@@ -307,10 +340,10 @@
       balloon();
     });
     new ResizeObserver(()=>{
-      if (!atHome || trips.has(home) || !enabled()) return;
+      if (!cottage.classList.contains("fire-lit") || trips.has(home) || !enabled()) return;
       home.size(campus.clientWidth,campus.clientHeight);
       home.clear();
-      arriving(lightsOn);
+      arriving(lightsOn+(game?.duration ?? 0));
     }).observe(campus);
     new MutationObserver(()=>{
       if (!enabled()) {

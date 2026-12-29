@@ -140,6 +140,40 @@ motionButton.addEventListener("click", () => {
 reduced.addEventListener("change", applyMotion);
 applyMotion();
 
+// Each listing has its own button and timers, even if two listings share a portrait.
+const students = document.querySelector("#students");
+for (const image of students.querySelectorAll(".cohort li > img")) {
+  const avatar = document.createElement("button");
+  const name = image.parentElement.querySelector("h4").textContent;
+  avatar.type = "button";
+  avatar.className = "student-avatar";
+  avatar.setAttribute("aria-label", `敲一敲${name}的头像`);
+  image.draggable = false;
+  image.replaceWith(avatar);
+  avatar.append(image);
+
+  let swingTimer, bumpTimer;
+  avatar.addEventListener("click", event => {
+    clearTimeout(swingTimer);
+    clearTimeout(bumpTimer);
+    if (avatar.classList.contains("has-bump")) {
+      avatar.classList.remove("swinging", "has-bump");
+      void avatar.offsetWidth; // Restart the animations even on a fast double tap.
+    }
+    if (motionEnabled) {
+      // Swap the cursor for the same mallet, starting at the actual contact point.
+      const mouse = event.detail && event.pointerType !== "touch" && pointer.matches;
+      avatar.style.setProperty("--mallet-x", mouse ? event.offsetX + "px" : "95%");
+      avatar.style.setProperty("--mallet-y", mouse ? event.offsetY + "px" : "0%");
+      avatar.classList.add("swinging");
+      swingTimer = setTimeout(() => avatar.classList.remove("swinging"), 380);
+    }
+    avatar.classList.add("has-bump");
+    bumpTimer = setTimeout(() => avatar.classList.remove("has-bump"), 3200);
+  });
+}
+students.classList.add("mallet-ready");
+
 mascot.addEventListener("click", () => {
   if (mascot.classList.contains("greet")) return;
   mascot.classList.add("greet");

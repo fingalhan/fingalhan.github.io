@@ -155,11 +155,13 @@
       });
     }
 
-    function arm(model, angle, near, elbow = -.94) {
+    function arm(model, angle, near, elbow = -.94, tool) {
       const [x,y,w,h] = model.sleeve;
       joint(near ? -10 : 10, -19, angle, () => {
         c.drawImage(parts, x,y,w,h*.54, -5.4,-4,10.8,15);
         joint(0,8,elbow, () => {
+          // Pivot the prop at the palm, independent of how much the elbow bends.
+          if (tool) joint(0,10,-angle-elbow,tool.draw);
           c.drawImage(parts, x,y+h*.34,w,h*.66, -5.4,-4,10.8,17);
         });
       });
@@ -197,7 +199,8 @@
         leg(model,phase+PI,1,pose);
         leg(model,phase,-1,pose);
         joint(0,0,.14*run+.025*step+.24*dip-.09*tuck-.28*(pose.sit || 0)+(pose.bow || 0), () => {
-          arm(model,mix(mix(-.54-1.34*tuck,.20+.87*cos(phase),run),
+          if (pose.tool) arm(model,pose.tool.shoulder,false,pose.tool.elbow,pose.tool);
+          else arm(model,mix(mix(-.54-1.34*tuck,.20+.87*cos(phase),run),
             -1.75,pose.reach || 0),false,mix(-.4,-.94,run));
           const waist = plush ? 34 : 29;
           c.drawImage(parts,...model.jacket,-waist/2,-28,waist,31);

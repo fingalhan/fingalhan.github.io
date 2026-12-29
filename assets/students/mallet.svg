@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ffd8de"/>
+      <stop offset=".45" stop-color="#ff93ab"/>
+      <stop offset="1" stop-color="#dd4e7c"/>
+    </linearGradient>
+    <linearGradient id="mint">
+      <stop stop-color="#73c3bd"/>
+      <stop offset=".6" stop-color="#b9ffed"/>
+      <stop offset="1" stop-color="#63acae"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-40 22 21)" stroke="#743d56" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M19 22h6l1 17q-4 3-8 0z" fill="url(#mint)"/>
+    <path d="m19 32 6-2m-6 6 6-2" stroke="#4b949b" stroke-width="1.2"/>
+    <rect x="17" y="37" width="10" height="4" rx="2" fill="#ffcc77"/>
+    <rect x="17" y="22" width="10" height="5" rx="2" fill="#ffdc88"/>
+    <rect x="8" y="8.5" width="28" height="15" rx="4" fill="url(#pink)"/>
+    <path d="M13 11h17" stroke="#ffefda"/>
+    <rect x="6.5" y="7" width="6" height="18" rx="3" fill="url(#pink)"/>
+    <rect x="31.5" y="7" width="6" height="18" rx="3" fill="url(#pink)"/>
+    <path d="M9 10v6m25-6v6" stroke="#fff3e4"/>
+    <path d="m22 9.6 2 4 4.5.6-3.3 3.1.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.1 4.5-.6Z" fill="#ffdf78" stroke-width="1.15"/>
+  </g>
+</svg>

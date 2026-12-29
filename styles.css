@@ -876,6 +876,76 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
 .cohort h4 { font-size: 16px; letter-spacing: .03em; }
 .cohort p { font-size: 14px; color: var(--body); line-height: 1.55; text-wrap: balance; }
 
+/* The cursor hotspot and the swing both pivot on the pink striking face. */
+@media (any-pointer: fine) {
+  #students.mallet-ready { cursor: url("assets/students/mallet.svg") 6 28, auto; }
+  .student-avatar { cursor: url("assets/students/mallet.svg") 6 28, pointer; }
+  .motion-on .student-avatar.swinging { cursor: none; }
+  .student-avatar:hover img { box-shadow: 0 0 0 2px #ff95ae, 0 4px 12px #be497747; }
+}
+.student-avatar {
+  --hit-x: 80%;
+  --hit-y: 18%;
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  user-select: none;
+}
+.student-avatar img {
+  pointer-events: none;
+  transform-origin: 50% 90%;
+  transition: box-shadow .15s;
+}
+.student-avatar::before, .student-avatar::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.student-avatar::before {
+  z-index: 2;
+  left: calc(var(--hit-x) - 6px);
+  top: calc(var(--hit-y) - 28px);
+  width: 100%;
+  height: 100%;
+  background: url("assets/students/mallet.svg") left top / 44px 44px no-repeat;
+  transform-origin: 6px 28px;
+}
+.student-avatar::after {
+  left: var(--hit-x);
+  top: var(--hit-y);
+  translate: -50% -80%;
+  rotate: 42deg;
+  width: 88%;
+  aspect-ratio: 58 / 22;
+  background: url("assets/students/bump.svg") center / contain no-repeat;
+  transform-origin: 50% 80%;
+  transform: scaleY(0);
+  transition: transform .28s ease-in, opacity .28s;
+}
+.student-avatar.has-bump::after { opacity: 1; transform: none; }
+.motion-on .student-avatar.swinging::before { animation: mallet-swing .38s ease-in-out both; }
+.motion-on .student-avatar.has-bump img { animation: avatar-bounce .44s .10s ease-out; }
+.motion-on .student-avatar.has-bump::after { animation: bump-pop .46s .14s ease-out both; }
+@keyframes mallet-swing {
+  0%, 100% { opacity: 1; transform: translate(calc(var(--mallet-x) - var(--hit-x)),calc(var(--mallet-y) - var(--hit-y))); }
+  19% { opacity: 1; transform: translate(10px,-14px) rotate(33deg); }
+  35% { opacity: 1; transform: translate(-3px,4px) rotate(-6deg); }
+  62% { opacity: 1; transform: translate(10px,-12px) rotate(22deg); }
+}
+@keyframes avatar-bounce {
+  12% { transform: scale(1.1,.82) rotate(-5deg); }
+  42% { transform: scale(.94,1.08) rotate(4deg); }
+  70% { transform: scale(1.03,.97) rotate(-2deg); }
+}
+@keyframes bump-pop {
+  0% { opacity: 0; transform: translateY(7px) scale(.65,0); }
+  34% { opacity: 1; transform: translateY(-2px) scale(.95,1.24); }
+  60% { transform: scale(1.09,.86); }
+  81% { transform: scale(.98,1.06); }
+  100% { opacity: 1; transform: none; }
+}
+
 @media (max-width: 1110px) {
   .student-groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
