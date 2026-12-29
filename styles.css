@@ -286,6 +286,39 @@ h1 img { width: 2.55em; transform: translateY(.05em); }
   border: 2px dashed #e9a4bc;
   opacity: .8;
 }
+/* The frame stays put as the photo swings out on its upper-right hinge. */
+.motion-on .portrait.window-open::after {
+  --window-frame: white;
+  --window-trim: #eebd82;
+  --window-shade: #77446555;
+  --window-light: radial-gradient(ellipse at 36% 48%, #fffadea8, transparent 62%),
+    linear-gradient(#fffbef40, #ffe7ac33);
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--window-light), var(--garden) 20% 80% / auto 111% no-repeat;
+  box-shadow:
+    inset 0 0 0 clamp(7px, .8vw, 12px) var(--window-frame),
+    inset 0 0 0 clamp(9px, 1vw, 15px) var(--window-trim),
+    inset -12px 18px 34px 10px var(--window-shade),
+    0 0 0 2px var(--garden-edge), 0 12px 24px var(--garden-shadow);
+}
+[data-theme="night"].motion-on .portrait.window-open::after {
+  --window-frame: #e2ddfa;
+  --window-trim: #b19ac9;
+  --window-shade: #18173584;
+  --window-light: radial-gradient(ellipse at 36% 63%, #ffe9bc66, transparent 55%),
+    linear-gradient(#25294cda, #5b508690);
+}
+.motion-on .portrait.window-open .portrait-image {
+  transform-origin: 94% 29%;
+  transform: perspective(var(--depth)) rotate3d(.35, 1, 0, var(--swing));
+  box-shadow: calc(-1 * var(--rim)) var(--rim) 0 var(--garden-edge), -8px 12px 24px #27183438;
+  pointer-events: none;
+  will-change: transform;
+}
 .portrait .blossoms {
   position: absolute;
   top: 0;
@@ -931,7 +964,7 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .contact-link { padding-inline: 12px; gap: 6px; height: 36px; font-size: 13px; }
   .header-tools { margin-right: -5px; }
   .hero-inner { display: flex; flex-direction: column-reverse; padding: 36px 0 80px; gap: 32px; }
-  .hero-copy { padding: 0; text-align: center; }
+  .hero-copy { padding: 0; text-align: center; z-index: 2; }
   .eyebrow, .role, .hero-actions, h1 { justify-content: center; }
   .eyebrow { font-size: 10px; letter-spacing: .14em; gap: 7px; }
   .eyebrow .icon { font-size: 14px; }
@@ -1019,7 +1052,7 @@ html.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after {
 .motion-on .hero-inner {
   padding-bottom: calc(var(--run-height) + var(--run-inset) + 12px);
 }
-.meadow-run {
+.meadow-track {
   position: absolute;
   inset: auto 0 var(--run-inset);
   width: 100%;
@@ -1027,5 +1060,12 @@ html.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after {
   pointer-events: none;
   z-index: 1;
 }
-html:not(.motion-on) .meadow-run { visibility: hidden; }
+.meadow-run {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+html:not(.motion-on) .meadow-track { visibility: hidden; }
 .hero .scroll-down { z-index: 2; }
