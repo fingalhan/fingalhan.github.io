@@ -52,7 +52,7 @@
   .header-tools { gap: 1px; }
 }
 @media (max-width: 440px) {
-  .header-inner .contact-link { display: none; }
+  .brand-suffix { display: none; }
   .theme-switch { margin-left: 4px; }
 }
 @media (max-width: 399px) {

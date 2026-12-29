@@ -7,6 +7,7 @@
   --pink: #ee7b9e;
   --header: 76px;
   --gutter: clamp(20px, 6vw, 100px);
+  --page-width: min(1140px, 100% - 2 * var(--gutter));
   --gap: clamp(20px, 2.1vw, 32px);
 }
 
@@ -34,7 +35,7 @@ button {
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 3px solid #9e70c4; outline-offset: 4px; }
 ::selection { color: #662341; background: #ffd6e4; }
-.wrap { width: min(1140px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap { width: var(--page-width); margin-inline: auto; }
 .symbols { position: absolute; width: 0; height: 0; }
 .icon {
   width: 1.25em;
@@ -98,7 +99,7 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .nav-links a[aria-current]::after, .nav-links a:hover::after {
   transform: translateX(-50%) rotate(-4deg);
 }
-.header-tools { gap: 14px; }
+.header-tools { position: relative; gap: 14px; }
 .icon-button {
   position: relative;
   display: grid;
@@ -130,8 +131,48 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   font-weight: 600;
   transition: transform .25s, box-shadow .25s, background-color .25s;
 }
-.contact-link { font-size: 14px; height: 40px; padding: 0 19px; }
+.contact-link { font-size: 14px; height: 40px; padding: 0 19px; list-style: none; cursor: pointer; }
+.contact-link::-webkit-details-marker { display: none; }
 .contact-link:hover { background-color: #ffe9f1; }
+.contact-picker[open] .contact-link { background: var(--garden-soft); }
+.contact-card {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 11px);
+  right: 0;
+  width: min(292px, 100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - var(--header) - 16px);
+  overflow-y: auto;
+  padding: 18px 20px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--garden-edge);
+  background: linear-gradient(145deg, var(--garden-soft), transparent 65%), var(--surface, #fff);
+  box-shadow: 0 14px 35px #3025401a, 0 4px 12px var(--garden-shadow);
+}
+.contact-close { position: absolute; right: 10px; top: 10px; color: var(--body); }
+.contact-address {
+  margin: 6px 0 15px;
+  color: var(--garden-deep);
+  font-size: 17px;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.contact-actions { display: flex; gap: 10px; }
+.contact-actions > * {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--garden-deep);
+  border: 1px solid var(--garden-edge);
+}
+.contact-actions .contact-copy { background: var(--garden-deep); color: var(--paper); border-color: transparent; }
+.contact-actions > :hover { box-shadow: 0 3px 10px var(--garden-shadow); }
 .menu-toggle { display: none; }
 
 /* The flowers stay at the very edges, even on wide monitors. */
@@ -562,7 +603,19 @@ body:has(#model-viewer[open]) { overflow: hidden; }
 }
 
 /* Pearlescent paper */
-.content { padding-block: 34px 56px; }
+.content {
+  --inset: calc((100% - var(--page-width)) / 2);
+  padding-inline: var(--inset);
+  padding-block: 34px 56px;
+}
+/* Fade the pink margins into the existing paper at the meadow and lakeside. */
+[data-theme="day"] .content {
+  --blush: rgb(255 157 191 / 23%);
+  --fade: calc(var(--inset) + min(10vw, 140px));
+  background:
+    linear-gradient(var(--paper), transparent 120px, transparent calc(100% - 150px), var(--paper)),
+    linear-gradient(90deg, var(--blush), transparent var(--fade), transparent calc(100% - var(--fade)), var(--blush));
+}
 .overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

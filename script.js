@@ -4,6 +4,8 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 const header = document.querySelector(".site-header");
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
+const contactPicker = document.querySelector(".contact-picker");
+const closeContact = contactPicker.querySelector(".contact-close");
 const links = Array.from(nav.querySelectorAll("a"));
 const sections = links.map(link => document.querySelector(link.hash));
 const mobile = matchMedia("(max-width: 860px)");
@@ -15,15 +17,26 @@ function setMenu(open) {
 }
 
 menu.hidden = false;
+closeContact.hidden = false;
+function dismissContact() {
+  contactPicker.open = false;
+  contactPicker.querySelector("summary").focus({ preventScroll: true });
+}
+closeContact.addEventListener("click", dismissContact);
+contactPicker.addEventListener("focusout", event => {
+  if (event.relatedTarget && !contactPicker.contains(event.relatedTarget)) contactPicker.open = false;
+});
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 mobile.addEventListener("change", () => setMenu(false));
 document.addEventListener("click", event => {
   if (!menu.contains(event.target)) setMenu(false);
+  if (!contactPicker.contains(event.target)) contactPicker.open = false;
 });
 header.addEventListener("focusout", event => {
   if (!header.contains(event.relatedTarget)) setMenu(false);
 });
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && contactPicker.open) dismissContact();
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     setMenu(false);
     menu.focus();
@@ -62,27 +75,31 @@ window.addEventListener("resize", updateNav);
 window.addEventListener("hashchange", updateNav);
 window.addEventListener("pageshow", updateNav);
 
-const copyButton = document.querySelector(".copy-email");
-const feedback = document.querySelector(".copy-feedback");
-const address = document.querySelector("#contact a");
-let feedbackTimer;
-
-copyButton.hidden = false;
-copyButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(address.textContent.trim());
-    feedback.textContent = "邮箱已复制";
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(address);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    feedback.textContent = "请手动复制";
-  }
-  clearTimeout(feedbackTimer);
-  feedbackTimer = setTimeout(() => { feedback.textContent = ""; }, 2000);
-});
+function bindEmailCopy(container, addressSelector) {
+  const button = container.querySelector(".copy-email, .contact-copy");
+  const address = container.querySelector(addressSelector);
+  const feedback = container.querySelector('[role="status"]');
+  const idle = feedback.textContent;
+  let timer;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      feedback.textContent = "邮箱已复制";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "请手动复制";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { feedback.textContent = idle; }, 2000);
+  });
+}
+bindEmailCopy(document.querySelector("#contact"), "a");
+bindEmailCopy(contactPicker, ".contact-address");
 
 window.PublicationBrowser.init(updateNav);
 

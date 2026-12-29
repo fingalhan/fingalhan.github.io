@@ -265,7 +265,6 @@
   .return-home { grid-row: 1 / span 2; grid-column: 2; }
 }
 @media (max-width: 370px) {
-  .header-inner .contact-link { display: none; }
   .brand { gap: 4px; }
   .header-tools { gap: 0; }
 }

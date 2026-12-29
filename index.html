@@ -8,19 +8,22 @@
     <title>王晗 | 北京林业大学</title>
     <link rel="icon" href="assets/favicon.png" />
     <script src="garden.js?v=local-clock"></script>
-    <link rel="stylesheet" href="styles.css?v=side-bump" />
+    <link rel="stylesheet" href="styles.css?v=contact-card" />
     <link rel="stylesheet" href="courses.css" />
     <link rel="stylesheet" href="butterflies.css" />
     <link rel="stylesheet" href="linabell-peek.css" />
-    <link rel="stylesheet" href="garden.css?v=season-menu" />
+    <link rel="stylesheet" href="garden.css?v=contact-card" />
     <link rel="stylesheet" href="research.css" />
-    <link rel="stylesheet" href="night.css" />
+    <link rel="stylesheet" href="night.css?v=contact-card" />
     <link rel="stylesheet" href="garden-story.css?v=chimney" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="mail" viewBox="0 0 24 24">
         <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
       </symbol>
       <symbol id="book" viewBox="0 0 24 24">
         <path d="M12 6Q8 3 2 4.5v15Q8 18 12 21q4-3 10-1.5v-15Q16 3 12 6v15"/>
@@ -67,9 +70,9 @@
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="#home">
+        <a class="brand" href="#home" aria-label="王晗的主页">
           <img src="assets/favicon.png" width="48" height="48" alt="" />
-          王晗的主页
+          <span>王晗<span class="brand-suffix">的主页</span></span>
         </a>
         <nav class="nav-links" id="sections" aria-label="页面导航">
           <a href="#home" aria-current="location">首页</a>
@@ -115,9 +118,27 @@
           <button class="motion-toggle icon-button" type="button" aria-label="页面动效" aria-pressed="true" title="关闭页面动效" hidden>
             <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
           </button>
-          <a class="contact-link" aria-label="联系我" href="mailto:wanghan@bjfu.edu.cn">
-            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>联系我</span>
-          </a>
+          <details class="contact-picker">
+            <summary class="contact-link" aria-label="联系我">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>联系我</span>
+            </summary>
+            <div class="contact-card" role="group" aria-labelledby="contact-title">
+              <strong id="contact-title">联系王晗教授</strong>
+              <button class="contact-close icon-button" type="button" aria-label="关闭联系卡" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+              <p class="contact-address">wanghan@bjfu.edu.cn</p>
+              <div class="contact-actions">
+                <button type="button" class="contact-copy" aria-label="复制邮箱" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+                  <span role="status">复制邮箱</span>
+                </button>
+                <a href="mailto:wanghan@bjfu.edu.cn" title="使用默认邮件应用写邮件">
+                  <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>写邮件
+                </a>
+              </div>
+            </div>
+          </details>
           <button class="menu-toggle icon-button" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="sections" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
           </button>
@@ -150,9 +171,7 @@
                 wanghan@bjfu.edu.cn
               </a>
               <button class="copy-email icon-button" type="button" aria-label="复制邮箱" title="复制邮箱" hidden>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
-                </svg>
+                <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
               </button>
               <span class="copy-feedback" role="status"></span>
             </div>
@@ -191,7 +210,7 @@
         <a class="scroll-down" href="#bio" aria-label="向下阅读个人简介"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </section>
 
-      <div class="wrap content">
+      <div class="content">
         <div class="overview">
           <section id="bio" class="panel" aria-labelledby="bio-title">
             <canvas class="bio-guests" aria-hidden="true"></canvas>
@@ -811,7 +830,7 @@
     <script src="publication-reveal.js"></script>
     <script src="research-art.js"></script>
     <script src="publications.js"></script>
-    <script src="script.js?v=side-bump"></script>
+    <script src="script.js?v=contact-card"></script>
     <script src="course-demos.js"></script>
     <script src="courses.js?v=storybook"></script>
     <script src="linabell-effects.js"></script>
