@@ -1,0 +1,302 @@
+/* The switch is independent of the season and page motion controls. */
+.theme-switch {
+  --dial: 26px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, var(--dial));
+  grid-template-rows: var(--dial);
+  place-items: center;
+  padding: 3px;
+  border-radius: 24px;
+  color: #766b8b;
+  background: #f0edf6;
+  box-shadow: inset 0 0 0 1px #e2dbea;
+}
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  width: var(--dial);
+  height: var(--dial);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px #62487630;
+}
+.motion-on .theme-switch::before { transition: transform .25s ease; }
+.theme-switch .icon { position: relative; width: 17px; height: 17px; stroke-width: 2; }
+.theme-switch .icon:first-child { color: #ab6223; }
+.theme-switch:hover { outline: 1px solid var(--garden-edge); }
+.theme-switch:focus-visible { outline: 3px solid var(--garden-action); }
+.theme-switch[aria-checked="true"] {
+  color: #aaa9ca;
+  background: #292c49;
+  box-shadow: inset 0 0 0 1px #4a4d6a;
+}
+.theme-switch[aria-checked="true"]::before {
+  transform: translateX(100%);
+  background: #d9d5ff;
+  box-shadow: 0 0 9px #c9c2ff42;
+}
+.theme-switch[aria-checked="true"] .icon:first-child { color: inherit; }
+.theme-switch[aria-checked="true"] .icon:last-child { color: #34315f; }
+.night-sky { display: none; }
+@media (min-width: 1111px) { .header-tools { gap: 9px; } }
+@media (min-width: 861px) and (max-width: 1020px) {
+  .header-inner .contact-link { padding: 0; width: 36px; height: 36px; }
+  .contact-link span { display: none; }
+  .nav-links { gap: 14px; }
+}
+@media (max-width: 455px) {
+  .theme-switch { --dial: 24px; }
+  .header-tools .icon-button { width: 35px; }
+  .header-tools { gap: 1px; }
+}
+@media (max-width: 440px) {
+  .header-inner .contact-link { display: none; }
+  .theme-switch { margin-left: 4px; }
+}
+@media (max-width: 399px) {
+  .season-switch { gap: 2px; padding-inline: 6px; }
+  .season-switch svg:first-child { display: none; }
+}
+@media (max-width: 364px) { .brand img { display: none; } }
+
+/* Reuse the four botanical panoramas, with a different horizon in each season. */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --paper: #141529;
+  --ink: #fbf6ff;
+  --body: #d0cfe4;
+  --rose: #ffb4d4;
+  --pink: #ffabd1;
+  --surface: #22243d;
+  --edge: #414260;
+  --lilac: #d6bdff;
+  --horizon: #ce91bc;
+  --garden-sky: #282846;
+  --garden-action: #efa8cf;
+  --garden-deep: #ffd0e2;
+  --garden-soft: color-mix(in srgb, var(--garden-action) 13%, var(--paper));
+  --garden-edge: color-mix(in srgb, var(--garden-action) 38%, var(--paper));
+  --garden-shadow: color-mix(in srgb, var(--garden-action) 18%, transparent);
+}
+[data-theme="night"][data-season="summer"] {
+  --horizon: #78bcc6;
+  --garden-action: #80d6cc;
+  --garden-deep: #b9f2ec;
+}
+[data-theme="night"][data-season="autumn"] {
+  --horizon: #e49781;
+  --garden-action: #ffac98;
+  --garden-deep: #ffdbc2;
+}
+[data-theme="night"][data-season="winter"] {
+  --horizon: #9da9da;
+  --garden-action: #abbcff;
+  --garden-deep: #dedaff;
+}
+
+[data-theme="night"] .hero {
+  background:
+    radial-gradient(ellipse 22% 62% at 100% 10%, #b6ace345, transparent),
+    radial-gradient(ellipse 20% 53% at 0% 10%, #b6ace345, transparent),
+    radial-gradient(ellipse 35% 66% at 28% 37%, #171937ed 10%, #1e2145a6 55%, transparent),
+    radial-gradient(ellipse 58% 43% at 53% 93%, var(--horizon), transparent 95%),
+    linear-gradient(#171d40, #3b4275 48%, #7876a7 78%, #57537a);
+}
+[data-theme="night"] .garden-panorama {
+  background-image: var(--garden);
+  background-size: 100% 100%;
+  mix-blend-mode: multiply;
+}
+[data-theme="night"] .night-sky {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(to top, #15182e73, transparent 16%);
+}
+.night-sky::before, .night-sky::after {
+  content: "";
+  position: absolute;
+  inset: -8vw 0;
+  transform: skewY(-7deg);
+  mask-image: linear-gradient(black, #000b 38%, transparent 77%);
+  background:
+    radial-gradient(circle, #fff6d9 0 .8px, transparent 1.6px) 0 0 / 137px 101px,
+    radial-gradient(circle, #d8dfffcc 0 .7px, transparent 1.3px) 19px 11px / 79px 67px,
+    radial-gradient(circle, #fff9 .5px, transparent 1.3px) 36px 38px / 101px 127px;
+}
+.night-sky::after {
+  transform: skewY(9deg);
+  background:
+    radial-gradient(circle, #ffffe8 1px, #f9dcaa66 1.7px, transparent 5px) 11px 0 / 251px 181px,
+    radial-gradient(circle, #e6e3ff 1px, #c3ccff4d 1.6px, transparent 4px) 48px 36px / 199px 113px;
+}
+.motion-on .night-sky::after { animation: starlight 4.8s ease-in-out infinite alternate; }
+@keyframes starlight { from { opacity: .36; } to { opacity: 1; } }
+.moon {
+  position: absolute;
+  z-index: 1;
+  top: 11%;
+  left: 51%;
+  transform: translateX(-50%);
+  width: clamp(48px, 4.8vw, 78px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 26% 48%, #d3af9836 8%, transparent 10%),
+    radial-gradient(circle at 37% 64%, #d3af982b 6%, transparent 8%),
+    radial-gradient(circle at 73% 23%, #d3af982e 7%, transparent 9%),
+    radial-gradient(circle at 37% 29%, #fffef3 12%, #fff1cb 70%, #f5d8c0);
+  box-shadow: 0 0 12px #fff6d897, 0 0 44px 10px #ffdfb444, 0 0 110px 38px #fbcef526;
+}
+@media (min-width: 701px) and (max-width: 990px) {
+  [data-theme="night"] .garden-panorama { background-size: 115% 100%; }
+}
+@media (max-width: 700px) {
+  [data-theme="night"] .hero {
+    background:
+      radial-gradient(ellipse 64% 42% at 50% 62%, #191b3cf7 16%, #1e2145ae 66%, transparent),
+      linear-gradient(#20264c, #515881 53%, var(--horizon) 93%, #565581);
+  }
+  [data-theme="night"] .garden-panorama { background-size: auto 100%; }
+  [data-theme="night"] .hero-inner::before { display: none; }
+  .moon { width: clamp(35px, 10vw, 52px); top: 8%; left: 83%; }
+}
+
+/* Night navigation and hero controls. */
+[data-theme="night"] .site-header { background: #18192ff5; border-color: #373953; }
+@media (max-width: 860px) {
+  [data-theme="night"] .nav-links { background: #18192f; box-shadow: 0 15px 24px #090b1c55; }
+}
+[data-theme="night"] :focus-visible { outline-color: #dfc6ff; }
+[data-theme="night"] h1 { color: #fff8fb; }
+[data-theme="night"] h1 img { filter: brightness(1.3) saturate(.8); }
+[data-theme="night"] .hero-copy { text-shadow: 0 1px 5px #11142a85; }
+[data-theme="night"] #contact, [data-theme="night"] .eyebrow { color: #f5eafa; }
+[data-theme="night"] .portrait-image {
+  border-color: #e2ddfa;
+  box-shadow: 0 0 0 2px var(--garden-edge), 0 0 46px var(--garden-shadow);
+}
+[data-theme="night"] .portrait::before { border-color: var(--garden-action); }
+[data-theme="night"] .primary-link { color: #20203a; text-shadow: none; }
+[data-theme="night"] :is(.secondary-link, .contact-link, .more-publications, .scroll-down, .open-model) {
+  background: #252641ed;
+  color: var(--garden-deep);
+  border-color: var(--garden-edge);
+  box-shadow: 0 4px 16px #10122347;
+}
+[data-theme="night"] :is(.icon-button, .contact-link, .secondary-link, .more-publications, .open-model):hover {
+  background: var(--garden-soft);
+  color: var(--garden-deep);
+}
+[data-theme="night"] .motion-toggle[aria-pressed="false"] { color: #c2bfd5; }
+[data-theme="night"] .motion-toggle[aria-pressed="false"]::after { box-shadow: 0 -2px #18192f; }
+[data-theme="night"] .copy-feedback { color: var(--paper); text-shadow: none; }
+[data-theme="night"] :is(.bio-book-hint, .bell-bubble, .greeting) {
+  background: #49314c;
+  border-color: #895775;
+  color: #ffd9eb;
+}
+[data-theme="night"] :is(.bio-book, .bell-peek):is(:hover, :focus-visible) :is(.bio-book-hint, .bell-bubble) {
+  background: #603d5c;
+}
+
+/* Keep the same category colors, with light text on tinted surfaces. */
+[data-theme="night"] .panel {
+  --accent: var(--rose);
+  --rim: color-mix(in srgb, var(--accent) 26%, var(--paper));
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  background: linear-gradient(125deg, var(--surface) 32%, var(--tint));
+  border-color: var(--rim);
+  box-shadow: 0 10px 32px #0d0e213d;
+}
+[data-theme="night"] .panel::before {
+  background: radial-gradient(210px circle at var(--x) var(--y), #e3d6ff19, transparent);
+}
+[data-theme="night"] .lit::after { opacity: .43; }
+[data-theme="night"] :is(#research, .cohort:nth-child(2)) { --accent: var(--lilac); }
+[data-theme="night"] #research { --rim: #574b76; --tint: #302c50; }
+[data-theme="night"] .cohort:nth-child(3) { --accent: #96dfd2; }
+[data-theme="night"] .cohort:nth-child(4) { --accent: #fac49c; }
+[data-theme="night"] .cohort img { border-color: var(--tint); }
+[data-theme="night"] .badge { background: #492f4b; color: var(--rose); }
+[data-theme="night"] .subtitle { color: #e1afcb; }
+[data-theme="night"] :is(#research, #teaching) .badge { background: #41345f; color: var(--lilac); }
+[data-theme="night"] :is(#research, #teaching) .subtitle,
+[data-theme="night"] :is(#topic-link, .topic-summary) { color: var(--lilac); }
+[data-theme="night"] .topic-preview { border-color: var(--edge); }
+[data-theme="night"] .word {
+  --color: color-mix(in srgb, var(--chip) 86%, white);
+  background: color-mix(in srgb, var(--chip) 15%, var(--paper));
+  border-color: color-mix(in srgb, var(--chip) 30%, transparent);
+}
+[data-theme="night"] .word:nth-child(1), [data-theme="night"] .word:nth-child(6) { --chip: #ff9dc4; }
+[data-theme="night"] .word:nth-child(2), [data-theme="night"] .word:nth-child(7) { --chip: #cdaaff; }
+[data-theme="night"] .word:nth-child(3), [data-theme="night"] .word:nth-child(8) { --chip: #87dfd0; }
+[data-theme="night"] .word:nth-child(4) { --chip: #ffc18e; }
+[data-theme="night"] .word:nth-child(5) { --chip: #a2ccff; }
+[data-theme="night"] .word button[aria-pressed="true"] { color: var(--paper); }
+[data-theme="night"] .year-filter button:not([aria-pressed="true"]) { color: var(--body); }
+[data-theme="night"] .publication-year h3::after { background: linear-gradient(90deg, var(--garden-edge), transparent); }
+[data-theme="night"] .publication-list::before { opacity: .46; }
+[data-theme="night"] .publication-item {
+  border-color: var(--edge);
+  background: var(--surface);
+  box-shadow: 0 5px 16px #0d0e211a;
+}
+[data-theme="night"] .publication-item:is(:hover, :focus-within) { border-color: var(--garden-action); }
+[data-theme="night"] .publication-authors strong { color: var(--ink); }
+[data-theme="night"] .publication-meta { color: #bfbed7; }
+[data-theme="night"] .paper-zoom img { filter: brightness(.88); }
+[data-theme="night"] #paper-viewer { background: var(--surface); }
+[data-theme="night"] #paper-viewer .icon-button { background: #252641ed; }
+
+/* Keep the printed illustrations legible on warm lamplit pages. */
+[data-theme="night"] .course-book {
+  background: linear-gradient(90deg, #824968, #b77c8c 48%, #673754 50%, #b77c8c 52%, #824968);
+  box-shadow: inset 0 2px 3px #fff3, 0 3px #592f50, 0 12px 32px #0e0f22;
+}
+[data-theme="night"] .course-chapter {
+  --body: #493444;
+  --accent: #82354e;
+  --wash: #edd4bf;
+  box-shadow: 0 2px #877167, 0 4px #c7a998, 0 6px #897268;
+}
+[data-theme="night"] .course-chapter[data-demo="processing"] { --accent: #674177; }
+[data-theme="night"] .course-page {
+  color: #493346;
+  background:
+    linear-gradient(to var(--out), #54323b54, transparent 12%),
+    radial-gradient(ellipse at 50% 47%, #f8e8d2, #e1c8b4 78%, #bea090);
+  box-shadow: inset 0 0 0 1px #927268;
+}
+[data-theme="night"] .folio { color: #795245; }
+[data-theme="night"] .course-page::before { border-color: #89634c65; }
+[data-theme="night"] .campus-scene {
+  isolation: isolate;
+  background: linear-gradient(#171932, #53558b 40%, #dfa3a9 57%, #6b709d 76%, #363752);
+}
+[data-theme="night"] .campus-scene img { mix-blend-mode: multiply; }
+[data-theme="night"] .campus-scene::after {
+  opacity: 1;
+  background: radial-gradient(ellipse 22% 21% at 74% 54%, #ffbb7455, transparent);
+}
+[data-theme="night"] .site-footer { color: var(--body); }
+[data-theme="night"] #model-viewer {
+  border-color: #66618b;
+  background: radial-gradient(ellipse at 50% 37%, #59456a, #25253f 68%, #20213c);
+}
+[data-theme="night"] :is(.close-model, .routine, .tricks button, .enable-motion) {
+  background: var(--surface);
+  border-color: #615576;
+  color: var(--rose);
+  box-shadow: none;
+}
+[data-theme="night"] :is(.model-hint, .pose-count) { color: var(--body); }
+[data-theme="night"] .routine button { color: var(--rose); }
+[data-theme="night"] .routine [data-pause-pose] { background: var(--rose); color: var(--paper); }
+[data-theme="night"] :is(.routine button:not([data-pause-pose]), .tricks button):hover { background: #533654; }

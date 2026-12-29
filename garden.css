@@ -1,0 +1,227 @@
+/* Spring is also the no-script fallback. Only one panorama is requested per season. */
+:root {
+  --garden: url("assets/meadow.webp");
+  --garden-sky: #fff8f6;
+  --garden-action: #c64474;
+  --garden-deep: #ae335f;
+  --garden-soft: #fff0f5;
+  --garden-edge: #efc0d1;
+  --garden-shadow: #ad427632;
+}
+:root[data-season="summer"] {
+  --garden: url("assets/garden/summer.webp");
+  --garden-sky: #f3fbfc;
+  --garden-action: #467b87;
+  --garden-deep: #386679;
+  --garden-soft: #eaf7f8;
+  --garden-edge: #bcdde3;
+  --garden-shadow: #537c9c30;
+  --paper: #fcfcff;
+}
+:root[data-season="autumn"] {
+  --garden: url("assets/garden/autumn.webp");
+  --garden-sky: #fff7f0;
+  --garden-action: #af5c54;
+  --garden-deep: #974957;
+  --garden-soft: #fff1ec;
+  --garden-edge: #efc7bf;
+  --garden-shadow: #ba687233;
+  --paper: #fffbfa;
+}
+:root[data-season="winter"] {
+  --garden: url("assets/garden/winter.webp");
+  --garden-sky: #f7f8ff;
+  --garden-action: #6267ae;
+  --garden-deep: #4e5396;
+  --garden-soft: #eff1ff;
+  --garden-edge: #cdd3f4;
+  --garden-shadow: #6863a837;
+  --paper: #fcfbff;
+}
+
+.season-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 6px;
+  padding: 0 10px;
+  height: 38px;
+  color: var(--garden-deep);
+  border: 1px solid var(--garden-edge);
+  border-radius: 22px;
+  background: var(--garden-soft);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.season-switch svg:last-of-type { width: 13px; height: 13px; }
+.season-switch select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+  font-size: 16px;
+}
+.season-switch:hover { border-color: var(--garden-action); }
+.season-switch:focus-within { outline: 3px solid var(--garden-action); outline-offset: 3px; }
+.nav-links a:is([aria-current],:hover) { color: var(--garden-deep); }
+.nav-links a::after { background: var(--garden-action); }
+.contact-link, .secondary-link, .more-publications {
+  color: var(--garden-deep);
+  border-color: var(--garden-edge);
+}
+.contact-link { background: white; }
+.contact-link:hover, .secondary-link:hover, .more-publications:hover { background: var(--garden-soft); }
+.eyebrow, .motion-toggle[aria-pressed="true"], .hero-copy #contact a svg { color: var(--garden-deep); }
+.eyebrow::after { background: linear-gradient(90deg,var(--garden-action),transparent); }
+.garden-panorama {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 26% 47% at 26% 34%,var(--garden-sky) 32%,color-mix(in srgb,var(--garden-sky) 78%,transparent) 55%,transparent 98%),
+    var(--garden) center / 100% 100% no-repeat;
+}
+
+/* Tone only the landscape, including its two narrow-screen edge layers. */
+[data-season="summer"] .garden-panorama {
+  filter: hue-rotate(57deg) saturate(.68) contrast(.89) brightness(1.06);
+}
+[data-season="autumn"] .garden-panorama {
+  filter: hue-rotate(-14deg) saturate(.72) contrast(.89) brightness(1.06);
+}
+
+[data-season="summer"] .petal {
+  border-radius: 100% 0 90% 0;
+  background: linear-gradient(35deg,#68b4a0a6,#bde8dd91);
+}
+[data-season="autumn"] .petal {
+  width: 19px;
+  height: 18px;
+  background: linear-gradient(60deg,#d77970c9,#f5bb8ebd);
+  clip-path: polygon(46% 100%,48% 79%,19% 82%,23% 68%,1% 46%,18% 45%,15% 26%,37% 37%,50% 0,63% 37%,86% 26%,82% 45%,100% 46%,77% 68%,81% 82%,53% 79%,51% 100%);
+}
+[data-season="winter"] .petal {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #9ab7ec85;
+  background: #fff;
+  animation-name: snowfall;
+}
+[data-season="winter"] .petal:nth-child(even) { width: 4px; height: 4px; }
+@keyframes snowfall {
+  from { top: -4%; translate: -18px 0; }
+  48% { translate: 21px 0; }
+  to { top: 101%; translate: -6px 0; }
+}
+
+/* The sky fades into the course spread. The links sit on solid paper below it. */
+.content { padding-bottom: 14px; }
+.garden-footer { position: relative; }
+.campus-scene {
+  position: relative;
+  overflow: hidden;
+  height: clamp(230px, 25vw, 455px);
+  mask-image: linear-gradient(transparent, black 33%, black 95%, transparent);
+}
+.campus-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.campus-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--garden-edge),transparent 66%);
+  opacity: .27;
+}
+.campus-scene i {
+  position: absolute;
+  top: 66%;
+  left: 13%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fffde0;
+  box-shadow: 0 0 4px 2px #ffdd82, 0 0 14px 5px #ffe4a6;
+}
+.campus-scene i:nth-of-type(2) { left: 25%; top: 51%; --delay: -1.6s; }
+.campus-scene i:nth-of-type(3) { left: 43%; top: 78%; --delay: -3.3s; }
+.campus-scene i:nth-of-type(4) { left: 62%; top: 48%; --delay: -4.4s; }
+.campus-scene i:nth-of-type(5) { left: 76%; top: 82%; --delay: -2.5s; }
+.campus-scene i:nth-of-type(6) { left: 91%; top: 63%; --delay: -1s; }
+.motion-on .campus-scene i { animation: firefly 6s ease-in-out var(--delay,0s) infinite; }
+@keyframes firefly {
+  0%,100% { opacity: .18; transform: translate(-6px,0); }
+  40% { opacity: .92; transform: translate(14px,-13px); }
+  73% { opacity: .42; transform: translate(4px,-18px); }
+}
+.site-footer { border: 0; padding-block: 20px 26px; }
+.site-footer a { color: var(--garden-deep); min-height: 40px; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.return-home { font-weight: 600; }
+@media (max-width: 1110px) {
+  .nav-links { gap: 17px; }
+  .header-tools { gap: 5px; }
+  .header-inner .contact-link { padding-inline: 12px; }
+  .brand { font-size: 18px; gap: 6px; }
+  .brand img { width: 40px; }
+}
+@media (min-width: 861px) and (max-width: 980px), (max-width: 510px) {
+  .header-inner .contact-link { padding: 0; width: 36px; height: 36px; }
+  .contact-link span { display: none; }
+}
+@media (max-width: 990px) {
+  .garden-panorama { background-size: auto, 115% 100%; }
+}
+@media (max-width: 860px) {
+  .nav-links a[aria-current] { background: var(--garden-soft); }
+  .nav-links { gap: 6px; }
+}
+@media (max-width: 700px) {
+  .hero { --run-height: 84px; }
+  .garden-panorama { background: var(--garden) center / auto 100% no-repeat; }
+  .garden-panorama::before, .garden-panorama::after, .hero-inner::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+  }
+  .garden-panorama::before, .garden-panorama::after {
+    background: var(--garden) left / auto 100% no-repeat;
+    mask-image: linear-gradient(to right, black, transparent 35%);
+  }
+  .garden-panorama::after {
+    background-position: right;
+    mask-image: linear-gradient(to left, black, transparent 35%);
+  }
+  .hero-inner::before {
+    z-index: -1;
+    background: radial-gradient(ellipse 61% 32% at 50% 65%,var(--garden-sky) 28%,transparent 100%);
+  }
+  .season-switch { height: 35px; gap: 4px; padding-inline: 8px; font-size: 13px; }
+  .header-tools { gap: 2px; margin-right: 0; }
+  .brand { font-size: 16px; }
+  .brand img { width: 34px; }
+  .campus-scene { height: clamp(106px, 32vw, 229px); }
+  .campus-scene img { object-position: center bottom; }
+  .site-footer { display: grid; grid-template-columns: 1fr auto; padding-block: 12px 24px; column-gap: 8px; }
+  .site-footer .footer-email { grid-row: 2; min-height: 32px; }
+  .return-home { grid-row: 1 / span 2; grid-column: 2; }
+}
+@media (max-width: 370px) {
+  .header-inner .contact-link { display: none; }
+  .brand { gap: 4px; }
+  .header-tools { gap: 0; }
+}
+@media (max-width: 340px) {
+  .brand img { width: 28px; }
+  .season-switch { padding: 0 6px; }
+  .header-tools .icon-button { width: 34px; }
+}

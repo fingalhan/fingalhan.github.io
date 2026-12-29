@@ -72,7 +72,7 @@
     schedule();
   });
 
-  // Observe the actual corner, not the whole card. Filtered papers disappear automatically.
+  // Limit the decoration to non-interactive corners outside the paper grid.
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.intersectionRatio >= .75) visible.add(entry.target);
@@ -81,7 +81,7 @@
     if (!visible.has(button.parentElement)) show();
   }, { rootMargin: "-76px 0px 0px", threshold: .75 });
 
-  for (const card of document.querySelectorAll(".panel, .publication-item, .course-book")) {
+  for (const card of document.querySelectorAll("#bio, .cohort, .course-book")) {
     const perch = document.createElement("span");
     perch.className = "bell-perch";
     card.append(perch);

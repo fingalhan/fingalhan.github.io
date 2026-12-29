@@ -84,56 +84,13 @@ copyButton.addEventListener("click", async () => {
   feedbackTimer = setTimeout(() => { feedback.textContent = ""; }, 2000);
 });
 
-// Derive the year controls from the publication list so new years need no JS changes.
-const filter = document.querySelector(".year-filter");
-const years = Array.from(document.querySelectorAll(".publication-year"));
-const items = Array.from(document.querySelectorAll(".publication-item"));
-const more = document.querySelector(".more-publications");
-let revealClicks = 0;
-let selectedYear = null;
-
-function showPapers() {
-  const limit = window.PublicationReveal.getVisiblePublicationCount(items.length, revealClicks);
-  items.forEach((item, index) => {
-    item.hidden = selectedYear ? !selectedYear.contains(item) : index >= limit;
-  });
-  years.forEach(year => {
-    year.hidden = !year.querySelector(".publication-item:not([hidden])");
-  });
-  more.hidden = Boolean(selectedYear) || limit >= items.length;
-  updateNav();
-}
-
-for (const year of [null, ...years]) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = year ? year.querySelector("h3").textContent.replace("年", "").trim() : "全部";
-  button.setAttribute("aria-pressed", String(!year));
-  button.setAttribute("aria-controls", "publication-list");
-  button.addEventListener("click", () => {
-    filter.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-pressed", "true");
-    selectedYear = year;
-    showPapers();
-  });
-  filter.append(button);
-}
-filter.hidden = false;
-more.addEventListener("click", () => {
-  const firstNew = items.find(item => item.hidden);
-  revealClicks++;
-  showPapers();
-  if (more.hidden || more.matches(":focus-visible")) {
-    firstNew?.querySelector("a").focus({ preventScroll: true });
-  }
-});
-showPapers();
+window.PublicationBrowser.init(updateNav);
 
 // Motion is optional. A saved choice overrides the OS preference.
 const motionButton = document.querySelector(".motion-toggle");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pointer = matchMedia("(hover: hover) and (pointer: fine)");
-const cards = document.querySelectorAll(".panel, .publication-item");
+const cards = document.querySelectorAll(".panel");
 const words = Array.from(document.querySelectorAll(".word"));
 const petals = document.querySelector(".petals");
 const mascot = document.querySelector(".mascot");
@@ -226,7 +183,7 @@ cards.forEach(card => {
     }
   });
   card.addEventListener("pointermove", event => {
-    if (!motionEnabled || !pointer.matches || !bounds) return;
+    if (!motionEnabled || !pointer.matches || !bounds || event.target.closest(".topic-preview")) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       if (!motionEnabled) return;
