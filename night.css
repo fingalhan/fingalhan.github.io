@@ -177,10 +177,6 @@
 [data-theme="night"] h1 img { filter: brightness(1.3) saturate(.8); }
 [data-theme="night"] .hero-copy { text-shadow: 0 1px 5px #11142a85; }
 [data-theme="night"] #contact, [data-theme="night"] .eyebrow { color: #f5eafa; }
-[data-theme="night"] .portrait-image {
-  border-color: #e2ddfa;
-  box-shadow: 0 0 0 2px var(--garden-edge), 0 0 46px var(--garden-shadow);
-}
 [data-theme="night"] .portrait::before { border-color: var(--garden-action); }
 [data-theme="night"] .primary-link { color: #20203a; text-shadow: none; }
 [data-theme="night"] :is(.secondary-link, .contact-link, .more-publications, .scroll-down) {

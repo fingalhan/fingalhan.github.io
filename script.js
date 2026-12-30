@@ -217,13 +217,13 @@ mascot.addEventListener("click", () => {
 
 // Cache the resting geometry, otherwise a tilted surface feeds back into the pointer position.
 cards.forEach(card => {
-  const activeEdition = card.classList.contains("portrait") ? "research" : "garden";
+  const isPortrait = card.classList.contains("portrait");
   let bounds;
   let scrollAtEntry;
   let centers;
   let frame;
   card.addEventListener("pointerenter", () => {
-    if (!motionEnabled || !pointer.matches || document.documentElement.dataset.edition !== activeEdition) return;
+    if (!motionEnabled || !pointer.matches || (!isPortrait && document.documentElement.dataset.edition !== "garden")) return;
     bounds = card.getBoundingClientRect();
     scrollAtEntry = window.scrollY;
     if (card.id === "research") {
@@ -241,6 +241,12 @@ cards.forEach(card => {
       const x = (event.clientX - bounds.left) / bounds.width;
       const pointerY = event.clientY + window.scrollY - scrollAtEntry;
       const y = (pointerY - bounds.top) / bounds.height;
+      // The garden stickers and mascot extend beyond the circular card.
+      if (isPortrait && document.documentElement.dataset.edition === "garden" &&
+          (Math.hypot(x - .5, y - .5) > .5 || event.target.closest(".mascot"))) {
+        resetCard(card);
+        return;
+      }
       card.style.setProperty("--x", x * 100 + "%");
       card.style.setProperty("--y", y * 100 + "%");
       card.style.setProperty("--rx", (0.5 - y) * 4 + "deg");

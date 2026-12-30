@@ -5,17 +5,17 @@
   const pulse = (t,a,b) => sin(PI*unit((t-a)/(b-a)));
   const duration = {bug:1.24};
 
-  function scene(stage, portrait, photo) {
+  function scene(stage, portrait) {
     const {c, draw, joint, glints} = stage;
 
     function turnWindow(degrees, diameter) {
       portrait.classList.toggle("window-open",degrees>0);
       if (degrees>0) {
-        photo.style.setProperty("--depth",diameter*5+"px");
-        photo.style.setProperty("--swing",degrees+"deg");
-        photo.style.setProperty("--rim",degrees*.08+"px");
+        portrait.style.setProperty("--depth",diameter*5+"px");
+        portrait.style.setProperty("--swing",degrees+"deg");
+        portrait.style.setProperty("--rim",degrees*.08+"px");
       } else {
-        for (const prop of ["--swing","--depth","--rim"]) photo.style.removeProperty(prop);
+        for (const prop of ["--swing","--depth","--rim"]) portrait.style.removeProperty(prop);
       }
     }
 

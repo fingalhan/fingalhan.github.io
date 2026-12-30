@@ -37,7 +37,7 @@
   function init() {
     const main = stage(track.querySelector("canvas"));
     const scenes = window.GardenScenes(stage,enabled);
-    const actions = play.scene(main,portrait,photo);
+    const actions = play.scene(main,portrait);
     const replay = document.createElement("button");
     replay.type = "button";
     replay.className = "signature-replay";

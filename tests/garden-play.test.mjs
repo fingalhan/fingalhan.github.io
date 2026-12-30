@@ -30,6 +30,27 @@ function setup() {
   return { lane, frame };
 }
 
+test("the portrait frame drives the entire hinged card and clears its pose on close", () => {
+  const classes = new Set();
+  const props = new Map();
+  const portrait = {
+    classList: { toggle(name, on) { if (on) classes.add(name); else classes.delete(name); } },
+    style: {
+      setProperty(name, value) { props.set(name, value); },
+      removeProperty(name) { props.delete(name); },
+    },
+  };
+  const { turnWindow } = scene({}, portrait);
+  turnWindow(MeadowRun.swing(2), 335);
+  assert.ok(classes.has("window-open"));
+  assert.equal(props.get("--swing"), "58deg");
+  assert.equal(props.get("--depth"), "1675px");
+  assert.ok(props.has("--rim"));
+  turnWindow(0);
+  assert.equal(classes.has("window-open"), false);
+  assert.equal(props.size, 0);
+});
+
 test("both runners leave the meadow before changing direction", () => {
   const {lane,frame} = setup();
   for (const edge of [1,2]) {

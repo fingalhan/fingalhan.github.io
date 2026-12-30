@@ -305,21 +305,12 @@ h1 img { width: 2.55em; transform: translateY(.05em); }
 .portrait {
   width: min(65%, 335px);
   aspect-ratio: 1;
+  border-radius: 50%;
   position: relative;
   margin-right: 9%;
   isolation: isolate;
 }
-.portrait-image {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  object-fit: cover;
-  object-position: 50% 23%;
-  border: clamp(8px, .8vw, 12px) solid white;
-  border-radius: 50%;
-  box-shadow: 0 14px 36px rgb(134 76 120 / 22%), 0 0 0 2px #fbd5e1;
-}
-.portrait::before {
+[data-edition="garden"] .portrait::before {
   position: absolute;
   content: "";
   inset: -4%;
@@ -327,7 +318,7 @@ h1 img { width: 2.55em; transform: translateY(.05em); }
   border: 2px dashed #e9a4bc;
   opacity: .8;
 }
-/* The frame stays put as the photo swings out on its upper-right hinge. */
+/* The frame stays put as the whole card swings out on its upper-right hinge. */
 .motion-on .portrait.window-open::after {
   --window-frame: white;
   --window-trim: #eebd82;
@@ -353,7 +344,8 @@ h1 img { width: 2.55em; transform: translateY(.05em); }
   --window-light: radial-gradient(ellipse at 36% 63%, #ffe9bc66, transparent 55%),
     linear-gradient(#25294cda, #5b508690);
 }
-.motion-on .portrait.window-open .portrait-image {
+.motion-on .portrait.window-open .portrait-card {
+  transition: none;
   transform-origin: 94% 29%;
   transform: perspective(var(--depth)) rotate3d(.35, 1, 0, var(--swing));
   box-shadow: calc(-1 * var(--rim)) var(--rim) 0 var(--garden-edge), -8px 12px 24px #27183438;
@@ -971,7 +963,6 @@ h2 { font-size: 23px; letter-spacing: .04em; line-height: 1.4; }
   .hero-actions .button { min-height: 44px; padding-inline: 20px; font-size: 14px; }
   .portrait-area { width: 100%; }
   .portrait { width: min(50vw, 226px); margin-right: 6%; }
-  .portrait-image { border-width: 7px; }
   .mascot { width: 67%; right: -34%; }
   .greeting { right: 0; padding: 4px 8px; font-size: 12px; }
   .portrait .blossoms { width: 34%; }

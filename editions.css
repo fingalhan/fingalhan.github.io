@@ -159,40 +159,47 @@
 [data-edition="research"] .hero-actions { margin-top: 24px; gap: 14px; }
 [data-edition="research"] .hero-actions a { min-height: 45px; font-size: 15px; padding-inline: 24px; border-radius: 12px; }
 [data-edition="research"] .scroll-down { bottom: 7px; border: none; background: none; box-shadow: none; color: var(--garden-deep); }
-/* The same photo is a hinged window in the garden and a layered print in the notebook. */
-.portrait-print { display: contents; }
+/* Keep the frame stationary. Its hinged card carries the scene, photo and foil. */
 [data-edition="research"] .portrait-area { position: relative; isolation: isolate; }
 [data-edition="research"] .portrait {
-  --edge: #9580a783;
-  --shade: #5335644d;
-  --pearl: linear-gradient(125deg, #fff 2%, #ffebda 16%, #ffbcd4 30%, #e0c6ff 42%,
-    #cfedff 54%, #fffde5 65%, #ffdbef 77%, #d3c2fe 87%, #fff 98%);
   width: clamp(201px, 21.6vw, 305px);
   aspect-ratio: 7 / 9;
   margin-right: 5%;
   border-radius: 8.5% / 6.6%;
+}
+[data-edition="research"] .round-foil { display: none; }
+.portrait-card {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  --edge: #9580a783;
+  --shade: #5335644d;
+  --pearl: linear-gradient(125deg, #fff 2%, #ffebda 16%, #ffbcd4 30%, #e0c6ff 42%,
+    #cfedff 54%, #fffde5 65%, #ffdbef 77%, #d3c2fe 87%, #fff 98%);
   background: var(--pearl) 50% 50% / 155% 155%;
   box-shadow: inset 0 0 0 1px #fff, inset 2px 2px 3px #fff9, inset -2px -2px 3px #af91d193,
     0 0 0 1px var(--edge), 1px 3px 0 #ece0fa, 1px 4px 0 var(--edge),
     3px 9px 12px -5px var(--shade), 6px 24px 36px -12px var(--shade);
   transition: transform .4s ease-out, background-position .4s;
 }
-[data-edition="research"][data-theme="night"] .portrait {
+[data-theme="night"] .portrait-card {
   --edge: #c0affa9e;
   --shade: #0d061f99;
   background-color: #9e8fc6;
   background-blend-mode: multiply;
 }
-[data-edition="research"] .portrait::before {
+.portrait-card::before {
+  content: "";
+  position: absolute;
   inset: 2px;
+  opacity: .8;
   border: 1px solid #fff9;
   border-radius: inherit;
   box-shadow: inset 0 0 1px var(--edge);
   pointer-events: none;
 }
-[data-edition="research"] .portrait-print {
+.portrait-print {
   position: absolute;
-  display: block;
   inset: 2.5% 3.2%;
   overflow: hidden;
   isolation: isolate;
@@ -200,27 +207,25 @@
   background: var(--garden-sky);
   box-shadow: 0 0 0 1px #fffc, 0 1px 4px #55437459;
 }
-[data-edition="research"] .portrait-print::before {
+.portrait-print::before {
   content: "";
   position: absolute;
   inset: -5%;
   background: radial-gradient(ellipse at 50% 42%, var(--garden-sky) 12%, transparent 57%),
-    var(--garden) 4% top / 365% 100% no-repeat;
+    var(--garden) var(--scene-x, 4%) top / var(--scene-width, 365%) 100% no-repeat;
   transition: transform .4s ease-out;
 }
-[data-theme="night"][data-edition="research"] .portrait-print::before {
+[data-theme="night"] .portrait-print::before {
   background-color: #7274a2;
   background-blend-mode: normal, multiply;
 }
-[data-edition="research"] .portrait-image {
+.portrait-image {
+  position: absolute;
   top: -3%;
   left: -3%;
   width: 106%;
   height: auto;
   max-width: none;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
   clip-path: url(#portrait-outline);
 }
 .card-foil {
@@ -243,7 +248,23 @@
   mask: url("assets/han-wang.svg") center / contain no-repeat;
   pointer-events: none;
 }
-[data-edition="research"] .portrait::after {
+[data-edition="garden"] .portrait-print {
+  --scene-x: 96%;
+  --scene-width: 300%;
+  inset: 3%;
+  border-radius: 50%;
+}
+[data-edition="garden"] .portrait-image {
+  top: -5%;
+  left: 0;
+  width: 100%;
+}
+[data-edition="garden"] .card-signature {
+  width: 41%;
+  right: 34%;
+  bottom: 10%;
+}
+.portrait-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -255,17 +276,17 @@
   opacity: .48;
   transition: background-position .4s ease-out, opacity .35s;
 }
-[data-edition="research"].motion-on .portrait.lit {
+.motion-on .portrait.lit:not(.window-open) .portrait-card {
   transform: perspective(850px) rotateX(calc(var(--rx) * 3)) rotateY(calc(var(--ry) * 3));
   background-position: var(--x) var(--y);
   transition-duration: .14s;
 }
-[data-edition="research"].motion-on .portrait.lit .portrait-print::before {
+.motion-on .portrait.lit:not(.window-open) .portrait-print::before {
   transform: translate(calc(4% - var(--x) * .08), calc(4% - var(--y) * .08));
   transition-duration: .14s;
 }
-[data-edition="research"].motion-on .portrait.lit .card-signature { background-position: var(--x); }
-[data-edition="research"].motion-on .portrait.lit::after {
+.motion-on .portrait.lit:not(.window-open) .card-signature { background-position: var(--x); }
+.motion-on .portrait.lit:not(.window-open) .portrait-card::after {
   opacity: .92;
   background-position: calc(100% - var(--x)) calc(100% - var(--y));
   transition-duration: .14s;
