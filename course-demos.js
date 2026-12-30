@@ -80,13 +80,36 @@
     };
   }
 
-  function setup(chapter) {
-    const name = chapter.dataset.demo;
-    const canvas = chapter.querySelector("canvas");
+  function loopDemo(art, range, output) {
+    const angle = document.getElementById("programming-angle");
+    function update() {
+      const count = Number(range.value);
+      const step = 360 / count;
+      const petals = [];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement("span");
+        petal.style.transform = "rotate(" + i * step + "deg)";
+        petals.push(petal);
+      }
+      art.replaceChildren(...petals);
+      art.parentElement.setAttribute("aria-label", "循环" + count + "次，画出" + count + "片花瓣");
+      angle.textContent = "360° ÷ " + count + (Number.isInteger(step) ? " = " + step : " ≈ " + step.toFixed(1)) + "°";
+      output.value = count + " 次";
+      range.setAttribute("aria-valuetext", output.value);
+    }
+    range.addEventListener("input", update);
+    update();
+  }
+
+  function setup(figure) {
+    const name = figure.dataset.demo;
     const art = document.getElementById(name + "-art");
     const range = document.getElementById(name + "-range");
     const output = document.getElementById(name + "-value");
-    if (!art || !canvas || !range || !output) return;
+    if (!art || !range || !output) return;
+    if (name === "programming") return loopDemo(art, range, output);
+    const canvas = figure.querySelector("canvas");
+    if (!canvas) return;
 
     const media = name === "media";
     let draw, frame;
@@ -126,8 +149,8 @@
       setup(entry.target);
     }
   });
-  for (const chapter of document.querySelectorAll('[data-demo="media"], [data-demo="processing"]')) {
-    if (observer) observer.observe(chapter);
-    else setup(chapter);
+  for (const figure of document.querySelectorAll(".course-figure[data-demo]")) {
+    if (observer) observer.observe(figure);
+    else setup(figure);
   }
 })();

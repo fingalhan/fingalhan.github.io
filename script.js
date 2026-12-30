@@ -107,7 +107,7 @@ window.PublicationBrowser.init(updateNav);
 const motionButton = document.querySelector(".motion-toggle");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pointer = matchMedia("(hover: hover) and (pointer: fine)");
-const cards = document.querySelectorAll(".panel");
+const cards = document.querySelectorAll(".panel, .portrait");
 const words = Array.from(document.querySelectorAll(".word"));
 const petals = document.querySelector(".petals");
 const mascot = document.querySelector(".mascot");
@@ -189,7 +189,6 @@ for (const image of students.querySelectorAll(".cohort li > img")) {
     bumpTimer = setTimeout(() => avatar.classList.remove("has-bump"), 3200);
   });
 }
-students.classList.add("mallet-ready");
 
 mascot.addEventListener("click", () => {
   if (mascot.classList.contains("greet")) return;
@@ -218,12 +217,13 @@ mascot.addEventListener("click", () => {
 
 // Cache the resting geometry, otherwise a tilted surface feeds back into the pointer position.
 cards.forEach(card => {
+  const activeEdition = card.classList.contains("portrait") ? "research" : "garden";
   let bounds;
   let scrollAtEntry;
   let centers;
   let frame;
   card.addEventListener("pointerenter", () => {
-    if (!motionEnabled || !pointer.matches) return;
+    if (!motionEnabled || !pointer.matches || document.documentElement.dataset.edition !== activeEdition) return;
     bounds = card.getBoundingClientRect();
     scrollAtEntry = window.scrollY;
     if (card.id === "research") {
@@ -259,6 +259,7 @@ cards.forEach(card => {
   });
   card.addEventListener("pointerleave", () => {
     cancelAnimationFrame(frame);
+    bounds = null;
     resetCard(card);
   });
 });

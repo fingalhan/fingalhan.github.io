@@ -6,23 +6,28 @@ import { runInNewContext } from "node:vm";
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const script = await readFile(new URL("../courses.js", import.meta.url), "utf8");
 
-test("the illustrated book links both cover titles to the matching lessons", async () => {
+test("the two-page book links both undergraduate courses and the graduate course to their lessons", async () => {
   const link = html.match(/<a class="bio-book" href="#teaching"[^>]*>([\s\S]*?)<\/a>/);
   assert.ok(link);
   assert.match(link[1], /class="bio-book-hint">想学知识就点我一下<\/span>/);
   const chapters = html.split('class="course-chapter"').slice(1);
   assert.equal(chapters.length, 2);
+  assert.match(chapters[0], /data-level="undergraduate"/);
+  assert.match(chapters[1], /data-level="graduate"/);
   for (const [index, name, title] of [
     [0, "media", "数字媒体技术基础"],
+    [0, "programming", "程序设计基础"],
     [1, "processing", "数字图像处理算法与应用"],
   ]) {
     const chapter = chapters[index];
-    const cover = chapter.match(/<button [^>]*course-cover[^>]*>[\s\S]+?<\/button>/)[0];
-    assert.ok(cover.includes(title));
-    assert.ok(cover.includes('aria-controls="' + name + '-lesson"'));
+    const cover = chapter.match(/<button [^>]*aria-controls[^>]*>[\s\S]+?<\/button>/g)
+      .find(button => button.includes('aria-controls="' + name + '-lesson"'));
+    assert.ok(cover?.includes(title));
+    assert.ok(chapter.includes('data-demo="' + name + '"'));
     for (const id of ["lesson", "art", "range", "value"]) {
       assert.ok(chapter.includes('id="' + name + '-' + id + '"'));
     }
+    if (name === "programming") continue;
     const path = cover.match(/src="(assets\/courses\/[^"]+\.webp)"/)[1];
     const image = await readFile(new URL("../" + path, import.meta.url));
     assert.equal(image.toString("ascii", 8, 12), "WEBP");
@@ -43,43 +48,73 @@ function bookFixture(motion) {
       addEventListener(type, handle) { this[type] = handle; },
     };
   }
-  const chapters = [0, 1].map(() => {
+  const courses = [];
+  const chapters = [["media", "programming"], ["processing"]].map(names => {
     const chapter = element();
-    const parts = new Map();
-    chapter.querySelector = name => {
-      if (!parts.has(name)) parts.set(name, element());
-      return parts.get(name);
-    };
+    const cover = element();
+    const parts = new Map([[".course-cover", cover]]);
+    const figures = names.map(demo => {
+      const figure = { ...element(), dataset: { demo } };
+      const button = names.length === 1 ? cover : element();
+      const lesson = element(), back = element(), title = element();
+      lesson.querySelector = selector => ({ ".course-back": back, h4: title })[selector];
+      parts.set('[aria-controls="' + demo + '-lesson"]', button);
+      parts.set("#" + demo + "-lesson", lesson);
+      courses.push({ chapter, button, lesson, figure, back, title });
+      return figure;
+    });
+    chapter.querySelector = selector => parts.get(selector);
+    chapter.querySelectorAll = selector => selector === "[data-demo]" ? figures : [];
     return chapter;
   });
+  const book = { ...element(), querySelectorAll: () => chapters, contains: () => false };
   const document = {
-    querySelector: () => ({ querySelectorAll: () => chapters }),
+    querySelector: () => book,
+    querySelectorAll: () => [],
     documentElement: { classList: { contains: () => motion } },
   };
-  runInNewContext(script, { document, window: {} });
-  return { chapters, focused: () => focus };
+  let finishDelivery;
+  class IntersectionObserver {
+    constructor(handler) { this.handler = handler; }
+    observe() { this.handler([{isIntersecting:true, intersectionRatio:1}]); }
+    unobserve() {}
+  }
+  const window = { IntersectionObserver, bringCourseBook(callback) { finishDelivery = callback; } };
+  runInNewContext(script, { document, window, IntersectionObserver });
+  return { chapters, courses, focused: () => focus, finishDelivery };
 }
+
+test("finishing the book entrance does not close a lesson the reader already picked", () => {
+  const { courses, finishDelivery } = bookFixture(true);
+  const programming = courses[1];
+  programming.button.click();
+  finishDelivery();
+  assert.equal(programming.lesson.inert, false);
+  assert.equal(programming.figure.inert, false);
+});
 
 for (const motion of [true, false]) {
   test("only the current spread is interactive, with motion " + (motion ? "on" : "off"), () => {
-    const { chapters, focused } = bookFixture(motion);
-    for (const [index, selected] of chapters.entries()) {
-      const cover = selected.querySelector(".course-cover");
-      cover.click();
-      assert.equal(focused(), selected.querySelector(".course-lesson h4"));
-      assert.equal(selected.classList.contains("turning"), motion);
+    const { chapters, courses, focused } = bookFixture(motion);
+    for (const [index, selected] of courses.entries()) {
+      selected.button.click();
+      assert.equal(focused(), selected.title);
+      assert.equal(selected.chapter.classList.contains("turning"), motion);
       for (const item of chapters) {
-        assert.equal(item.classList.contains("open"), item === selected);
+        assert.equal(item.classList.contains("open"), item === selected.chapter);
         assert.equal(item.querySelector(".course-cover").inert, true);
-        assert.equal(item.querySelector(".course-lesson").inert, item !== selected);
-        assert.equal(item.querySelector(".course-figure").inert, item !== selected);
       }
-      if (index) selected.keydown({ key: "Escape" });
-      else selected.querySelector(".course-back").click();
-      assert.equal(focused(), cover);
-      for (const item of chapters) {
-        assert.equal(item.querySelector(".course-cover").inert, false);
-        assert.equal(item.querySelector(".course-lesson").inert, true);
+      for (const item of courses) {
+        assert.equal(item.lesson.inert, item !== selected);
+        assert.equal(item.figure.inert, item !== selected);
+      }
+      if (index === 1) selected.chapter.keydown({ key: "Escape" });
+      else selected.back.click();
+      assert.equal(focused(), selected.button);
+      for (const item of chapters) assert.equal(item.querySelector(".course-cover").inert, false);
+      for (const item of courses) {
+        assert.equal(item.lesson.inert, true);
+        assert.equal(item.figure.inert, true);
       }
     }
   });

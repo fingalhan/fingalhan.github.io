@@ -3,30 +3,41 @@
   const chapters = [...book.querySelectorAll(".course-chapter")];
   const right = chapters[1];
   const motion = () => document.documentElement.classList.contains("motion-on");
+  const courses = chapters.flatMap(chapter => [...chapter.querySelectorAll("[data-demo]")].map(figure => {
+    const id = figure.dataset.demo + "-lesson";
+    const button = chapter.querySelector('[aria-controls="' + id + '"]');
+    return { chapter, figure, button, lesson: chapter.querySelector("#" + id) };
+  }));
+  let current;
 
   // Keep both faces mounted during the rotation. Only the visible spread is interactive.
-  function turn(chapter, open, focus = true) {
+  function turn(course, open, focus = true) {
+    current = open ? course : null;
     right.classList.remove("opening");
     for (const item of chapters) {
-      const selected = item === chapter;
+      const selected = item === course.chapter;
       item.classList.toggle("raised", selected);
       item.classList.toggle("turning", selected && motion());
       item.classList.toggle("open", selected && open);
       item.querySelector(".course-cover").inert = open;
-      item.querySelector(".course-figure").inert = !(selected && open);
-      item.querySelector(".course-lesson").inert = !(selected && open);
+    }
+    for (const item of courses) {
+      item.figure.inert = item !== current;
+      item.lesson.inert = item !== current;
     }
     if (focus) {
-      const target = chapter.querySelector(open ? ".course-lesson h4" : ".course-cover");
+      const target = open ? course.lesson.querySelector("h4") : course.button;
       target.focus({ preventScroll: true });
     }
   }
 
+  for (const course of courses) {
+    course.button.addEventListener("click", () => turn(course, true));
+    course.lesson.querySelector(".course-back").addEventListener("click", () => turn(course, false));
+  }
   for (const chapter of chapters) {
-    chapter.querySelector(".course-cover").addEventListener("click", () => turn(chapter, true));
-    chapter.querySelector(".course-back").addEventListener("click", () => turn(chapter, false));
     chapter.addEventListener("keydown", event => {
-      if (event.key === "Escape" && chapter.classList.contains("open")) turn(chapter, false);
+      if (event.key === "Escape" && current?.chapter === chapter) turn(current, false);
     });
     chapter.addEventListener("transitionend", event => {
       if (event.target.classList.contains("course-sheet")) chapter.classList.remove("turning");
@@ -35,9 +46,7 @@
 
   // Wait for anchor scrolling to bring the book into view before opening the first leaf.
   function showContents() {
-    const open = book.querySelector(".open");
-    if (open) return turn(open, false, false);
-    if (!motion()) return;
+    if (current || !motion() || book.contains(document.activeElement)) return;
     chapters[0].classList.remove("raised");
     right.classList.add("raised", "opening");
   }
@@ -50,13 +59,14 @@
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || entry.intersectionRatio < .25) return;
       observer.unobserve(book);
-      if (motion() && window.bringCourseBook && !book.querySelector(".open")) {
+      if (motion() && window.bringCourseBook && !current) {
         window.bringCourseBook(showContents);
       } else showContents();
     }, { threshold: .25 });
     observer.observe(book);
     for (const link of document.querySelectorAll('a[href="#teaching"]')) {
       link.addEventListener("click", () => {
+        if (current) turn(current, false, false);
         observer.unobserve(book);
         observer.observe(book);
       });

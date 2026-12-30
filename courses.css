@@ -2,6 +2,7 @@
 .course-book {
   --edge: clamp(6px, 1vw, 12px);
   --radius: clamp(9px, 1.4vw, 17px);
+  --course-title: clamp(19px, 2vw, 26px);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -25,7 +26,7 @@
   perspective-origin: var(--hinge) center;
   box-shadow: 0 1px #d9bda9, 0 3px #fff4e2, 0 4px #d2b39d, 0 6px #fff0d9, 0 7px 4px #8e4d5070;
 }
-.course-chapter[data-demo="processing"] {
+.course-chapter[data-level="graduate"] {
   --accent: #80559e;
   --wash: #f5effb;
   --hinge: 0%;
@@ -72,8 +73,10 @@
 /* Keep the outgoing artwork until the leaf lands, then hide it from view. */
 .course-page[inert] { visibility: hidden; pointer-events: none; }
 .motion-on .course-page[inert] { transition: visibility 0s .9s; }
+.motion-on .open :is(.course-lesson, .course-figure)[inert] { transition: none; }
 .motion-on .opening .course-page[inert] { visibility: visible; transition: none; }
 .course-cover:focus-visible { outline-offset: -6px; }
+.course-choice:focus-visible { outline-offset: 0; border-radius: 4px; }
 .course-level {
   display: flex;
   align-items: center;
@@ -99,9 +102,38 @@
   mix-blend-mode: multiply;
 }
 .course-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loop-diagram { display: grid; place-items: center; margin-bottom: 0; }
+#programming-art {
+  position: relative;
+  width: 50%;
+  aspect-ratio: 1;
+  border: 1px dashed #d2a17599;
+  border-radius: 50%;
+}
+#programming-art span {
+  position: absolute;
+  inset: 2% 36% 50%;
+  transform-origin: bottom;
+  border-radius: 60% 60% 50% 50% / 40% 40% 80% 80%;
+  background: radial-gradient(ellipse at 50% 95%, #bb3c67, #f79ba7aa 55%, #ffe9e9);
+  border: 1px solid #d0537670;
+}
+#programming-art::after {
+  content: "";
+  position: absolute;
+  inset: 41%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff2ae, #f5ab45 70%, #db7c31);
+}
+#programming-angle {
+  color: var(--accent);
+  margin: .6em auto;
+  font: 600 clamp(12px, 1.25vw, 16px)/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 .course-name, .course-lesson h4 {
   color: #493346;
-  font: 700 clamp(19px, 2vw, 26px)/1.5 "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font: 700 var(--course-title)/1.5 "Songti SC", "Noto Serif SC", "SimSun", serif;
   letter-spacing: .04em;
   text-wrap: balance;
 }
@@ -115,8 +147,31 @@
   color: var(--accent);
 }
 .course-turn .icon { rotate: -90deg; width: 1.05em; }
-[data-demo="media"] .course-turn { flex-direction: row-reverse; }
-[data-demo="media"] .course-turn .icon { rotate: 90deg; }
+@media (min-width: 701px) {
+  /* Match the two rows of undergraduate titles across the spine. */
+  .course-turn { margin-top: 7px; min-height: calc(var(--course-title) * 1.5); }
+}
+.course-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.course-choice .course-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  min-height: 1.5em;
+}
+.course-choice .icon { color: var(--accent); width: .8em; rotate: 90deg; }
+.course-choice + .course-choice::before {
+  content: "";
+  width: 64%;
+  height: 1px;
+  margin: 3px 0;
+  background: linear-gradient(to right, transparent, #dcaf73, transparent);
+}
 .folio {
   position: absolute;
   bottom: 5%;
@@ -124,8 +179,8 @@
   color: #a07e6e;
   font: italic 15px Georgia, serif;
 }
-[data-demo="processing"] .folio { left: auto; right: 5%; }
-[data-demo="processing"] .course-cover::after {
+[data-level="graduate"] .folio { left: auto; right: 5%; }
+[data-level="graduate"] .course-cover::after {
   content: "";
   position: absolute;
   top: -3px;
@@ -137,9 +192,9 @@
 }
 .motion-on .course-cover :is(.course-art, .course-turn) { transition: transform .36s; }
 @media (hover: hover) {
-  .motion-on .course-cover:hover .course-art { transform: translateY(-3px) scale(1.045); }
+  .motion-on :is(button.course-cover, .course-choice):hover .course-art { transform: translateY(-3px) scale(1.045); }
   .motion-on .course-cover:hover .course-turn { transform: translateY(3px); }
-  .course-cover:hover .course-name, .course-back:hover { color: var(--accent); }
+  :is(button.course-cover, .course-choice):hover .course-name, .course-back:hover { color: var(--accent); }
 }
 
 /* The back faces the opposite way, so its binding and corners switch sides. */
@@ -149,7 +204,7 @@
   --out: right;
   --corners: 1px var(--radius) var(--radius) 1px;
 }
-[data-demo="processing"] .course-lesson {
+[data-level="graduate"] .course-lesson {
   --out: left;
   --corners: var(--radius) 1px 1px var(--radius);
 }
@@ -214,6 +269,9 @@
   .course-name, .course-lesson h4 { font-size: clamp(16px, 3.2vw, 19px); }
   .course-name { display: grid; place-items: center; min-height: 3em; }
   .course-art { width: 96%; margin: 14px 0 10px; }
+  .course-choice .course-name { min-height: 36px; font-size: clamp(13px, 3.65vw, 18px); }
+  .loop-diagram { width: min(100%, 28vw, 190px); aspect-ratio: 1.25; margin-bottom: 0; }
+  #programming-art { width: 80%; }
   .course-level { font-size: 12px; gap: .5em; letter-spacing: .04em; }
   .course-lesson { padding-inline: 9%; }
   .course-lesson > .icon { display: none; }
@@ -221,12 +279,12 @@
   .course-turn, .course-back, .course-control { font-size: 13px; margin-top: 4px; }
   .course-back { padding: 5px 10px; }
   .folio { font-size: 12px; left: 8%; }
-  [data-demo="processing"] .folio { right: 8%; }
+  [data-level="graduate"] .folio { right: 8%; }
 }
 @media (max-width: 450px) {
   .course-chapter { height: 290px; }
   .course-lesson { padding-inline: 8%; }
   .course-control { font-size: 12px; }
   .course-level::before, .course-level::after { width: 10px; }
-  [data-demo="processing"] .course-cover::after { height: 11%; right: 8%; }
+  [data-level="graduate"] .course-cover::after { height: 11%; right: 8%; }
 }

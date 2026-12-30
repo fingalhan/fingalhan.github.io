@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-edition="research">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,16 +9,20 @@
     <link rel="icon" href="assets/favicon.png" />
     <script src="garden.js?v=local-clock"></script>
     <link rel="stylesheet" href="styles.css?v=flat" />
-    <link rel="stylesheet" href="courses.css" />
+    <link rel="stylesheet" href="courses.css?v=programming" />
     <link rel="stylesheet" href="butterflies.css?v=flat" />
     <link rel="stylesheet" href="linabell-peek.css" />
     <link rel="stylesheet" href="garden.css?v=contact-card" />
     <link rel="stylesheet" href="research.css" />
-    <link rel="stylesheet" href="night.css?v=flat" />
+    <link rel="stylesheet" href="night.css?v=programming" />
     <link rel="stylesheet" href="garden-story.css?v=chimney" />
+    <link rel="stylesheet" href="editions.css?v=pearl" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="notebook" viewBox="0 0 24 24">
+        <path d="M6 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 7h4m-4 5h4m-4 5h4M10 8h6m-6 4h4"/>
+      </symbol>
       <symbol id="mail" viewBox="0 0 24 24">
         <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
       </symbol>
@@ -72,6 +76,13 @@
       <div class="wrap header-inner">
         <a class="brand" href="#home" aria-label="王晗的主页">
           <img src="assets/favicon.png" width="48" height="48" alt="" />
+          <svg class="notebook-only seal" viewBox="0 0 44 44" aria-hidden="true">
+            <g id="seal-leaf"><path d="M22 22Q8 11 19 2L22 5L25 2Q36 11 22 22Z" fill="currentColor" fill-opacity=".26" stroke="currentColor"/>
+              <path d="M22 22V10" stroke="currentColor"/><circle cx="22" cy="10" r="1.65" fill="currentColor"/></g>
+            <use href="#seal-leaf" transform="rotate(72 22 22)"/><use href="#seal-leaf" transform="rotate(144 22 22)"/>
+            <use href="#seal-leaf" transform="rotate(216 22 22)"/><use href="#seal-leaf" transform="rotate(288 22 22)"/>
+            <circle cx="22" cy="22" r="3" fill="currentColor"/>
+          </svg>
           <span>王晗<span class="brand-suffix">的主页</span></span>
         </a>
         <nav class="nav-links" id="sections" aria-label="页面导航">
@@ -83,6 +94,10 @@
           <a href="#teaching">教学课程</a>
         </nav>
         <div class="header-tools">
+          <div class="edition-switch" role="group" aria-label="主页版本" hidden>
+            <button type="button" data-version="research" aria-label="科研版" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>科研<span>版</span></button>
+            <button type="button" data-version="garden" aria-label="颜值版" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>颜值<span>版</span></button>
+          </div>
           <div class="season-picker" hidden>
             <button class="season-switch" type="button" id="season" aria-haspopup="menu" aria-controls="season-menu" aria-expanded="false">
               <svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>
@@ -133,9 +148,6 @@
                   <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
                   <span role="status">复制邮箱</span>
                 </button>
-                <a href="mailto:wanghan@bjfu.edu.cn" title="使用默认邮件应用写邮件">
-                  <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>写邮件
-                </a>
               </div>
             </div>
           </details>
@@ -155,6 +167,7 @@
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
+        <div class="notebook-only paper-wash" aria-hidden="true"></div>
         <div class="garden-panorama" aria-hidden="true"></div>
         <div class="night-sky" aria-hidden="true"><i class="moon"></i></div>
         <div class="meadow-track" aria-hidden="true"><canvas class="meadow-run"></canvas></div>
@@ -162,9 +175,11 @@
         <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
         <div class="wrap hero-inner">
           <div class="hero-copy">
+            <p class="notebook-only university" lang="en">Beijing Forestry University</p>
             <p class="eyebrow" lang="en"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Welcome to my homepage</p>
             <h1 id="hero-title" aria-label="王晗 Han Wang">王晗<img src="assets/han-wang.svg" width="243" height="81" alt="Han Wang" /></h1>
             <p class="role">北京林业大学<span></span>教授 <b>·</b> 博士生导师</p>
+            <p class="notebook-only fields">计算机视觉<i></i>机器学习<i></i>多模态</p>
             <div id="contact">
               <a href="mailto:wanghan@bjfu.edu.cn">
                 <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
@@ -186,8 +201,63 @@
           </div>
 
           <div class="portrait-area">
+            <svg class="notebook-only network" viewBox="0 0 560 390" aria-hidden="true" fill="none">
+              <g stroke="currentColor">
+                <ellipse cx="280" cy="201" rx="255" ry="87" transform="rotate(-26 280 201)" stroke-dasharray="5 6"/>
+                <path d="M54 194a227 154 -19 0 0 445 17" stroke-opacity=".4"/>
+                <path d="M38 236L102 140L72 77L146 38L202 97L102 140L72 77L202 97M38 236L156 254L102 140L188 175M348 337L441 285L507 305L455 218L533 147L499 82L394 48L455 218L441 285L533 147M440 285L356 237L455 218L499 82"/>
+                <path d="M15 131h14m-7-7v14M119 313h18m-9-9v18M472 49h12m-6-6v12M510 252h16m-8-8v16"/>
+              </g>
+              <g fill="currentColor" stroke="var(--paper)" stroke-width="2">
+                <circle cx="38" cy="236" r="4"/><circle cx="102" cy="140" r="6"/><circle cx="72" cy="77" r="5"/><circle cx="146" cy="38" r="4"/><circle cx="156" cy="254" r="5"/><circle cx="441" cy="285" r="6"/><circle cx="507" cy="305" r="4"/><circle cx="455" cy="218" r="5"/><circle cx="533" cy="147" r="4"/><circle cx="499" cy="82" r="5"/><circle cx="394" cy="48" r="4"/>
+              </g>
+              <path class="signal-path" d="M38 236L102 140L72 77L146 38L202 97M348 337L441 285L507 305L455 218L533 147L499 82L394 48"/>
+            </svg>
+            <span class="notebook-only formula" aria-hidden="true">y = σ(Wx + b)</span>
             <div class="portrait">
-              <img class="portrait-image" src="wh.jpg" width="1509" height="2048" alt="王晗教授" fetchpriority="high" />
+              <div class="portrait-print">
+                <img class="portrait-image" src="wh.jpg" width="1509" height="2048" alt="王晗教授" fetchpriority="high" />
+                <svg class="notebook-only card-foil" viewBox="0 0 280 360" fill="none" aria-hidden="true">
+                  <defs>
+                    <!-- The path follows wh.jpg at 1509 × 2048. Normalize to the CSS image box. -->
+                    <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+                      <path transform="scale(.00066269052 .00048828125)" d="
+                        M34 2048 Q36 2023 43 2007 Q38 1990 48 1963 L57 1915
+                        C64 1816 79 1680 108 1572 L146 1415 Q172 1323 191 1270
+                        C207 1225 223 1212 281 1195 C302 1138 348 1090 385 1021
+                        C421 964 417 866 411 736 C403 593 446 438 533 340
+                        Q581 283 655 262 C708 198 843 205 944 291
+                        C1050 379 1118 531 1113 704 C1106 846 1116 963 1156 1042
+                        Q1179 1100 1185 1162 L1302 1208 L1340 1229 Q1373 1231 1393 1299
+                        L1412 1362 C1435 1495 1454 1815 1463 2048 Z"/>
+                    </clipPath>
+                    <linearGradient id="gilt" x2=".7" y2="1">
+                      <stop stop-color="#fff4c9"/><stop offset=".26" stop-color="#d29572"/>
+                      <stop offset=".53" stop-color="#fffde2"/><stop offset=".8" stop-color="#e4b678"/>
+                      <stop offset="1" stop-color="#fff6d0"/>
+                    </linearGradient>
+                    <path id="foil-star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12Z"/>
+                    <path id="foil-leaf" d="M0 0Q-8-10 1-23Q8-10 0 0Z"/>
+                  </defs>
+                  <g stroke="url(#gilt)" stroke-width="1.15">
+                    <rect x="6" y="6" width="268" height="348" rx="13"/>
+                    <path d="M6 39Q8 19 19 19Q19 8 39 6M241 354Q261 352 261 341Q272 341 274 321"/>
+                    <path d="M7 283Q19 336 81 353M19 309Q23 335 44 342"/>
+                  </g>
+                  <g fill="url(#gilt)">
+                    <use href="#foil-leaf" transform="translate(25 318) rotate(2)"/>
+                    <use href="#foil-leaf" transform="translate(36 328) rotate(17) scale(.86)"/>
+                    <use href="#foil-leaf" transform="translate(48 337) rotate(38)"/>
+                    <use href="#foil-leaf" transform="translate(63 346) rotate(58) scale(.84)"/>
+                    <use href="#foil-star" transform="translate(236 51) scale(1.14)"/>
+                    <use href="#foil-star" transform="translate(250 39) scale(.54)"/>
+                    <use href="#foil-star" transform="translate(47 117) scale(.67)"/>
+                    <use href="#foil-star" transform="translate(39 287) scale(.7)"/>
+                    <circle cx="232" cy="32" r="2"/><circle cx="31" cy="132" r="1.7"/>
+                  </g>
+                </svg>
+                <span class="notebook-only card-signature" aria-hidden="true"></span>
+              </div>
               <span class="sticker blossoms" aria-hidden="true"></span>
               <svg class="flight-path" viewBox="0 0 150 100" aria-hidden="true">
                 <path d="M12 14C18 51 45 69 76 62C111 54 89 21 68 41C42 66 91 97 145 84"/>
@@ -222,6 +292,7 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2014</time> 北京理工大学 <strong>博士</strong></li>
                 <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2008</time> 国防科技大学 <strong>学士</strong></li>
               </ul>
+              <a class="notebook-only course-note" href="#teaching"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>教学课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
               <a class="bio-book" href="#teaching" aria-label="想学知识就点我一下，翻开教学课程">
                 <span class="bio-book-hint">想学知识就点我一下</span>
                 <svg viewBox="0 0 160 108" aria-hidden="true">
@@ -606,8 +677,8 @@
               <span class="flight-track" aria-hidden="true"><i class="flier"></i></span>
             </div>
             <div class="course-book">
-              <div class="course-chapter" data-demo="media">
-                <div class="course-page course-figure" inert>
+              <div class="course-chapter" data-level="undergraduate">
+                <div class="course-page course-figure" data-demo="media" inert>
                   <span class="course-level">本科课程</span>
                   <div class="course-art">
                     <img src="assets/courses/media.webp" width="880" height="440" loading="lazy" alt="" />
@@ -615,14 +686,26 @@
                   </div>
                   <h3 class="course-name">数字媒体技术基础</h3>
                 </div>
+                <div class="course-page course-figure" data-demo="programming" inert>
+                  <span class="course-level">本科课程</span>
+                  <div class="course-art loop-diagram" role="img" aria-label="循环 5 次，画出 5 片花瓣">
+                    <div id="programming-art"></div>
+                  </div>
+                  <span id="programming-angle">360° ÷ 5 = 72°</span>
+                  <h3 class="course-name">程序设计基础</h3>
+                </div>
                 <div class="course-sheet">
-                  <button type="button" class="course-page course-cover" aria-controls="media-lesson">
+                  <div class="course-page course-cover" role="group" aria-label="本科课程">
                     <span class="course-level">本科课程</span>
-                    <img id="media-art" class="course-art" src="assets/courses/media.webp" width="880" height="440" loading="lazy" alt="" />
-                    <span class="course-name">数字媒体技术基础</span>
-                    <span class="course-turn">翻开课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+                    <button type="button" class="course-choice" aria-controls="media-lesson">
+                      <img id="media-art" class="course-art" src="assets/courses/media.webp" width="880" height="440" loading="lazy" alt="" />
+                      <span class="course-name"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>数字媒体技术基础</span>
+                    </button>
+                    <button type="button" class="course-choice" aria-controls="programming-lesson">
+                      <span class="course-name"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>程序设计基础</span>
+                    </button>
                     <span class="folio" aria-hidden="true">01</span>
-                  </button>
+                  </div>
                   <div class="course-page course-lesson" id="media-lesson" inert>
                     <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
                     <h4 tabindex="-1">像素与分辨率</h4>
@@ -636,10 +719,23 @@
                       <svg class="icon" aria-hidden="true"><use href="#book"/></svg>返回目录
                     </button>
                   </div>
+                  <div class="course-page course-lesson" id="programming-lesson" inert>
+                    <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+                    <h4 tabindex="-1">用循环画一朵花</h4>
+                    <p>每次循环画一片花瓣。要让花瓣均匀排满一圈，每次该转多少度？</p>
+                    <div class="course-control">
+                      <label for="programming-range">循环次数</label>
+                      <output id="programming-value" for="programming-range">5 次</output>
+                      <input id="programming-range" type="range" min="3" max="12" value="5" />
+                    </div>
+                    <button class="course-back" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#book"/></svg>返回目录
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div class="course-chapter" data-demo="processing">
-                <div class="course-page course-figure" inert>
+              <div class="course-chapter" data-level="graduate">
+                <div class="course-page course-figure" data-demo="processing" inert>
                   <span class="course-level">研究生课程</span>
                   <div class="course-art">
                     <img src="assets/courses/processing.webp" width="880" height="440" loading="lazy" alt="" />
@@ -773,6 +869,7 @@
       </div>
       <div class="wrap site-footer">
         <span>© <span id="year"></span> 王晗 · 北京林业大学</span>
+        <button type="button" class="notebook-only garden-paw" aria-label="切换至颜值版" title="去花园看看"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg></button>
         <a class="footer-email" href="mailto:wanghan@bjfu.edu.cn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>wanghan@bjfu.edu.cn</a>
         <a class="return-home" href="#home">回到顶部<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
@@ -792,14 +889,15 @@
     <script src="publication-reveal.js"></script>
     <script src="research-art.js"></script>
     <script src="publications.js"></script>
-    <script src="script.js?v=contact-card"></script>
-    <script src="course-demos.js"></script>
-    <script src="courses.js?v=storybook"></script>
-    <script src="linabell-peek.js?v=flat"></script>
+    <script src="script.js?v=acrylic"></script>
+    <script src="editions.js?v=notebook"></script>
+    <script src="course-demos.js?v=programming"></script>
+    <script src="courses.js?v=programming"></script>
+    <script src="linabell-peek.js?v=editions"></script>
     <script src="meadow-run.js?v=meadow-4"></script>
     <script src="garden-play.js?v=meadow-4"></script>
     <script src="garden-moles.js?v=three-students"></script>
-    <script src="garden-scenes.js?v=three-students"></script>
-    <script src="garden-story.js?v=meadow-4"></script>
+    <script src="garden-scenes.js?v=editions"></script>
+    <script src="garden-story.js?v=editions"></script>
   </body>
 </html>

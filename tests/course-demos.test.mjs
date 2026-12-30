@@ -74,3 +74,29 @@ test("missing Canvas support leaves the illustration and disables the slider", (
   render();
   assert.ok(canvas.hidden && range.disabled);
 });
+
+test("each programming loop adds one evenly spaced petal and reports the turn angle", () => {
+  const art = {
+    parentElement: { setAttribute(name, text) { this[name] = text; } },
+    replaceChildren(...petals) { this.petals = petals; },
+  };
+  const range = { value: "5", setAttribute() {}, addEventListener(name, fn) { this[name] = fn; } };
+  const angle = {}, output = {};
+  const document = {
+    querySelectorAll: () => [{ dataset: { demo: "programming" } }],
+    getElementById: id => ({ art, range, value: output, angle })[id.slice("programming-".length)],
+    createElement: () => ({ style: {} }),
+  };
+  runInNewContext(source, { window: {}, document });
+  assert.equal(art.petals.length, 5);
+  assert.equal(angle.textContent, "360° ÷ 5 = 72°");
+  for (const n of [3, 12, 7]) {
+    range.value = String(n);
+    range.input();
+    assert.equal(art.petals.length, n);
+    assert.equal(output.value, n + " 次");
+    assert.ok(art.parentElement["aria-label"].includes(n + "片花瓣"));
+    art.petals.forEach((petal, i) => assert.equal(petal.style.transform, "rotate(" + i * (360 / n) + "deg)"));
+  }
+  assert.equal(angle.textContent, "360° ÷ 7 ≈ 51.4°");
+});

@@ -34,7 +34,8 @@
   }
 
   function paused() {
-    return document.hidden || !document.documentElement.classList.contains("motion-on");
+    return document.hidden || document.documentElement.dataset?.edition === "research" ||
+      !document.documentElement.classList.contains("motion-on");
   }
 
   function inUse() {
@@ -89,6 +90,6 @@
 
   const sync = () => show();
   const settings = new MutationObserver(sync);
-  settings.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  settings.observe(document.documentElement, { attributes: true, attributeFilter: ["class","data-edition"] });
   document.addEventListener("visibilitychange", sync);
 })();

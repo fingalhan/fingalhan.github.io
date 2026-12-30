@@ -8,10 +8,9 @@
   const photo = portrait.querySelector(".portrait-image");
   const track = hero.querySelector(".meadow-track");
   const ink = hero.querySelector("h1 img");
-  const enabled = () => document.documentElement.classList.contains("motion-on");
+  const root = document.documentElement;
+  const enabled = () => root.dataset.edition === "garden" && root.classList.contains("motion-on");
   const heads = new Image(), parts = new Image();
-  heads.src = "assets/meadow-heads.webp";
-  parts.src = "assets/meadow-parts.webp";
 
   function stage(canvas) {
     const c = canvas.getContext("2d");
@@ -118,6 +117,7 @@
     function sync() {
       cancelAnimationFrame(request);
       previous=undefined;
+      replay.inert=root.dataset.edition!=="garden";
       replay.disabled=!enabled();
       if (!enabled()) {
         if (mode==="opening" && elapsed) finishOpening();
@@ -161,11 +161,30 @@
       sync();
     }).observe(hero);
     document.addEventListener("visibilitychange",sync);
-    new MutationObserver(sync).observe(document.documentElement,{attributeFilter:["class"]});
+    new MutationObserver(records=>{
+      if (records.some(record=>record.attributeName==="data-edition") && root.dataset.edition==="garden") {
+        resize();
+        mode="opening";
+        elapsed=age=0;
+        lastBug=-10;
+      }
+      sync();
+    }).observe(root,{attributeFilter:["class","data-edition"]});
+    sync();
   }
-  Promise.all([heads.decode(),parts.decode(),photo.decode()]).then(init).catch(error=>{
-    track.hidden=true;
-    document.querySelector(".course-book").classList.remove("await-book");
-    console.warn("Garden animation unavailable",error);
-  });
+  // Load the character atlases only on the first visit to the garden.
+  function startGarden() {
+    if (root.dataset.edition!=="garden") return;
+    editionObserver.disconnect();
+    heads.src = "assets/meadow-heads.webp";
+    parts.src = "assets/meadow-parts.webp";
+    Promise.all([heads.decode(),parts.decode(),photo.decode()]).then(init).catch(error=>{
+      track.hidden=true;
+      document.querySelector(".course-book").classList.remove("await-book");
+      console.warn("Garden animation unavailable",error);
+    });
+  }
+  const editionObserver = new MutationObserver(startGarden);
+  editionObserver.observe(root,{attributeFilter:["data-edition"]});
+  startGarden();
 })();

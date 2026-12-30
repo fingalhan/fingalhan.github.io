@@ -266,7 +266,7 @@
   --wash: #edd4bf;
   box-shadow: 0 2px #877167, 0 4px #c7a998, 0 6px #897268;
 }
-[data-theme="night"] .course-chapter[data-demo="processing"] { --accent: #674177; }
+[data-theme="night"] .course-chapter[data-level="graduate"] { --accent: #674177; }
 [data-theme="night"] .course-page {
   color: #493346;
   background:

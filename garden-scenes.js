@@ -352,7 +352,7 @@
         resetBook();
         resetHome();
       } else if (nearHome) homecoming();
-    }).observe(document.documentElement,{attributeFilter:["class"]});
+    }).observe(document.documentElement,{attributeFilter:["class","data-edition"]});
     return {peek};
   };
 })();
