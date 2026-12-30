@@ -2,7 +2,8 @@
   const book = document.querySelector(".course-book");
   const chapters = [...book.querySelectorAll(".course-chapter")];
   const right = chapters[1];
-  const motion = () => document.documentElement.classList.contains("motion-on");
+  const root = document.documentElement;
+  const motion = () => root.dataset.edition !== "go" && root.classList.contains("motion-on");
   const courses = chapters.flatMap(chapter => [...chapter.querySelectorAll("[data-demo]")].map(figure => {
     const id = figure.dataset.demo + "-lesson";
     const button = chapter.querySelector('[aria-controls="' + id + '"]');
@@ -28,6 +29,8 @@
     if (focus) {
       const target = open ? course.lesson.querySelector("h4") : course.button;
       target.focus({ preventScroll: true });
+      // In Go, the stacked demo can extend below the former directory.
+      if (open && root.dataset.edition === "go") book.scrollIntoView({ block: "nearest" });
     }
   }
 
@@ -59,7 +62,7 @@
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || entry.intersectionRatio < .25) return;
       observer.unobserve(book);
-      if (motion() && window.bringCourseBook && !current) {
+      if (root.dataset.edition === "garden" && motion() && window.bringCourseBook && !current) {
         window.bringCourseBook(showContents);
       } else showContents();
     }, { threshold: .25 });

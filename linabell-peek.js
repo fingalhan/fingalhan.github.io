@@ -34,7 +34,7 @@
   }
 
   function paused() {
-    return document.hidden || document.documentElement.dataset?.edition === "research" ||
+    return document.hidden || document.documentElement.dataset.edition !== "garden" ||
       !document.documentElement.classList.contains("motion-on");
   }
 

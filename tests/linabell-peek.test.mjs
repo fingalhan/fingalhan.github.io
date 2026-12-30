@@ -8,7 +8,7 @@ const source = await readFile(new URL("../linabell-peek.js", import.meta.url), "
 function fixture(random = 0) {
   const perches = [], timers = new Set();
   let intersect, button, motion = true;
-  const root = { classList: { contains: name => motion && name === "motion-on" } };
+  const root = { dataset: { edition: "garden" }, classList: { contains: name => motion && name === "motion-on" } };
   const document = {
     documentElement: root,
     querySelectorAll: () => Array.from({ length: 3 }, () => ({ append() {} })),
@@ -48,11 +48,25 @@ function fixture(random = 0) {
       fn();
     },
     pause: {
+      edition(name) { root.dataset.edition = name; root.changed(); },
       motion(off) { motion = !off; root.changed(); },
       tab(hidden) { document.hidden = hidden; document.visibilitychange(); },
     },
   };
 }
+
+test("only Pro invites the roaming mascot to visible corners", () => {
+  const { visible, button, timers, pause } = fixture();
+  visible(1, 1, 0);
+  assert.ok(button.parentElement);
+  for (const name of ["go", "research"]) {
+    pause.edition(name);
+    assert.equal(button.parentElement, null);
+    assert.equal(timers.size, 0);
+  }
+  pause.edition("garden");
+  assert.ok(button.parentElement);
+});
 
 test("random moves use only visible corners and leave filtered cards immediately", () => {
   for (const [random, first, next] of [[0, 0, 2], [.99, 2, 0]]) {

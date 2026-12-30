@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-edition="research">
+<html lang="zh-CN" data-edition="go">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="research.css" />
     <link rel="stylesheet" href="night.css?v=brand" />
     <link rel="stylesheet" href="garden-story.css?v=chimney" />
-    <link rel="stylesheet" href="editions.css?v=brand" />
+    <link rel="stylesheet" href="editions.css?v=go-plus-pro" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,7 +88,8 @@
         </nav>
         <div class="header-tools">
           <div class="edition-switch" role="group" aria-label="主页版本" hidden>
-            <button type="button" data-version="research" lang="en" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>Plus</button>
+            <button type="button" data-version="go" lang="en" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Go</button>
+            <button type="button" data-version="research" lang="en" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>Plus</button>
             <button type="button" data-version="garden" lang="en" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>Pro</button>
           </div>
           <div class="season-picker" hidden>
@@ -160,7 +161,7 @@
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="notebook-only paper-wash" aria-hidden="true"></div>
+        <div class="plus-only paper-wash" aria-hidden="true"></div>
         <div class="garden-panorama" aria-hidden="true"></div>
         <div class="night-sky" aria-hidden="true"><i class="moon"></i></div>
         <div class="meadow-track" aria-hidden="true"><canvas class="meadow-run"></canvas></div>
@@ -193,7 +194,7 @@
           </div>
 
           <div class="portrait-area">
-            <svg class="notebook-only network" viewBox="0 0 560 390" aria-hidden="true" fill="none">
+            <svg class="plus-only network" viewBox="0 0 560 390" aria-hidden="true" fill="none">
               <g stroke="currentColor">
                 <ellipse cx="280" cy="201" rx="255" ry="87" transform="rotate(-26 280 201)" stroke-dasharray="5 6"/>
                 <path d="M54 194a227 154 -19 0 0 445 17" stroke-opacity=".4"/>
@@ -205,7 +206,7 @@
               </g>
               <path class="signal-path" d="M38 236L102 140L72 77L146 38L202 97M348 337L441 285L507 305L455 218L533 147L499 82L394 48"/>
             </svg>
-            <span class="notebook-only formula" aria-hidden="true">y = σ(Wx + b)</span>
+            <span class="plus-only formula" aria-hidden="true">y = σ(Wx + b)</span>
             <div class="portrait">
               <div class="portrait-card">
                 <div class="portrait-print">
@@ -232,7 +233,7 @@
                       <path id="foil-star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12Z"/>
                       <path id="foil-leaf" d="M0 0Q-8-10 1-23Q8-10 0 0Z"/>
                     </defs>
-                    <g class="notebook-only">
+                    <g class="plus-only">
                       <g stroke="url(#gilt)" stroke-width="1.15">
                         <rect x="6" y="6" width="268" height="348" rx="13"/>
                         <path d="M6 39Q8 19 19 19Q19 8 39 6M241 354Q261 352 261 341Q272 341 274 321"/>
@@ -279,7 +280,7 @@
               <span class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <button class="mascot" type="button" aria-label="和玲娜贝儿打招呼" title="点我和玲娜贝儿打招呼">
                 <img src="assets/linabell.webp" width="560" height="560" alt="" />
-                <span class="greeting" aria-hidden="true">你好呀！</span>
+                <span class="greeting" role="status"></span>
               </button>
             </div>
           </div>
@@ -305,7 +306,7 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2014</time> 北京理工大学 <strong>博士</strong></li>
                 <li><svg class="icon" aria-hidden="true"><use href="#hat"/></svg><time>2008</time> 国防科技大学 <strong>学士</strong></li>
               </ul>
-              <a class="notebook-only course-note" href="#teaching"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>教学课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+              <a class="plus-only course-note" href="#teaching"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>教学课程<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
               <a class="bio-book" href="#teaching" aria-label="想学知识就点我一下，翻开教学课程">
                 <span class="bio-book-hint">想学知识就点我一下</span>
                 <svg viewBox="0 0 160 108" aria-hidden="true">
@@ -902,11 +903,11 @@
     <script src="publication-reveal.js"></script>
     <script src="research-art.js"></script>
     <script src="publications.js"></script>
-    <script src="script.js?v=round-card"></script>
-    <script src="editions.js?v=notebook"></script>
+    <script src="script.js?v=go-plus-pro"></script>
+    <script src="editions.js?v=go-plus-pro"></script>
     <script src="course-demos.js?v=programming"></script>
-    <script src="courses.js?v=programming"></script>
-    <script src="linabell-peek.js?v=editions"></script>
+    <script src="courses.js?v=go-plus-pro"></script>
+    <script src="linabell-peek.js?v=go-plus-pro"></script>
     <script src="meadow-run.js?v=meadow-4"></script>
     <script src="garden-play.js?v=round-card"></script>
     <script src="garden-moles.js?v=three-students"></script>

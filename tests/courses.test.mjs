@@ -34,12 +34,13 @@ test("the two-page book links both undergraduate courses and the graduate course
   }
 });
 
-function bookFixture(motion) {
+function bookFixture(motion, edition = "garden") {
   let focus;
   function element() {
     const classes = new Set();
     return {
       classList: {
+        add: (...names) => names.forEach(name => classes.add(name)),
         contains: name => classes.has(name),
         toggle: (name, on) => on ? classes.add(name) : classes.delete(name),
         remove: name => classes.delete(name),
@@ -67,11 +68,15 @@ function bookFixture(motion) {
     chapter.querySelectorAll = selector => selector === "[data-demo]" ? figures : [];
     return chapter;
   });
-  const book = { ...element(), querySelectorAll: () => chapters, contains: () => false };
+  const scrolls = [];
+  const book = {
+    ...element(), querySelectorAll: () => chapters, contains: () => false,
+    scrollIntoView({ block }) { scrolls.push(block); },
+  };
   const document = {
     querySelector: () => book,
     querySelectorAll: () => [],
-    documentElement: { classList: { contains: () => motion } },
+    documentElement: { dataset: { edition }, classList: { contains: () => motion } },
   };
   let finishDelivery;
   class IntersectionObserver {
@@ -81,8 +86,36 @@ function bookFixture(motion) {
   }
   const window = { IntersectionObserver, bringCourseBook(callback) { finishDelivery = callback; } };
   runInNewContext(script, { document, window, IntersectionObserver });
-  return { chapters, courses, focused: () => focus, finishDelivery };
+  return { chapters, courses, focused: () => focus, finishDelivery, scrolls };
 }
+
+test("Go opens each demo directly and returns focus to the course name", () => {
+  const { courses, focused, finishDelivery, scrolls } = bookFixture(true, "go");
+  assert.equal(finishDelivery, undefined);
+  for (const course of courses) {
+    course.button.click();
+    assert.equal(scrolls.shift(), "nearest");
+    assert.equal(course.chapter.classList.contains("turning"), false);
+    assert.equal(course.lesson.inert, false);
+    assert.equal(course.figure.inert, false);
+    assert.equal(focused(), course.title);
+    course.back.click();
+    assert.equal(scrolls.length, 0);
+    assert.equal(course.lesson.inert, true);
+    assert.equal(course.figure.inert, true);
+    assert.equal(focused(), course.button);
+  }
+});
+
+test("Plus opens its illustrated book without waiting for Pro's delivery", () => {
+  const { chapters, courses, finishDelivery, scrolls } = bookFixture(true, "research");
+  assert.equal(finishDelivery, undefined);
+  assert.ok(chapters[1].classList.contains("opening"));
+  courses[1].button.click();
+  assert.ok(chapters[0].classList.contains("turning"));
+  assert.equal(courses[1].lesson.inert, false);
+  assert.equal(scrolls.length, 0);
+});
 
 test("finishing the book entrance does not close a lesson the reader already picked", () => {
   const { courses, finishDelivery } = bookFixture(true);
@@ -95,9 +128,10 @@ test("finishing the book entrance does not close a lesson the reader already pic
 
 for (const motion of [true, false]) {
   test("only the current spread is interactive, with motion " + (motion ? "on" : "off"), () => {
-    const { chapters, courses, focused } = bookFixture(motion);
+    const { chapters, courses, focused, scrolls } = bookFixture(motion);
     for (const [index, selected] of courses.entries()) {
       selected.button.click();
+      assert.equal(scrolls.length, 0);
       assert.equal(focused(), selected.title);
       assert.equal(selected.chapter.classList.contains("turning"), motion);
       for (const item of chapters) {

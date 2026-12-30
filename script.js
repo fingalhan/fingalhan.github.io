@@ -192,10 +192,16 @@ for (const image of students.querySelectorAll(".cohort li > img")) {
 
 mascot.addEventListener("click", () => {
   if (mascot.classList.contains("greet")) return;
+  const { edition, theme } = document.documentElement.dataset;
+  const greeting = mascot.querySelector(".greeting");
+  greeting.textContent = edition === "go" && theme === "night" ? "晚上好呀！" : "你好呀！";
   mascot.classList.add("greet");
   clearTimeout(greetTimer);
-  greetTimer = setTimeout(() => mascot.classList.remove("greet"), 2600);
-  if (!motionEnabled || !mascot.animate) return;
+  greetTimer = setTimeout(() => {
+    mascot.classList.remove("greet");
+    greeting.textContent = "";
+  }, 2600);
+  if (edition !== "garden" || !motionEnabled || !mascot.animate) return;
   for (let i = 0; i < 10; i++) {
     const star = document.createElement("i");
     star.className = "twinkle";
@@ -241,9 +247,9 @@ cards.forEach(card => {
       const x = (event.clientX - bounds.left) / bounds.width;
       const pointerY = event.clientY + window.scrollY - scrollAtEntry;
       const y = (pointerY - bounds.top) / bounds.height;
-      // The garden stickers and mascot extend beyond the circular card.
-      if (isPortrait && document.documentElement.dataset.edition === "garden" &&
-          (Math.hypot(x - .5, y - .5) > .5 || event.target.closest(".mascot"))) {
+      // Keep the card still when interacting with the mascot outside its rim.
+      if (isPortrait && (event.target.closest(".mascot") ||
+          (document.documentElement.dataset.edition === "garden" && Math.hypot(x - .5, y - .5) > .5))) {
         resetCard(card);
         return;
       }

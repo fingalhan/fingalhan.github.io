@@ -1,5 +1,5 @@
-// Both editions share the actual articles, filter controls and open lesson.
-// A new page load always starts with the research notebook.
+// Go, Plus and Pro share one set of articles, filters and course demos.
+// The initial HTML selects Go on every visit.
 (() => {
   const root = document.documentElement;
   const switcher = document.querySelector(".edition-switch");
@@ -21,7 +21,7 @@
     }
   }
 
-  // Keep a visible article or section in place when the two layouts differ in height.
+  // Keep a visible article or section in place across layouts of different heights.
   function switchTo(version) {
     if (version === root.dataset.edition) return;
     const top = head.getBoundingClientRect().bottom;
