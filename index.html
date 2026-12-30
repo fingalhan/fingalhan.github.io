@@ -14,9 +14,9 @@
     <link rel="stylesheet" href="linabell-peek.css" />
     <link rel="stylesheet" href="garden.css?v=contact-card" />
     <link rel="stylesheet" href="research.css" />
-    <link rel="stylesheet" href="night.css?v=round-card" />
+    <link rel="stylesheet" href="night.css?v=brand" />
     <link rel="stylesheet" href="garden-story.css?v=chimney" />
-    <link rel="stylesheet" href="editions.css?v=round-card" />
+    <link rel="stylesheet" href="editions.css?v=brand" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -76,13 +76,6 @@
       <div class="wrap header-inner">
         <a class="brand" href="#home" aria-label="王晗的主页">
           <img src="assets/favicon.png" width="48" height="48" alt="" />
-          <svg class="notebook-only seal" viewBox="0 0 44 44" aria-hidden="true">
-            <g id="seal-leaf"><path d="M22 22Q8 11 19 2L22 5L25 2Q36 11 22 22Z" fill="currentColor" fill-opacity=".26" stroke="currentColor"/>
-              <path d="M22 22V10" stroke="currentColor"/><circle cx="22" cy="10" r="1.65" fill="currentColor"/></g>
-            <use href="#seal-leaf" transform="rotate(72 22 22)"/><use href="#seal-leaf" transform="rotate(144 22 22)"/>
-            <use href="#seal-leaf" transform="rotate(216 22 22)"/><use href="#seal-leaf" transform="rotate(288 22 22)"/>
-            <circle cx="22" cy="22" r="3" fill="currentColor"/>
-          </svg>
           <span>王晗<span class="brand-suffix">的主页</span></span>
         </a>
         <nav class="nav-links" id="sections" aria-label="页面导航">
@@ -95,8 +88,8 @@
         </nav>
         <div class="header-tools">
           <div class="edition-switch" role="group" aria-label="主页版本" hidden>
-            <button type="button" data-version="research" aria-label="科研版" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>科研<span>版</span></button>
-            <button type="button" data-version="garden" aria-label="颜值版" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>颜值<span>版</span></button>
+            <button type="button" data-version="research" lang="en" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>Plus</button>
+            <button type="button" data-version="garden" lang="en" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-spring"/></svg>Pro</button>
           </div>
           <div class="season-picker" hidden>
             <button class="season-switch" type="button" id="season" aria-haspopup="menu" aria-controls="season-menu" aria-expanded="false">
@@ -179,7 +172,6 @@
             <p class="eyebrow" lang="en"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>Welcome to my homepage</p>
             <h1 id="hero-title" aria-label="王晗 Han Wang">王晗<img src="assets/han-wang.svg" width="243" height="81" alt="Han Wang" /></h1>
             <p class="role">北京林业大学<span></span>教授 <b>·</b> 博士生导师</p>
-            <p class="notebook-only fields">计算机视觉<i></i>机器学习<i></i>多模态</p>
             <div id="contact">
               <a href="mailto:wanghan@bjfu.edu.cn">
                 <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
@@ -890,7 +882,7 @@
       </div>
       <div class="wrap site-footer">
         <span>© <span id="year"></span> 王晗 · 北京林业大学</span>
-        <button type="button" class="notebook-only garden-paw" aria-label="切换至颜值版" title="去花园看看"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg></button>
+        <button type="button" class="notebook-only garden-paw" aria-label="切换至 Pro" title="切换至 Pro，去花园看看"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg></button>
         <a class="footer-email" href="mailto:wanghan@bjfu.edu.cn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>wanghan@bjfu.edu.cn</a>
         <a class="return-home" href="#home">回到顶部<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>

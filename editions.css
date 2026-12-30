@@ -1,6 +1,6 @@
 /* One set of content and controls, two visual editions. */
 [data-edition="garden"] .notebook-only,
-[data-edition="research"] :is(.brand img, .eyebrow, .garden-panorama, .night-sky, .meadow-track,
+[data-edition="research"] :is(.eyebrow, .garden-panorama, .night-sky, .meadow-track,
   .petals, .butterfly-garden, .flight-track, .wave, .mascot, .blossoms, .butterfly, .flight-path, .glints,
   .bell-perch, .ride-home, .bio-book, .bio-guests, .book-guests, .walk-home, .cottage, .campus-scene i) {
   display: none;
@@ -48,7 +48,7 @@
 }
 @media (min-width: 861px) and (max-width: 971px), (max-width: 524px) {
   .header-inner .season-switch { gap: 2px; padding-inline: 6px; }
-  .header-inner .season-switch svg:first-child, .edition-switch span { display: none; }
+  .header-inner .season-switch svg:first-child { display: none; }
   .header-inner .header-tools { gap: 1px; }
   .header-inner .brand { gap: 4px; }
   .header-inner .icon-button { width: 34px; }
@@ -57,14 +57,14 @@
   .header-inner .nav-links { gap: 6px; }
 }
 @media (max-width: 455px) {
-  .header-inner .brand :is(.seal,img) { display: none; }
+  .header-inner .brand img { width: 28px; }
   .header-inner .theme-switch { margin-left: 0; --dial: 21px; }
   .edition-switch button { height: 29px; padding-inline: 7px; }
   .header-inner .header-tools { position: static; }
   .header-inner .season-menu { left: auto; right: 10vw; transform: none; }
   .header-inner .contact-card { right: var(--gutter); }
 }
-@media (max-width: 384px) {
+@media (max-width: 410px) {
   .site-header .header-inner { width: 97%; }
   .edition-switch { font-size: 12px; }
   .edition-switch button { padding-inline: 5px; }
@@ -73,6 +73,12 @@
   .header-inner .season-switch { font-size: 12px; padding-inline: 4px; }
   .header-inner .theme-switch { --dial: 18px; }
   .header-inner .theme-switch .icon { width: 15px; }
+}
+@media (max-width: 350px) {
+  .header-inner .brand { font-size: 14px; gap: 2px; }
+  .header-inner .brand img { width: 22px; }
+  .edition-switch button { padding-inline: 4px; }
+  .header-inner .header-tools :is(.contact-link, .icon-button) { width: 26px; }
 }
 
 /* The notebook uses the same seasonal ink as the garden. */
@@ -93,7 +99,6 @@
   --mist: #23294c;
   --petal: #392741;
 }
-[data-edition="research"] .seal { width: clamp(31px, 2.8vw, 41px); color: var(--garden-action); }
 [data-edition="research"] .brand { font-family: var(--serif); letter-spacing: .055em; }
 [data-edition="research"] .hero {
   overflow: clip;
@@ -145,17 +150,6 @@
 [data-edition="research"] h1 img { width: 2.63em; }
 [data-edition="research"].motion-on h1 img { animation: sign-in 1.4s .12s ease-in-out backwards; }
 @keyframes sign-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.fields {
-  display: flex;
-  align-items: center;
-  gap: .87em;
-  margin-top: 11px;
-  color: var(--body);
-  font-size: clamp(15px,1.28vw,18px);
-  letter-spacing: .07em;
-}
-.fields i { background: var(--sketch); width: 5px; height: 5px; transform: rotate(45deg); opacity: .7; }
-[data-edition="research"] #contact { font-size: 16px; margin-top: 5px; }
 [data-edition="research"] .hero-actions { margin-top: 24px; gap: 14px; }
 [data-edition="research"] .hero-actions a { min-height: 45px; font-size: 15px; padding-inline: 24px; border-radius: 12px; }
 [data-edition="research"] .scroll-down { bottom: 7px; border: none; background: none; box-shadow: none; color: var(--garden-deep); }
@@ -426,11 +420,8 @@
   [data-edition="research"] .portrait-area { width: min(96%,410px); }
   [data-edition="research"] .hero-copy { padding: 0; }
   [data-edition="research"] h1 { font-size: clamp(42px,11.8vw,58px); }
-  .university, .fields { justify-content: center; }
-  .university { font-size: 10px; gap: 8px; letter-spacing: .12em; }
+  .university { justify-content: center; font-size: 10px; gap: 8px; letter-spacing: .12em; }
   .university::before, .university::after { content: ""; width: 20px; height: 1px; background: currentColor; }
-  .fields { font-size: 14px; margin-top: 9px; }
-  [data-edition="research"] #contact { font-size: 15px; }
   [data-edition="research"] .hero-actions { margin-top: 16px; }
   [data-edition="research"] .hero-actions a { min-height: 42px; padding-inline: 17px; font-size: 14px; }
   .formula { font-size: 12px; left: 0; top: 83%; }
