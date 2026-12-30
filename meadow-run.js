@@ -190,7 +190,6 @@
           c.clip();
         }
         c.scale(dir*scale,scale);
-        c.rotate(pose.angle || 0);
 
         c.translate(0,-model.legLength+2-flight*5+4*dip);
         if (plush) joint(-9,-3,.22+.20*run*sin(phase*2-.7)+.4*tuck, () => {
@@ -255,10 +254,7 @@
     function smallBook(x,y,w,angle) {
       joint(x,y,angle,() => c.drawImage(parts,...book,-w/2,-w*.48,w,w*.97));
     }
-    function brush(x,y,s,angle) {
-      joint(x,y,angle,() => c.drawImage(parts,...tail,-41*s,-33*s,44*s,37*s));
-    }
-    return {draw, glints, joint, paw, smallBook, brush};
+    return {draw, glints, joint, paw, smallBook};
   }
 
   const api = {swing, layout, entrance, chase, distance, firstJump, delay, end, settle,

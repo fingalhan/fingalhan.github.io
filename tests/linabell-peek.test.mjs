@@ -6,12 +6,11 @@ import { runInNewContext } from "node:vm";
 const source = await readFile(new URL("../linabell-peek.js", import.meta.url), "utf8");
 
 function fixture(random = 0) {
-  const perches = [], timers = new Set(), viewer = {};
+  const perches = [], timers = new Set();
   let intersect, button, motion = true;
   const root = { classList: { contains: name => motion && name === "motion-on" } };
   const document = {
     documentElement: root,
-    getElementById: () => viewer,
     querySelectorAll: () => Array.from({ length: 3 }, () => ({ append() {} })),
     addEventListener(type, listener) { this[type] = listener; },
     createElement(tag) {
@@ -51,7 +50,6 @@ function fixture(random = 0) {
     pause: {
       motion(off) { motion = !off; root.changed(); },
       tab(hidden) { document.hidden = hidden; document.visibilitychange(); },
-      model(open) { viewer.open = open; viewer.changed(); },
     },
   };
 }
@@ -99,7 +97,7 @@ test("clicking changes the expression and accessible name without moving", () =>
   assert.equal(timers.size, 1);
 });
 
-for (const reason of ["motion", "tab", "model"]) {
+for (const reason of ["motion", "tab"]) {
   test("a pending move stops and resumes with the current visible card: " + reason, () => {
     const { visible, button, perches, tick, timers, pause } = fixture();
     visible(1, 0, 1);

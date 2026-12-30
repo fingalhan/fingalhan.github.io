@@ -48,8 +48,7 @@
     replay.append(ink);
     let lane, mode="opening", elapsed=0, age=0, lap=0, target;
     let visible=false, previous, request, lastBug=-10;
-    let pendingRug=false, nextRug=7;
-    let travelled=0, pointer, bottom, origin;
+    let pointer, bottom, origin;
     function resize() {
       const row=track.getBoundingClientRect(), box=portrait.getBoundingClientRect();
       const sign=ink.getBoundingClientRect(), area=hero.getBoundingClientRect();
@@ -83,15 +82,6 @@
       lap=lane.lap+M.distance(age)*lane.scale/lane.span;
       change("run");
     }
-    function finishMove() {
-      if (mode==="rug") {
-        scenes.peek();
-        // Both have gone under the hem. Enter again from outside the frame.
-        lap=lap>=1?1:0;
-      }
-      change("run");
-    }
-
     function step(dt) {
       const {width:w,scale:s,span}=lane;
       const margin=Math.min(146*s,w*.39);
@@ -100,19 +90,14 @@
       const fox=M.chase(lane,lap,age,true);
       const ready=center>margin-2 && remaining>margin-2;
       const near=lane.mouse && Math.hypot(lane.mouse.x-fox.x,lane.mouse.y-fox.y+50*s)<128*s;
-      if (ready && near && travelled-lastBug>2.8) {
+      if (ready && near && age-lastBug>2.8) {
         target={...lane.mouse};
-        lastBug=travelled;
+        lastBug=age;
         change("bug");
-      } else if (ready && (pendingRug || travelled>=nextRug)) {
-        pendingRug=false;
-        nextRug=travelled+25;
-        change("rug");
       } else {
         lap+=(M.distance(age+dt)-M.distance(age))*s/span;
         lap%=2;
         age+=dt;
-        travelled+=dt;
       }
     }
 
@@ -124,7 +109,7 @@
       elapsed+=dt;
       if (mode==="opening" && elapsed>=M.end) finishOpening();
       else if (mode==="run") step(dt);
-      else if (elapsed>=play.duration[mode]) finishMove();
+      else if (elapsed>=play.duration[mode]) change("run");
       main.clear();
       if (mode==="opening") actions.opening(lane,elapsed);
       else actions.play(mode,lane,elapsed,lap,age,target);
@@ -138,7 +123,6 @@
         if (mode==="opening" && elapsed) finishOpening();
         else if (mode!=="opening") change("run");
         pointer=null;
-        pendingRug=false;
         main.clear();
         return;
       }
@@ -149,9 +133,7 @@
     }
     replay.addEventListener("click",()=>{
       pointer=null;
-      pendingRug=false;
-      age=travelled=0;
-      nextRug=7;
+      age=0;
       lastBug=-10;
       change("opening");
       sync();
@@ -164,14 +146,11 @@
     hero.addEventListener("pointerdown",aim);
     hero.addEventListener("pointerleave",e=>{ if (e.pointerType==="mouse") pointer=null; });
     const arrow=hero.querySelector(".scroll-down");
-    arrow.addEventListener("pointerenter",()=>{ if (mode!=="rug" && enabled()) pendingRug=true; });
     arrow.addEventListener("click",()=>{
       if (enabled()) scenes.peek();
     });
     window.addEventListener("scroll",()=>{
       pointer=null;
-      if (!enabled() || !visible) return;
-      if (scrollY>80 && scrollY<165 && mode==="run" && bottom-scrollY>160) pendingRug=true;
     },{passive:true});
     resize();
     const observer=new ResizeObserver(resize);

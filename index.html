@@ -8,13 +8,13 @@
     <title>王晗 | 北京林业大学</title>
     <link rel="icon" href="assets/favicon.png" />
     <script src="garden.js?v=local-clock"></script>
-    <link rel="stylesheet" href="styles.css?v=contact-card" />
+    <link rel="stylesheet" href="styles.css?v=flat" />
     <link rel="stylesheet" href="courses.css" />
-    <link rel="stylesheet" href="butterflies.css" />
+    <link rel="stylesheet" href="butterflies.css?v=flat" />
     <link rel="stylesheet" href="linabell-peek.css" />
     <link rel="stylesheet" href="garden.css?v=contact-card" />
     <link rel="stylesheet" href="research.css" />
-    <link rel="stylesheet" href="night.css?v=contact-card" />
+    <link rel="stylesheet" href="night.css?v=flat" />
     <link rel="stylesheet" href="garden-story.css?v=chimney" />
   </head>
   <body>
@@ -197,9 +197,6 @@
               <button class="mascot" type="button" aria-label="和玲娜贝儿打招呼" title="点我和玲娜贝儿打招呼">
                 <img src="assets/linabell.webp" width="560" height="560" alt="" />
                 <span class="greeting" aria-hidden="true">你好呀！</span>
-              </button>
-              <button class="open-model" aria-label="放大查看 3D 玲娜贝儿" aria-haspopup="dialog" type="button" hidden>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D
               </button>
             </div>
           </div>
@@ -791,41 +788,6 @@
       </div>
     </dialog>
 
-    <dialog id="model-viewer" aria-labelledby="model-title">
-      <div class="model-room">
-        <button class="close-model icon-button" type="button" aria-label="关闭" autofocus>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
-        </button>
-        <h2 id="model-title">玲娜贝儿</h2>
-        <p class="model-hint">左右拖动，看看我的大尾巴</p>
-        <button type="button" class="model-stage" aria-label="和玲娜贝儿打招呼，可用左右方向键旋转"></button>
-        <div class="routine" role="group" aria-label="自动表演">
-          <button type="button" data-prev-pose aria-label="上一个动作">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-          </button>
-          <span class="pose-name">双爪出击</span>
-          <span class="pose-count">1 / 6</span>
-          <button type="button" data-next-pose aria-label="下一个动作">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
-          <button type="button" data-pause-pose aria-label="暂停自动表演" aria-pressed="false">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path class="pose-pause" d="M8.5 5v14m7-14v14"/>
-              <path class="pose-play" d="M7 4.5 19 12 7 19.5z"/>
-            </svg>
-          </button>
-        </div>
-        <button class="enable-motion button" type="button" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>开启动效
-        </button>
-        <div class="tricks">
-          <button type="button" data-trick="wave"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg>挥挥爪</button>
-          <button type="button" data-trick="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>转个圈</button>
-          <button type="button" data-trick="hop"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>跳一下</button>
-        </div>
-      </div>
-    </dialog>
-
     <script src="word-cloud-motion.js"></script>
     <script src="publication-reveal.js"></script>
     <script src="research-art.js"></script>
@@ -833,14 +795,11 @@
     <script src="script.js?v=contact-card"></script>
     <script src="course-demos.js"></script>
     <script src="courses.js?v=storybook"></script>
-    <script src="linabell-effects.js"></script>
-    <script src="linabell-model.js"></script>
-    <script src="linabell.js"></script>
-    <script src="linabell-peek.js?v=garden"></script>
-    <script src="meadow-run.js?v=mallet"></script>
-    <script src="garden-play.js?v=storybook-3"></script>
+    <script src="linabell-peek.js?v=flat"></script>
+    <script src="meadow-run.js?v=meadow-4"></script>
+    <script src="garden-play.js?v=meadow-4"></script>
     <script src="garden-moles.js?v=three-students"></script>
     <script src="garden-scenes.js?v=three-students"></script>
-    <script src="garden-story.js?v=storybook-3"></script>
+    <script src="garden-story.js?v=meadow-4"></script>
   </body>
 </html>

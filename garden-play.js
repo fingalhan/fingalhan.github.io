@@ -3,10 +3,10 @@
   const {mix, unit, smooth, between, chase, stroke, entrance, swing, firstJump, land} = window.MeadowRun;
   const {sin, PI} = Math;
   const pulse = (t,a,b) => sin(PI*unit((t-a)/(b-a)));
-  const duration = {rug:3.66, bug:1.24};
+  const duration = {bug:1.24};
 
   function scene(stage, portrait, photo) {
-    const {c, draw, joint, glints, brush} = stage;
+    const {c, draw, joint, glints} = stage;
 
     function turnWindow(degrees, diameter) {
       portrait.classList.toggle("window-open",degrees>0);
@@ -71,108 +71,6 @@
       }
     }
 
-    function print(x,y,size,opacity) {
-      joint(x,y,-.24,()=>{
-        c.globalAlpha = opacity;
-        c.fillStyle = "#fff9f6";
-        c.shadowColor = "#c86b9c";
-        c.shadowBlur = 5;
-        c.scale(size,size);
-        for (const [a,b,r,h] of [[0,4,6,5],[-7,-2,2,3],[7,-2,2,3],[-3,-6,2.1,3],[3,-6,2.1,3]]) {
-          c.beginPath();
-          c.ellipse(a,b,r,h,a*.055,0,2*PI);
-          c.fill();
-        }
-      });
-    }
-
-    function rug(lane,t,p,f) {
-      const s = lane.scale, dir = p.dir;
-      const up = between(t,.26,.98)*(1-between(t,2.49,3.15));
-      const fold = up*88;
-      const x = Math.max(117*s,Math.min(lane.width-117*s,(p.x+f.x)/2));
-      const base = lane.inset*.46;
-      const front = x+dir*82*s;
-      const hand = front+dir*3*s;
-      const bend = pulse(t,.04,.86);
-      p.x = mix(p.x,hand,between(t,0,.51));
-      p.dir = -dir;
-      p.run = 1-between(t,0,.52);
-      p.dip = bend;
-      p.bow = .65*bend+.32*pulse(t,1.46,1.94);
-      p.reach = up;
-      const dive = between(t,1.86,2.76);
-      p.x = mix(p.x,x-dir*8*s,dive);
-      p.y += 110*s*dive;
-      p.angle = .84*pulse(t,1.86,2.69);
-      p.shadow *= 1-dive;
-      const hop = between(t,.58,1.59);
-      f.x = mix(f.x,x+dir*3*s,hop);
-      f.y += s*(111*hop*hop-24*sin(hop*PI));
-      f.run = 1-hop;
-      f.phase += 14*t;
-      f.angle = 1.04*hop;
-      f.tuck = hop;
-      f.shadow *= 1-hop;
-      // Shadow under the actual wavy hem, then the figures, then its lined underside.
-      if (up>0) joint(x,base,0,()=>{
-        c.scale(s*dir,s);
-        const shade = c.createRadialGradient(0,-6,2,0,-8,104);
-        shade.addColorStop(0,"#392443");
-        shade.addColorStop(1,"#81516747");
-        c.fillStyle = shade;
-        c.beginPath();
-        c.moveTo(-109,0);
-        c.bezierCurveTo(-58,-fold*.09,-18,-fold*1.22,50,-fold);
-        c.quadraticCurveTo(77,-fold*.69,106,0);
-        c.quadraticCurveTo(-20,up*15,-109,0);
-        c.fill();
-      });
-      c.save();
-      c.beginPath();
-      c.rect(0,lane.top-lane.height,lane.width,-lane.top+lane.height+base);
-      c.clip();
-      if (hop<1) draw(f,true);
-      if (t>1.29 && t<2.07) {
-        const sink = between(t,1.67,2.07);
-        joint(x-dir*16*s,base+s*(5+sink*42),0,()=>{
-          c.scale(dir,1);
-          brush(0,0,s,.44+.25*sin(18*t));
-        });
-      }
-      if (dive>=.23 && dive<1) draw(p,false);
-      c.restore();
-      if (up>0) joint(x,base,0,()=>{
-        c.scale(s*dir,s);
-        const cloth = c.createLinearGradient(0,-fold-8,19,9);
-        cloth.addColorStop(0,"#ffeed5");
-        cloth.addColorStop(.35,"#f8c0cb");
-        cloth.addColorStop(.85,"#af75a5");
-        cloth.addColorStop(1,"#764f86");
-        c.beginPath();
-        c.moveTo(-111,0);
-        c.bezierCurveTo(-55,-fold*.33,-2,-fold*1.32,53,-fold);
-        c.quadraticCurveTo(78,-fold*.88,111,0);
-        c.quadraticCurveTo(80,-fold*.36,47,-fold*.58);
-        c.bezierCurveTo(10,-fold*.83,-45,0,-111,0);
-        c.fillStyle = cloth;
-        c.fill();
-        c.lineWidth = 2.4;
-        c.strokeStyle = "#ffdf9b";
-        c.stroke();
-        c.setLineDash([3,4]);
-        c.beginPath();
-        c.moveTo(-87,-fold*.12);
-        c.bezierCurveTo(-43,-fold*.3,18,-fold*1.14,61,-fold*.82);
-        c.strokeStyle = "#fffcde";
-        c.lineWidth = 1.6;
-        c.stroke();
-        print(47,-fold*.8,.84,up);
-      });
-      if (dive<.23) draw(p,false);
-      glints(front,base,34*s,(t-2.86)/.52,false);
-    }
-
     function firefly(x,y,t,size) {
       joint(x,y,-.3,()=>{
         c.scale(size,size);
@@ -225,8 +123,7 @@
 
     function play(name,lane,t,lap,age,target) {
       const p = chase(lane,lap,age,false), f = chase(lane,lap,age,true);
-      if (name==="rug") rug(lane,t,p,f);
-      else if (name==="bug") pounce(lane,t,p,f,target);
+      if (name==="bug") pounce(lane,t,p,f,target);
       else {
         draw(p,false);
         draw(f,true);

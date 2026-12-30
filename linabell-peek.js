@@ -8,7 +8,6 @@
     read: "捧着书笑",
   };
   const visible = new Set();
-  const viewer = document.getElementById("model-viewer");
   const mouse = matchMedia("(hover: hover) and (pointer: fine)");
   const button = document.createElement("button");
   button.type = "button";
@@ -35,7 +34,7 @@
   }
 
   function paused() {
-    return document.hidden || viewer.open || !document.documentElement.classList.contains("motion-on");
+    return document.hidden || !document.documentElement.classList.contains("motion-on");
   }
 
   function inUse() {
@@ -91,6 +90,5 @@
   const sync = () => show();
   const settings = new MutationObserver(sync);
   settings.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  settings.observe(viewer, { attributes: true, attributeFilter: ["open"] });
   document.addEventListener("visibilitychange", sync);
 })();

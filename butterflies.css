@@ -5,7 +5,7 @@
   user-select: none;
 }
 @media screen {
-  .motion-on body:not(:has(#model-viewer[open])) :is(.butterfly-garden, .flight-track) {
+  .motion-on :is(.butterfly-garden, .flight-track) {
     display: block;
   }
 }

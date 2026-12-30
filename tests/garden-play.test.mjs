@@ -17,10 +17,10 @@ function setup() {
   const stage = {
     c, draw: (p,second) => { if (p) actors.push({ ...p, second }); },
     joint: (x,y,a,fn) => fn(),
-    glints() {}, brush() {},
+    glints() {},
   };
   const lane = MeadowRun.layout(1260,121,735,-466,335,false,{x:562,y:-352});
-  Object.assign(lane,{inset:38,height:121});
+  lane.height = 121;
   const { play } = scene(stage);
   function frame(name,t,lap=.41,target) {
     actors.length = 0;
@@ -43,14 +43,6 @@ test("both runners leave the meadow before changing direction", () => {
       }
     }
   }
-});
-
-test("the fox dives under the hem before the professor follows", () => {
-  const {frame} = setup();
-  const tail = frame("rug",1.72);
-  assert.ok(tail.professor && !tail.fox);
-  const empty = frame("rug",3.1);
-  assert.ok(!empty.professor && !empty.fox);
 });
 
 test("a pounce reaches the pointer and returns to the same stride position", () => {
